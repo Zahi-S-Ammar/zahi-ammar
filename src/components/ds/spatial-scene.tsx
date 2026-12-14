@@ -1,14 +1,50 @@
 import * as React from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { ContactShadows, Environment, Float, Lightformer, PresentationControls, RoundedBox } from "@react-three/drei";
-import type * as THREE from "three";
+import * as THREE from "three";
 
 // 3D material colors are physical surface colors (metal, glass), not UI tokens.
 const GOLD = "#c9a96e";
 const DIAL = "#16161a";
 const IVORY = "#f3efe6";
 
+function canvasTexture(size: number, draw: (c: CanvasRenderingContext2D, s: number) => void, repeat = 1) {
+  const el = document.createElement("canvas"); el.width = el.height = size;
+  const c = el.getContext("2d")!; draw(c, size);
+  const t = new THREE.CanvasTexture(el); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(repeat, repeat); t.anisotropy = 8;
+  return t;
+}
+function useTextures() {
+  return React.useMemo(() => {
+    // guilloché sunburst dial with printed minute track
+    const dial = canvasTexture(1024, (c, s) => {
+      const g = c.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2); g.addColorStop(0, "#2a3a34"); g.addColorStop(1, "#0f1714");
+      c.fillStyle = g; c.fillRect(0, 0, s, s); c.translate(s / 2, s / 2);
+      for (let i = 0; i < 720; i++) { c.rotate(Math.PI / 360); c.strokeStyle = i % 2 ? "rgba(255,255,255,.05)" : "rgba(0,0,0,.18)"; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, s / 2); c.stroke(); }
+      c.strokeStyle = "rgba(255,255,255,.06)"; for (let r = 40; r < s * .3; r += 9) { c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.stroke(); }
+      for (let i = 0; i < 60; i++) { const a = i / 60 * Math.PI * 2; c.save(); c.rotate(a); c.fillStyle = "rgba(243,239,230,.7)"; c.fillRect(-1.5, -s * .47, 3, i % 5 ? 14 : 26); c.restore(); }
+      c.fillStyle = "#c9a96e"; c.font = "italic 54px serif"; c.textAlign = "center"; c.fillText("Elegance", 0, -s * .18);
+      c.font = "22px monospace"; c.fillStyle = "rgba(243,239,230,.65)"; c.fillText("AUTOMATIC · ZA", 0, s * .2);
+    });
+    // brushed metal roughness/bump
+    const brushed = canvasTexture(512, (c, s) => {
+      c.fillStyle = "#808080"; c.fillRect(0, 0, s, s);
+      for (let i = 0; i < 4000; i++) { const v = 100 + Math.random() * 80; c.fillStyle = `rgba(${v},${v},${v},.35)`; c.fillRect(Math.random() * s, Math.random() * s, Math.random() * 120 + 20, 1); }
+    }, 2);
+    // pebbled leather with stitch line
+    const leather = canvasTexture(512, (c, s) => {
+      c.fillStyle = "#3a2a20"; c.fillRect(0, 0, s, s);
+      for (let i = 0; i < 9000; i++) { const v = Math.random(); c.fillStyle = v > .5 ? "rgba(255,230,200,.05)" : "rgba(0,0,0,.18)"; c.beginPath(); c.arc(Math.random() * s, Math.random() * s, Math.random() * 3 + .5, 0, Math.PI * 2); c.fill(); }
+      c.strokeStyle = "#e8dcc4"; c.lineWidth = 4; c.setLineDash([18, 14]); [40, s - 40].forEach(x => { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, s); c.stroke(); });
+    });
+    const leatherBump = canvasTexture(256, (c, s) => { c.fillStyle = "#777"; c.fillRect(0, 0, s, s); for (let i = 0; i < 5000; i++) { c.fillStyle = Math.random() > .5 ? "#fff" : "#000"; c.globalAlpha = .25; c.beginPath(); c.arc(Math.random() * s, Math.random() * s, Math.random() * 2 + .5, 0, Math.PI * 2); c.fill(); } }, 3);
+    dial.center.set(0.5, 0.5); dial.rotation = Math.PI / 2;
+    return { dial, brushed, leather, leatherBump };
+  }, []);
+}
+
 function Watch({ animate }: { animate: boolean }) {
+  const tex = useTextures();
   const hour = React.useRef<THREE.Group>(null);
   const minute = React.useRef<THREE.Group>(null);
   const second = React.useRef<THREE.Group>(null);
@@ -19,18 +55,20 @@ function Watch({ animate }: { animate: boolean }) {
     if (minute.current) minute.current.rotation.z = -(m / 60) * Math.PI * 2;
     if (hour.current) hour.current.rotation.z = -(h / 12) * Math.PI * 2;
   });
-  const gold = <meshStandardMaterial color={GOLD} metalness={0.85} roughness={0.28} />;
+  const gold = <meshPhysicalMaterial color={GOLD} metalness={1} roughness={0.32} roughnessMap={tex.brushed} bumpMap={tex.brushed} bumpScale={0.6} clearcoat={0.4} clearcoatRoughness={0.15} />;
   return (
     <Float speed={animate ? 1.4 : 0} rotationIntensity={animate ? 0.4 : 0} floatIntensity={animate ? 0.6 : 0}>
       <group rotation={[0.15, -0.35, 0]}>
         {/* strap */}
-        <RoundedBox args={[1.05, 1.6, 0.18]} radius={0.08} position={[0, 1.55, -0.12]}><meshStandardMaterial color="#2a2522" roughness={0.7} /></RoundedBox>
-        <RoundedBox args={[1.05, 1.6, 0.18]} radius={0.08} position={[0, -1.55, -0.12]}><meshStandardMaterial color="#2a2522" roughness={0.7} /></RoundedBox>
+        <RoundedBox args={[1.05, 1.6, 0.18]} radius={0.08} position={[0, 1.55, -0.12]}><meshStandardMaterial map={tex.leather} bumpMap={tex.leatherBump} bumpScale={1.5} roughness={0.82} /></RoundedBox>
+        <RoundedBox args={[1.05, 1.6, 0.18]} radius={0.08} position={[0, -1.55, -0.12]}><meshStandardMaterial map={tex.leather} bumpMap={tex.leatherBump} bumpScale={1.5} roughness={0.82} /></RoundedBox>
         {/* case */}
         <mesh rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[1, 1, 0.32, 96]} />{gold}</mesh>
         <mesh position={[1.05, 0, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.09, 0.09, 0.18, 24]} />{gold}</mesh>
+        <mesh position={[0, 0, 0.17]}><torusGeometry args={[0.93, 0.07, 24, 120]} />{gold}</mesh>
+        {Array.from({ length: 60 }, (_, i) => { const a = i / 60 * Math.PI * 2; return <mesh key={`f${i}`} position={[Math.sin(a) * 0.93, Math.cos(a) * 0.93, 0.23]} rotation={[0, 0, -a]}><boxGeometry args={[0.012, 0.09, 0.02]} /><meshStandardMaterial color="#8a6f3e" metalness={1} roughness={0.4} /></mesh>; })}
         {/* dial */}
-        <mesh position={[0, 0, 0.165]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.86, 0.86, 0.01, 96]} /><meshStandardMaterial color={DIAL} roughness={0.35} metalness={0.4} /></mesh>
+        <mesh position={[0, 0, 0.165]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.86, 0.86, 0.01, 96]} /><meshPhysicalMaterial map={tex.dial} roughness={0.38} metalness={0.5} clearcoat={0.6} /></mesh>
         {Array.from({ length: 12 }, (_, i) => {
           const a = (i / 12) * Math.PI * 2;
           return (
