@@ -5,6 +5,12 @@ import { useReducedMotion } from "@/index";
 import dashboard from "@/assets/work/elegance_dashboard.png.asset.json";
 import partners from "@/assets/work/elegance_partners.png.asset.json";
 import workspaces from "@/assets/work/elegance_workspaces.png.asset.json";
+import nolo from "@/assets/work/nolo_storefront.jpg.asset.json";
+import mqdar from "@/assets/work/mqdar_storefront.jpg.asset.json";
+
+function ShotMock({ url, src, alt }: { url: string; src: string; alt: string }) {
+  return <div className="bm"><div className="bm-bar"><i /><i /><i /><span>{url}</span></div><img src={src} alt={alt} loading="lazy" className="bm-shot" /></div>;
+}
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -33,9 +39,9 @@ function EleganceVisual() {
 
 const projects: Project[] = [
   { name: "Elegance Moments", kind: "B2B DESKTOP · PRODUCT DESIGN", line: "A clear view of a complex business.", body: "Inventory, workspaces and partner equity for a luxury watch trader — dense data made calm, in light and dark.", tone: "oklch(0.58 0.1 75)", visual: <EleganceVisual /> },
-  { name: "yallastudy.sa", kind: "EDUCATION · BILINGUAL", line: "Study abroad, without the stress.", body: "Arabic-first journeys that mirror perfectly into English — every flow designed for RTL and LTR.", url: "https://yallastudy.sa", tone: "oklch(0.55 0.12 250)", visual: <BrowserMock url="yallastudy.sa" rtl="ادرس في الخارج بثقة" title="Your future, abroad." sub="Universities · Visas · Housing" tone="oklch(0.55 0.12 250)" /> },
-  { name: "nolo.sa", kind: "COMMERCE · ARABIC-FIRST", line: "Shopping that speaks your language.", body: "A commerce experience built around Arabic typography, trust signals and quick checkout.", url: "https://nolo.sa", tone: "oklch(0.6 0.13 30)", visual: <BrowserMock url="nolo.sa" rtl="تسوّق بسهولة" title="Everything, closer." sub="Fast delivery · Secure checkout" tone="oklch(0.6 0.13 30)" /> },
-  { name: "mqdar.sa", kind: "BUSINESS · PLATFORM", line: "Serious tools, friendly faces.", body: "A business platform where clarity beats clutter — structured dashboards and bilingual content.", url: "https://mqdar.sa", tone: "oklch(0.5 0.08 160)", visual: <BrowserMock url="mqdar.sa" rtl="منصتك لإدارة الأعمال" title="Run it all in one place." sub="Reports · Teams · Insights" tone="oklch(0.5 0.08 160)" /> },
+  { name: "yallastudy.sa", kind: "STUDY ABROAD · RTL & GROWTH", line: "Design that brings students in.", body: "Arabic-first RTL interfaces plus paid social campaigns on TikTok and Snapchat — audience targeting, creative testing and conversion-focused optimization.", url: "https://yallastudy.sa", tone: "oklch(0.55 0.12 250)", visual: <BrowserMock url="yallastudy.sa" rtl="يلا ندرس برا" title="Your study journey starts here." sub="Campaigns · Landing pages · RTL UI" tone="oklch(0.55 0.12 250)" /> },
+  { name: "nolo.sa", kind: "E-COMMERCE · BILINGUAL STOREFRONT", line: "Healthy breakfast, ready in a cup.", body: "A Saudi storefront for cornflakes and granola cups with no added sugar — bilingual Arabic/English navigation, product badges and family-box bundles.", url: "https://nolo.sa", tone: "oklch(0.62 0.15 55)", visual: <ShotMock url="nolo.sa" src={nolo.url} alt="nolo.sa storefront with Nolo cereal cups" /> },
+  { name: "mqdar.sa", kind: "E-COMMERCE · ARABIC-FIRST", line: "A world of flavours, Saudi made.", body: "An Arabic-first storefront for Saudi coffee, spices and seeds — quick category access, curated bundles and trust signals like fast shipping and secure payment.", url: "https://mqdar.sa", tone: "oklch(0.5 0.17 25)", visual: <ShotMock url="mqdar.sa" src={mqdar.url} alt="mqdar.sa storefront with spice jars" /> },
 ];
 
 function StackCard({ p, i, total, progress }: { p: Project; i: number; total: number; progress: MotionValue<number> }) {
@@ -127,7 +133,7 @@ const frames: Frame[] = [
   { name: "Student / Courses", project: "Gamedev Campus", w: 580, h: 380, device: "web", fill: "#F4F7FB", font: "Satoshi", colors: ["#F4F7FB", "#3E7BFA", "#22C38E", "#151A2D"], note: "Learning that levels you up.", ui: <UICampus /> },
   { name: "Lesson / Accessible", project: "Adapt+", w: 380, h: 520, device: "mobile", fill: "#FFFDF6", font: "Atkinson Hyperlegible", colors: ["#FFFDF6", "#1E3A2F", "#F2B33D", "#0B57D0"], note: "Designed for every learner, AA by default.", ui: <UIAdapt /> },
   { name: "In-game / HUD", project: "Aetherborn", w: 620, h: 360, device: "web", fill: "#0A0B12", font: "Cinzel", colors: ["#0A0B12", "#C9A96E", "#D33F49", "#4D8CFF"], note: "Information at a glance, never in the way.", ui: <UIHud /> },
-  { name: "Flow / Reading", project: "Silicabook", w: 460, h: 300, device: "web", fill: "#FFFFFF", font: "Inter", colors: ["#FFFFFF", "#111827", "#6366F1", "#E5E7EB"], note: "Mapping the product before pixels.", ui: <UISilica /> },
+  { name: "Flow / Textbook to lesson", project: "Silicabook", w: 460, h: 300, device: "web", fill: "#FFFFFF", font: "Inter", colors: ["#FFFFFF", "#111827", "#6366F1", "#E5E7EB"], note: "Mapping the product before pixels.", ui: <UISilica /> },
   { name: "Levels / Select", project: "Memora & Color World", w: 320, h: 560, device: "mobile", fill: "#FFF4E8", font: "Baloo 2", colors: ["#FFF4E8", "#FF6FA5", "#4CC9F0", "#FFD166"], note: "Big targets, bright rewards, tiny hands.", ui: <UIMemora /> },
 ];
 

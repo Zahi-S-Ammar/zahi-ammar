@@ -15,12 +15,12 @@ function PixelTrail({ disabled }: { disabled: boolean }) {
     const ctx = el.getContext("2d")!; const img = new Image(); img.src = portrait;
     const cols = COLS; let cells = new Float32Array(0), rows = 0, size = 0, raf = 0, last = 0;
     const fit = () => {
-      const r = el.getBoundingClientRect(); el.width = r.width; el.height = r.height;
-      size = r.width / cols; rows = Math.ceil(r.height / size); cells = new Float32Array(cols * rows);
+      el.width = el.offsetWidth; el.height = el.offsetHeight;
+      size = el.width / cols; rows = Math.ceil(el.height / size); cells = new Float32Array(cols * rows);
     };
     fit(); const ro = new ResizeObserver(fit); ro.observe(el);
     const move = (e: PointerEvent) => {
-      const r = el.getBoundingClientRect(); const cx = Math.floor((e.clientX - r.left) / size), cy = Math.floor((e.clientY - r.top) / size);
+      const r = el.getBoundingClientRect(); const k = el.offsetWidth / r.width; const cx = Math.floor((e.clientX - r.left) * k / size), cy = Math.floor((e.clientY - r.top) * k / size);
       for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
         const x = cx + dx, y = cy + dy; if (x < 0 || y < 0 || x >= cols || y >= rows) continue;
         const v = dx === 0 && dy === 0 ? 1 : 0.55 + Math.random() * 0.4; const i = y * cols + x; cells[i] = Math.max(cells[i] ?? 0, v);
@@ -33,7 +33,7 @@ function PixelTrail({ disabled }: { disabled: boolean }) {
       if (img.complete && img.naturalWidth) {
         // object-fit: cover; object-position: 50% 22%
         const s = Math.max(el.width / img.naturalWidth, el.height / img.naturalHeight);
-        const w = img.naturalWidth * s, h = img.naturalHeight * s, ox = (el.width - w) / 2, oy = (el.height - h) * 0.22;
+        const w = img.naturalWidth * s, h = img.naturalHeight * s, ox = (el.width - w) / 2, oy = (el.height - h) * (window.innerWidth > 700 ? 0 : 0.22);
         for (let i = 0; i < cells.length; i++) {
           const v = cells[i] ?? 0; if (v <= 0.01) continue;
           cells[i] = v - dt * 0.9;
@@ -76,7 +76,7 @@ export function Hero() {
   const [narrow, setNarrow] = React.useState(false);
   React.useEffect(() => { const m = matchMedia("(max-width: 700px)"); const f = () => setNarrow(m.matches); f(); m.addEventListener("change", f); return () => m.removeEventListener("change", f); }, []);
   const clip = useTransform(p, [0, .55], [narrow ? "inset(22% 20% 18% 20% round 220px 220px 28px 28px)" : "inset(16% 37% 16% 37% round 220px 220px 28px 28px)", "inset(0% 0% 0% 0% round 0px 0px 0px 0px)"]);
-  const imgScale = useTransform(p, [0, .6], [1.25, 1]);
+  const imgScale = useTransform(p, [0, .6], [narrow ? 1.05 : .42, 1]);
   const ink = useTransform(p, [.1, .5], [1, 0]);
   const left = useTransform(p, [0, .5], ["0vw", "-60vw"]);
   const right = useTransform(p, [0, .5], ["0vw", "60vw"]);
@@ -90,9 +90,11 @@ export function Hero() {
     <AnimatePresence>{intro ? <Loader key="l" onDone={done} /> : null}</AnimatePresence>
     <div className="hx-sticky">
       <motion.div className="hx-frame" style={reduced ? undefined : { clipPath: clip }}>
-        <motion.img src={portrait} alt="Zahi Ammar, seated in a green armchair, wearing a white shirt and sage tie" className="hx-photo" style={reduced ? undefined : { scale: imgScale }} />
-        <motion.img src={portrait} alt="" aria-hidden className="hx-photo hx-ink" style={reduced ? { opacity: 0 } : { scale: imgScale, opacity: ink }} />
-        <PixelTrail disabled={reduced} />
+        <motion.div className="hx-layers" style={reduced ? undefined : { scale: imgScale }}>
+          <img src={portrait} alt="Zahi Ammar, seated in a green armchair, wearing a white shirt and sage tie" className="hx-photo" />
+          <motion.img src={portrait} alt="" aria-hidden className="hx-photo hx-ink" style={reduced ? { opacity: 0 } : { opacity: ink }} />
+          <PixelTrail disabled={reduced} />
+        </motion.div>
         <motion.div className="hx-veil" style={{ opacity: veil }} />
       </motion.div>
 

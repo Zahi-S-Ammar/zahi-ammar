@@ -1,18 +1,21 @@
 import * as React from "react";
-import { ArrowDown, ArrowUpRight, ArrowRight, Menu, X, Plus } from "lucide-react";
-import { Button, Magnetic, Mascot, Reveal, ScrollProgress, SpatialShowcase, type MascotMood } from "@/index";
+import { ArrowUpRight, Menu, X, Plus } from "lucide-react";
+import { Button, Mascot, Reveal, ScrollProgress, SpatialShowcase, type MascotMood } from "@/index";
 import { Hero } from "./hero";
 import { WorkStack, FigmaRoom } from "./work-sections";
+import { SkillsUniverse, CvTimeline, LetsTalk } from "./more-sections";
 
-const nav = [{ label: "Work", id: "work" }, { label: "Cases", id: "cases" }, { label: "About", id: "about" }, { label: "3D playground", id: "playground" }];
+const nav = [{ label: "Work", id: "work" }, { label: "Cases", id: "cases" }, { label: "Skills", id: "skills" }, { label: "CV", id: "cv" }, { label: "3D", id: "playground" }, { label: "Contact", id: "contact" }];
 
 const guideStops: Record<string, { x: number; mood: MascotMood; say: string }> = {
   top: { x: 82, mood: "happy", say: "Hey, I’m Zahi! Paint my photo with your cursor ✦" },
-  work: { x: 6, mood: "curious", say: "This watch system runs a whole business." },
+  work: { x: 6, mood: "curious", say: "Real products, real customers." },
   cases: { x: 80, mood: "excited", say: "Welcome to my Figma — keep scrolling!" },
   about: { x: 8, mood: "idle", say: "4+ years of turning ideas into products." },
   playground: { x: 80, mood: "curious", say: "Drag the watch, it shows the real time." },
-  contact: { x: 44, mood: "excited", say: "Let’s build something together!" },
+  skills: { x: 84, mood: "excited", say: "Hover a skill — watch it orbit!" },
+  cv: { x: 6, mood: "happy", say: "Grab my CV, it’s one click." },
+  contact: { x: 86, mood: "excited", say: "Let’s build something together!" },
 };
 
 /** Pixel Zahi floats across the page right-to-left, stopping at each section to talk. */
@@ -65,7 +68,9 @@ export function Portfolio() {
         <div className="spatial-caption"><span className="folio-label">STUDY 001 / TIME & MATERIAL</span><span>Interactive watch exploration · Elegance Moments</span></div>
         <div className="folio-section spatial-next"><Reveal><h3>Worlds in the making.</h3><p>Aetherborn, Gravewrought & character studies.<br />Game interfaces and Blender explorations.</p></Reveal><span className="folio-label">3D ART / SPATIAL UI / GAME HUD</span></div>
       </section>
-      <section id="contact" className="folio-section contact-section"><Reveal><span className="folio-label">05 / A GOOD CONVERSATION IS A GOOD START</span><h2>Have something<br /><em>in mind?</em></h2><Magnetic><Button asChild size="lg"><a href="mailto:zahiammar56@gmail.com">Let’s make it happen <ArrowUpRight /></a></Button></Magnetic><a className="email-link" href="mailto:zahiammar56@gmail.com">zahiammar56@gmail.com <ArrowRight size={18} /></a></Reveal></section>
+      <SkillsUniverse />
+      <CvTimeline />
+      <LetsTalk />
     </main>
     <footer className="portfolio-footer"><a className="wordmark" href="#top">zahi.</a><span>© {new Date().getFullYear()} Zahi Ammar</span><a href="#top">Back to top <ArrowUpRight size={15} /></a></footer>
     <FloatingGuide />
