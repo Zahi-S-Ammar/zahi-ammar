@@ -58,7 +58,7 @@ function StackCard({ p, i, total, progress }: { p: Project; i: number; total: nu
         <h3>{p.name}</h3>
         <p className="stack-line">{p.line}</p>
         <p className="stack-body">{p.body}</p>
-        {p.url ? <a href={p.url} target="_blank" rel="noopener noreferrer" className="stack-link">Visit live site <ArrowUpRight size={16} /></a> : <span className="stack-link">Case study · 2025</span>}
+        {p.url ? <a href={p.url} target="_blank" rel="noopener noreferrer" className="stack-link">Visit live site <ArrowUpRight size={16} /></a> : <span className="stack-link">Product & interface design</span>}
       </motion.div>
     </motion.article>
   </div>;

@@ -353,3 +353,42 @@ a.stack-link:hover { background: var(--foreground); color: var(--background); }
   .talk-grid { grid-template-columns: 1fr 1fr; } .talk-card.main { grid-column: 1 / -1; } .cv-track { padding-left: 34px; } .cv-dot { left: -29px; } .cv-item { padding: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { .sk-ring.r2 { animation: none; } }
+
+/* Editorial project context — kept outside the pinned visual showcases. */
+.project-stories { border-top: 1px solid var(--border); }
+.stories-intro { max-width: 640px; color: var(--muted-foreground); line-height: 1.8; margin-bottom: 48px; }
+.project-story { border-top: 1px solid var(--border); }
+.project-story summary { display: grid; grid-template-columns: 48px 1fr 24px; gap: 24px; align-items: center; padding: 28px 0; cursor: pointer; list-style: none; }
+.project-story summary::-webkit-details-marker { display: none; }
+.project-story summary:focus-visible, .cv-certifications summary:focus-visible { outline: 2px solid var(--ring); outline-offset: 6px; }
+.project-story summary h3 { font-family: var(--font-display); font-size: 36px; line-height: 1.15; margin-top: 8px; }
+.project-story summary svg { transition: transform .4s var(--ease-luxe); }
+.project-story[open] summary svg { transform: rotate(45deg); }
+.story-content { padding: 0 0 36px 72px; }
+.story-role { color: var(--gold); font-size: 14px; margin-bottom: 24px; }
+.story-content dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.story-content dt, .sk-practice dt { font-family: var(--font-mono); font-size: 11px; margin-bottom: 12px; }
+.story-content dd, .sk-practice dd { color: var(--muted-foreground); font-size: 14px; line-height: 1.8; }
+.story-focus { margin-top: 28px; font-size: 12px; color: var(--muted-foreground); }
+.sk-practice { border-top: 1px solid var(--border); padding-top: 40px; margin-top: 70px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px 64px; }
+.sk-practice > .folio-label { grid-column: 1 / -1; }
+.sk-practice h3 { font-family: var(--font-display); font-size: 40px; line-height: 1.1; }
+.sk-practice > p { font-size: 16px; line-height: 1.8; color: var(--muted-foreground); }
+.sk-practice dl { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+.cv-subheading { font-family: var(--font-mono); font-size: 12px; margin-top: 36px; }
+.cv-subheading + .cv-edu { margin-top: 16px; }
+.cv-certifications { border-top: 1px solid var(--border); margin-top: 28px; padding-top: 20px; }
+.cv-certifications summary { cursor: pointer; display: flex; justify-content: space-between; font-size: 14px; list-style: none; }
+.cv-certifications .cv-edu { margin-top: 20px; }
+.talk-brief { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-bottom: 40px; }
+.talk-brief > p { font-family: var(--font-display); font-size: 30px; line-height: 1.3; max-width: 600px; }
+.talk-brief .folio-label { color: var(--gold); }
+.talk-brief div p { margin-top: 12px; line-height: 1.8; color: color-mix(in oklch, var(--background) 75%, transparent); max-width: 480px; }
+@media (max-width: 700px) {
+  .project-story summary { grid-template-columns: 24px 1fr 20px; gap: 12px; }
+  .project-story summary h3 { font-size: 28px; overflow-wrap: anywhere; }
+  .story-content { padding-left: 36px; }
+  .story-content dl, .sk-practice, .sk-practice dl, .talk-brief { grid-template-columns: 1fr; gap: 24px; }
+  .sk-practice h3 { font-size: 32px; }
+  .talk-brief > p { font-size: 26px; }
+}

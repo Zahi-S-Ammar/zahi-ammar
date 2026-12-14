@@ -6,6 +6,14 @@ import cv from "@/assets/work/zahi_ammar_cv.pdf.asset.json";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
+const skillPractice = [
+  { title: "Find the right problem.", body: "I connect interviews, competitive audits and usability testing to user flows and information architecture. The aim is a product direction grounded in how people actually use it.", outputs: "Research insights · Journey maps · Wireframes · Interactive prototypes", work: "Applied at Adapt+, NextPlay and Pixel Company." },
+  { title: "Make the system hold together.", body: "I build Figma libraries with design tokens, multi-state variants and responsive auto-layout. Accessibility and Arabic RTL / LTR structure are part of the system, not finishing touches.", outputs: "Component libraries · Accessible states · Bilingual layouts · Handoff specifications", work: "Applied at GameDev Campus, Adapt+ and Saudi storefronts." },
+  { title: "Give the interface another dimension.", body: "I work with Blender modeling, shaders and environmental look-development, alongside typography and brand identity. In game interfaces, hierarchy must remain readable within real-time constraints.", outputs: "HUD layouts · Spatial assets · Material studies · Visual identity", work: "Applied at Aetherborn and personal 3D explorations." },
+  { title: "Stay involved after the prototype.", body: "My Computer Science background helps me collaborate directly on React, Next.js, TypeScript and Tailwind execution, with clear responsive specifications for engineering teams.", outputs: "Design-to-code systems · Front-end collaboration · Production specifications", work: "Applied at Adapt+ and GameDev Campus." },
+  { title: "Connect the product to its audience.", body: "For yallastudy.sa, I planned and optimized TikTok and Snapchat campaigns, combining audience targeting, creative testing and budget allocation with conversion-focused design.", outputs: "Campaign planning · Audience targeting · Creative tests · Optimization", work: "Applied to yallastudy.sa paid social acquisition." },
+];
+
 /* ---------------- Skills: orbit universe ---------------- */
 const skillSets = [
   { name: "Product & UX", glyph: "◎", tone: "oklch(0.58 0.1 75)", blurb: "From the first interview to the final flow.", tools: ["User research", "Interviews", "Information architecture", "Journey mapping", "Usability testing", "Heuristic audits", "Wireframing", "Gamification UX"] },
@@ -21,7 +29,9 @@ export function SkillsUniverse() {
   const mx = useMotionValue(0), my = useMotionValue(0);
   const rx = useSpring(useTransform(my, [-.5, .5], reduced ? [0, 0] : [14, -14]), { stiffness: 80, damping: 16 });
   const ry = useSpring(useTransform(mx, [-.5, .5], reduced ? [0, 0] : [-18, 18]), { stiffness: 80, damping: 16 });
-  const set = skillSets[active]!;
+  const set = skillSets[active] ?? skillSets[0];
+  const practice = skillPractice[active] ?? skillPractice[0];
+  if (!set || !practice) return null;
   return <section id="skills" className="sk">
     <div className="sk-head">
       <motion.span className="folio-label" initial={{ opacity: 0, x: -60 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 1, ease }}>03 / WHAT I BRING</motion.span>
@@ -52,19 +62,21 @@ export function SkillsUniverse() {
         <p className="sk-blurb">{set.blurb}</p>
       </div>
     </div>
+    <div className="sk-practice" aria-live="polite"><span className="folio-label">IN PRACTICE / {set.name.toUpperCase()}</span><h3>{practice.title}</h3><p>{practice.body}</p><dl><div><dt>What I bring</dt><dd>{practice.outputs}</dd></div><div><dt>Where it shows up</dt><dd>{practice.work}</dd></div></dl></div>
   </section>;
 }
 
 /* ---------------- CV: scroll-drawn timeline ---------------- */
 const timeline = [
-  { when: "2025 — Now", role: "Freelance Senior UI/UX & Product Designer", where: "Independent", body: "5+ web apps, B2B SaaS tools and storefronts — yallastudy.sa, nolo.sa, mqdar.sa — plus Figma systems built for Arabic RTL." },
+  { when: "Mar 2025 — Present", role: "Freelance Senior UI/UX & Product Designer", where: "Independent", body: "Directed research, wireframing, UI design and delivery for 5+ web applications, B2B SaaS tools and storefronts. Built scalable Figma libraries for Arabic RTL / LTR and managed TikTok and Snapchat acquisition campaigns for yallastudy.sa." },
   { when: "Co-founder", role: "Lead Product / UI/UX Designer", where: "Silicabook · Adapt+", body: "Turned static textbooks into accessible, personal lessons. WCAG 2.2 AA for neurodiverse and special-needs students." },
   { when: "Co-founder", role: "Lead Product Designer", where: "GameDev Campus", body: "Gamified learning paths, student dashboards and the Questboard project simulator, with a design system wired into production." },
   { when: "Jan — Jul 2026", role: "Game UI/UX & 3D Visual Designer", where: "Aetherborn · IncuGameCon Studios", body: "In-game HUD systems and Blender look-development aligned with real-time engine limits." },
   { when: "Product", role: "Product UI/UX & Brand Designer", where: "NextPlay · 82-0", body: "0-to-1 mobile product shipped on the Amazon Appstore — research, identity and the full component library." },
   { when: "Oct — Nov 2024", role: "UX/UI Designer (Trainee)", where: "Pixel Company", body: "Research, usability testing and accessibility audits for mobile and web prototypes." },
 ];
-const education = ["B.Sc. Computer Science — Arab Open University, 2026", "Full-Stack Web Engineering Bootcamp — 6 months", "Design User Experiences with Figma — LinkedIn Learning", "Digital Heroes Programme — PwC Middle East", "Project Management Program — INJAZ × PMI"];
+const education = ["B.Sc. Computer Science — Arab Open University, graduated 2026", "Full-Stack Web Engineering Bootcamp — Arab Open University, 6-month intensive program"];
+const certifications = ["Design User Experiences with Figma — LinkedIn Learning", "Digital Heroes Programme & Diploma — PwC Middle East / Kubicle", "Building Dashboards & Data Visualizations in Power BI — Kubicle", "Project Management Program — INJAZ Al-Arab × PMI", "Certified Scout Trainer (3 Beads Wood Badge) — Lebanese Scout Association / Arab Scout Federation"];
 
 export function CvTimeline() {
   const ref = React.useRef<HTMLDivElement>(null);
@@ -76,7 +88,8 @@ export function CvTimeline() {
       <motion.h2 initial={{ opacity: 0, x: -100 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 1.2, ease }}>The road <em>so far.</em></motion.h2>
       <div className="cv-stats">{[["4+", "years"], ["5+", "products shipped"], ["2", "co-founded"]].map(([n, l]) => <div key={l}><b>{n}</b><span>{l}</span></div>)}</div>
       <a className="cv-download" href={cv.url} download="Zahi_Ammar_CV.pdf" target="_blank" rel="noopener noreferrer"><Download size={18} /> Download my CV</a>
-      <ul className="cv-edu">{education.map(e => <li key={e}>{e}</li>)}</ul>
+      <h3 className="cv-subheading">Education</h3><ul className="cv-edu">{education.map(e => <li key={e}>{e}</li>)}</ul>
+      <details className="cv-certifications"><summary>Certifications & training <span>+</span></summary><ul className="cv-edu">{certifications.map(e => <li key={e}>{e}</li>)}</ul></details>
     </div>
     <div className="cv-track" ref={ref}>
       <motion.span className="cv-line" style={{ scaleY: line }} />
@@ -111,6 +124,7 @@ export function LetsTalk() {
       <motion.span style={reduced ? undefined : { x: rightX }}><em>talk.</em></motion.span>
     </motion.div>
     <h2 className="sr-only">Let’s talk</h2>
+    <div className="talk-brief"><p>A new product, a complex interface or a team looking for a hands-on designer — I’d love to hear what you’re working on.</p><div><span className="folio-label">A GOOD FIRST MESSAGE</span><p>Tell me about your product, the problem you want to solve and your timeline. Share a link or a few screens if you have them.</p></div></div>
     <div className="talk-grid">
       <a className="talk-card main" href="mailto:zahiammar56@gmail.com"><Mail /><span>Write to me</span><b>zahiammar56@gmail.com</b><ArrowUpRight className="talk-arrow" /></a>
       <button type="button" className="talk-card" onClick={copy}>{copied ? <Check /> : <Copy />}<span>{copied ? "Copied!" : "Copy email"}</span><b>One click</b></button>

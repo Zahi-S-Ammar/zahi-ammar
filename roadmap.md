@@ -3,3 +3,5 @@
 - [x] Create a stroke-to-photo opening portrait with hover and scroll motion.
 - [x] Present real work, skills, 3D exploration and email contact.
 - [x] Verify desktop, mobile, reduced motion and navigation.
+- [x] Enrich project stories, skills, background and contact information using the supplied CV and screenshots.
+- [x] Verify expanded content and interactions on desktop and mobile.
