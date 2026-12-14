@@ -68,7 +68,7 @@ export function SkillsUniverse() {
 
 /* ---------------- CV: scroll-drawn timeline ---------------- */
 const timeline = [
-  { when: "Mar 2025 — Present", role: "Freelance Senior UI/UX & Product Designer", where: "Independent", body: "Directed research, wireframing, UI design and delivery for 5+ web applications, B2B SaaS tools and storefronts. Built scalable Figma libraries for Arabic RTL / LTR and managed TikTok and Snapchat acquisition campaigns for yallastudy.sa." },
+  { when: "Mar 2025 — Present", role: "Freelance Senior UI/UX & Product Designer", where: "Independent", body: "Worked on 10+ projects across web applications, B2B SaaS tools and storefronts, from research and wireframing to UI design and delivery. Built scalable Figma libraries for Arabic RTL / LTR and managed TikTok and Snapchat acquisition campaigns for yallastudy.sa." },
   { when: "Co-founder", role: "Lead Product / UI/UX Designer", where: "Silicabook · Adapt+", body: "Turned static textbooks into accessible, personal lessons. WCAG 2.2 AA for neurodiverse and special-needs students." },
   { when: "Co-founder", role: "Lead Product Designer", where: "GameDev Campus", body: "Gamified learning paths, student dashboards and the Questboard project simulator, with a design system wired into production." },
   { when: "Jan — Jul 2026", role: "Game UI/UX & 3D Visual Designer", where: "Aetherborn · IncuGameCon Studios", body: "In-game HUD systems and Blender look-development aligned with real-time engine limits." },
@@ -86,7 +86,7 @@ export function CvTimeline() {
     <div className="cv-side">
       <motion.span className="folio-label" initial={{ opacity: 0, x: -60 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 1, ease }}>04 / CURRICULUM VITAE</motion.span>
       <motion.h2 initial={{ opacity: 0, x: -100 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 1.2, ease }}>The road <em>so far.</em></motion.h2>
-      <div className="cv-stats">{[["4+", "years"], ["5+", "products shipped"], ["2", "co-founded"]].map(([n, l]) => <div key={l}><b>{n}</b><span>{l}</span></div>)}</div>
+      <div className="cv-stats">{[["4+", "years"], ["10+", "projects"], ["2", "co-founded"]].map(([n, l]) => <div key={l}><b>{n}</b><span>{l}</span></div>)}</div>
       <a className="cv-download" href={cv.url} download="Zahi_Ammar_CV.pdf" target="_blank" rel="noopener noreferrer"><Download size={18} /> Download my CV</a>
       <h3 className="cv-subheading">Education</h3><ul className="cv-edu">{education.map(e => <li key={e}>{e}</li>)}</ul>
       <details className="cv-certifications"><summary>Certifications & training <span>+</span></summary><ul className="cv-edu">{certifications.map(e => <li key={e}>{e}</li>)}</ul></details>

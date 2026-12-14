@@ -7,6 +7,7 @@ import partners from "@/assets/work/elegance_partners.png.asset.json";
 import workspaces from "@/assets/work/elegance_workspaces.png.asset.json";
 import nolo from "@/assets/work/nolo_storefront.jpg.asset.json";
 import mqdar from "@/assets/work/mqdar_storefront.jpg.asset.json";
+import yallastudy from "@/assets/work/yallastudy_homepage.png.asset.json";
 
 function ShotMock({ url, src, alt }: { url: string; src: string; alt: string }) {
   return <div className="bm"><div className="bm-bar"><i /><i /><i /><span>{url}</span></div><img src={src} alt={alt} loading="lazy" className="bm-shot" /></div>;
@@ -20,17 +21,6 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 type Project = { name: string; kind: string; line: string; body: string; url?: string; tone: string; visual: React.ReactNode };
 
-function BrowserMock({ url, rtl, title, sub, tone }: { url: string; rtl: string; title: string; sub: string; tone: string }) {
-  return <div className="bm" style={{ ["--tone" as string]: tone }}>
-    <div className="bm-bar"><i /><i /><i /><span>{url}</span></div>
-    <div className="bm-body">
-      <div className="bm-nav"><b>{url.split(".")[0]}</b><span>EN | عربي</span></div>
-      <div className="bm-hero"><p dir="rtl" lang="ar">{rtl}</p><h4>{title}</h4><small>{sub}</small><span className="bm-cta">Get started</span></div>
-      <div className="bm-tiles">{[0, 1, 2].map(i => <span key={i} />)}</div>
-    </div>
-  </div>;
-}
-
 function EleganceVisual() {
   const shots = [dashboard.url, partners.url, workspaces.url];
   return <div className="ev">{shots.map((s, i) => <motion.img key={s} src={s} alt={["Elegance Moments dashboard", "Partner equity screen", "Workspace picker"][i]} loading="lazy"
@@ -39,7 +29,7 @@ function EleganceVisual() {
 
 const projects: Project[] = [
   { name: "Elegance Moments", kind: "B2B DESKTOP · PRODUCT DESIGN", line: "A clear view of a complex business.", body: "Inventory, workspaces and partner equity for a luxury watch trader — dense data made calm, in light and dark.", tone: "oklch(0.58 0.1 75)", visual: <EleganceVisual /> },
-  { name: "yallastudy.sa", kind: "STUDY ABROAD · RTL & GROWTH", line: "Design that brings students in.", body: "Arabic-first RTL interfaces plus paid social campaigns on TikTok and Snapchat — audience targeting, creative testing and conversion-focused optimization.", url: "https://yallastudy.sa", tone: "oklch(0.55 0.12 250)", visual: <BrowserMock url="yallastudy.sa" rtl="يلا ندرس برا" title="Your study journey starts here." sub="Campaigns · Landing pages · RTL UI" tone="oklch(0.55 0.12 250)" /> },
+  { name: "yallastudy.sa", kind: "STUDY ABROAD · RTL & GROWTH", line: "A clearer path to studying abroad.", body: "Arabic-first educational consultancy helping Saudi students study languages in the Philippines — clear program information and consultation journeys, supported by TikTok and Snapchat acquisition campaigns.", url: "https://yallastudy.sa", tone: "oklch(0.55 0.12 250)", visual: <ShotMock url="yallastudy.sa" src={yallastudy.url} alt="Actual yallastudy.sa homepage showing Arabic study-in-the-Philippines information over a library photograph" /> },
   { name: "nolo.sa", kind: "E-COMMERCE · BILINGUAL STOREFRONT", line: "Healthy breakfast, ready in a cup.", body: "A Saudi storefront for cornflakes and granola cups with no added sugar — bilingual Arabic/English navigation, product badges and family-box bundles.", url: "https://nolo.sa", tone: "oklch(0.62 0.15 55)", visual: <ShotMock url="nolo.sa" src={nolo.url} alt="nolo.sa storefront with Nolo cereal cups" /> },
   { name: "mqdar.sa", kind: "E-COMMERCE · ARABIC-FIRST", line: "A world of flavours, Saudi made.", body: "An Arabic-first storefront for Saudi coffee, spices and seeds — quick category access, curated bundles and trust signals like fast shipping and secure payment.", url: "https://mqdar.sa", tone: "oklch(0.5 0.17 25)", visual: <ShotMock url="mqdar.sa" src={mqdar.url} alt="mqdar.sa storefront with spice jars" /> },
 ];
