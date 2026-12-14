@@ -1,0 +1,193 @@
+import * as React from "react";
+import { motion, useScroll, useSpring, useTransform, useMotionValueEvent, type MotionValue } from "motion/react";
+import { ArrowUpRight, MousePointer2, Hand, Square, Type, Frame, Pen, MessageCircle, Play } from "lucide-react";
+import { useReducedMotion } from "@/index";
+import dashboard from "@/assets/work/elegance_dashboard.png.asset.json";
+import partners from "@/assets/work/elegance_partners.png.asset.json";
+import workspaces from "@/assets/work/elegance_workspaces.png.asset.json";
+
+const ease = [0.22, 1, 0.36, 1] as const;
+
+/* ------------------------------------------------------------------ */
+/* 01 — Sticky stack: each project slides in from alternating sides.   */
+/* ------------------------------------------------------------------ */
+
+type Project = { name: string; kind: string; line: string; body: string; url?: string; tone: string; visual: React.ReactNode };
+
+function BrowserMock({ url, rtl, title, sub, tone }: { url: string; rtl: string; title: string; sub: string; tone: string }) {
+  return <div className="bm" style={{ ["--tone" as string]: tone }}>
+    <div className="bm-bar"><i /><i /><i /><span>{url}</span></div>
+    <div className="bm-body">
+      <div className="bm-nav"><b>{url.split(".")[0]}</b><span>EN | عربي</span></div>
+      <div className="bm-hero"><p dir="rtl" lang="ar">{rtl}</p><h4>{title}</h4><small>{sub}</small><span className="bm-cta">Get started</span></div>
+      <div className="bm-tiles">{[0, 1, 2].map(i => <span key={i} />)}</div>
+    </div>
+  </div>;
+}
+
+function EleganceVisual() {
+  const shots = [dashboard.url, partners.url, workspaces.url];
+  return <div className="ev">{shots.map((s, i) => <motion.img key={s} src={s} alt={["Elegance Moments dashboard", "Partner equity screen", "Workspace picker"][i]} loading="lazy"
+    initial={{ opacity: 0, y: 60, rotate: i === 1 ? 0 : i === 0 ? -4 : 4 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .4 }} transition={{ duration: 1, delay: i * .15, ease }} />)}</div>;
+}
+
+const projects: Project[] = [
+  { name: "Elegance Moments", kind: "B2B DESKTOP · PRODUCT DESIGN", line: "A clear view of a complex business.", body: "Inventory, workspaces and partner equity for a luxury watch trader — dense data made calm, in light and dark.", tone: "oklch(0.58 0.1 75)", visual: <EleganceVisual /> },
+  { name: "yallastudy.sa", kind: "EDUCATION · BILINGUAL", line: "Study abroad, without the stress.", body: "Arabic-first journeys that mirror perfectly into English — every flow designed for RTL and LTR.", url: "https://yallastudy.sa", tone: "oklch(0.55 0.12 250)", visual: <BrowserMock url="yallastudy.sa" rtl="ادرس في الخارج بثقة" title="Your future, abroad." sub="Universities · Visas · Housing" tone="oklch(0.55 0.12 250)" /> },
+  { name: "nolo.sa", kind: "COMMERCE · ARABIC-FIRST", line: "Shopping that speaks your language.", body: "A commerce experience built around Arabic typography, trust signals and quick checkout.", url: "https://nolo.sa", tone: "oklch(0.6 0.13 30)", visual: <BrowserMock url="nolo.sa" rtl="تسوّق بسهولة" title="Everything, closer." sub="Fast delivery · Secure checkout" tone="oklch(0.6 0.13 30)" /> },
+  { name: "mqdar.sa", kind: "BUSINESS · PLATFORM", line: "Serious tools, friendly faces.", body: "A business platform where clarity beats clutter — structured dashboards and bilingual content.", url: "https://mqdar.sa", tone: "oklch(0.5 0.08 160)", visual: <BrowserMock url="mqdar.sa" rtl="منصتك لإدارة الأعمال" title="Run it all in one place." sub="Reports · Teams · Insights" tone="oklch(0.5 0.08 160)" /> },
+];
+
+function StackCard({ p, i, total, progress }: { p: Project; i: number; total: number; progress: MotionValue<number> }) {
+  const reduced = useReducedMotion();
+  const fromLeft = i % 2 === 0;
+  const start = i / total;
+  const scale = useTransform(progress, [start, 1], [1, reduced ? 1 : 1 - (total - i) * 0.04]);
+  return <div className="stack-slot" style={{ top: `calc(110px + ${i * 26}px)` }}>
+    <motion.article className="stack-card" style={{ scale, ["--tone" as string]: p.tone }} data-flip={fromLeft ? undefined : ""}>
+      <motion.div className="stack-visual" initial={reduced ? false : { x: fromLeft ? -220 : 220, opacity: 0, rotate: fromLeft ? -3 : 3 }} whileInView={{ x: 0, opacity: 1, rotate: 0 }} viewport={{ once: false, amount: .35 }} transition={{ duration: 1.1, ease }}>{p.visual}</motion.div>
+      <motion.div className="stack-copy" initial={reduced ? false : { x: fromLeft ? 220 : -220, opacity: 0 }} whileInView={{ x: 0, opacity: 1 }} viewport={{ once: false, amount: .35 }} transition={{ duration: 1.1, delay: .1, ease }}>
+        <span className="stack-index">0{i + 1}<small>/0{total}</small></span>
+        <span className="folio-label">{p.kind}</span>
+        <h3>{p.name}</h3>
+        <p className="stack-line">{p.line}</p>
+        <p className="stack-body">{p.body}</p>
+        {p.url ? <a href={p.url} target="_blank" rel="noopener noreferrer" className="stack-link">Visit live site <ArrowUpRight size={16} /></a> : <span className="stack-link">Case study · 2025</span>}
+      </motion.div>
+    </motion.article>
+  </div>;
+}
+
+export function WorkStack() {
+  const ref = React.useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  return <section id="work" ref={ref} className="work-stack">
+    <div className="ws-head">
+      <motion.span className="folio-label" initial={{ opacity: 0, x: -60 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 1, ease }}>01 / SELECTED WORK</motion.span>
+      <h2 className="ws-title">
+        <motion.span initial={{ x: "-40vw", opacity: 0 }} whileInView={{ x: 0, opacity: 1 }} viewport={{ once: true, amount: .5 }} transition={{ duration: 1.3, ease }}>From the first <em>why,</em></motion.span>
+        <motion.span initial={{ x: "40vw", opacity: 0 }} whileInView={{ x: 0, opacity: 1 }} viewport={{ once: true, amount: .5 }} transition={{ duration: 1.3, delay: .1, ease }}>to the final <em>wow.</em></motion.span>
+      </h2>
+    </div>
+    {projects.map((p, i) => <StackCard key={p.name} p={p} i={i} total={projects.length} progress={scrollYProgress} />)}
+  </section>;
+}
+
+/* ------------------------------------------------------------------ */
+/* 02 — The Figma room: a pinned, horizontally-scrolling design canvas */
+/* ------------------------------------------------------------------ */
+
+type Frame = { name: string; project: string; w: number; h: number; device: "mobile" | "web"; fill: string; font: string; colors: string[]; note: string; ui: React.ReactNode };
+
+const UI82 = () => <div className="m82">
+  <div className="m82-top"><span>Ranked</span><b>1,284 RP</b></div>
+  <div className="m82-vs"><div><i style={{ background: "#ff5a36" }} />You</div><strong>VS</strong><div><i style={{ background: "#7b5cff" }} />Rami_K</div></div>
+  <div className="m82-score"><span>82</span><em>—</em><span>0</span></div>
+  <span className="m82-btn">Find match</span>
+  <ol>{["Layla.M", "You", "Omar_77", "Nour"].map((n, i) => <li key={n} data-me={n === "You" || undefined}><b>{i + 1}</b>{n}<span>{2400 - i * 190}</span></li>)}</ol>
+  <nav>{["◎", "▲", "♛", "☺"].map(g => <span key={g}>{g}</span>)}</nav>
+</div>;
+
+const UICampus = () => <div className="gc">
+  <aside>{["Home", "Courses", "Quests", "Team"].map((n, i) => <span key={n} data-on={i === 1 || undefined}>{n}</span>)}</aside>
+  <div className="gc-main">
+    <h5>Good morning, Sara 👾</h5>
+    <div className="gc-cards">{[["Unity Basics", 72], ["Pixel Art", 45], ["Game Design", 90]].map(([n, v]) => <div key={n}><b>{n}</b><span><i style={{ width: `${v}%` }} /></span><small>{v}% complete</small></div>)}</div>
+    <div className="gc-badges">{["🏆", "⚡", "🎮", "⭐", "🔥"].map(b => <span key={b}>{b}</span>)}<p>Level 12 · 3,450 XP</p></div>
+  </div>
+</div>;
+
+const UIAdapt = () => <div className="ad">
+  <div className="ad-bar"><b>Adapt+</b><span className="ad-aa">WCAG 2.2 AA</span></div>
+  <div className="ad-lesson"><small>LESSON 4 · FRACTIONS</small><h5>What is ½ of 8?</h5><div className="ad-opts">{["2", "4", "6"].map((o, i) => <span key={o} data-ok={i === 1 || undefined}>{o}</span>)}</div></div>
+  <div className="ad-tools"><label>Text size<span><i /></span></label><label>Contrast<span className="ad-toggle"><i /></span></label><label>Read aloud<span className="ad-toggle on"><i /></span></label></div>
+</div>;
+
+const UIHud = () => <div className="hud">
+  <div className="hud-bars"><b>Aetherborn · Lv 34</b><span className="hp"><i /></span><span className="mp"><i /></span></div>
+  <div className="hud-map"><i /></div>
+  <div className="hud-quest"><small>QUEST</small>Find the Lich’s phylactery<br /><em>0 / 1</em></div>
+  <div className="hud-bar">{["Q", "W", "E", "R", "1", "2"].map((k, i) => <span key={k} data-cd={i === 2 || undefined}>{k}</span>)}</div>
+</div>;
+
+const UISilica = () => <div className="sb">
+  {[["Open app", 20, 20], ["Signed in?", 160, 20], ["Library", 300, 20], ["Onboarding", 160, 130], ["Read book", 300, 130]].map(([n, x, y], i) => <span key={n as string} className={i === 1 ? "diamond" : ""} style={{ left: x as number, top: y as number }}>{n}</span>)}
+  <svg viewBox="0 0 420 200"><path d="M110 40h45M250 40h45M205 62v62M250 150h45M360 62v62" /></svg>
+  <p>User flow · v3 · 14 screens</p>
+</div>;
+
+const UIMemora = () => <div className="mem">
+  <h5>Color World</h5>
+  <div className="mem-grid">{Array.from({ length: 12 }, (_, i) => <span key={i} data-lock={i > 7 || undefined} style={{ ["--h" as string]: `${i * 30}` }}>{i > 7 ? "🔒" : i + 1}<small>{i < 8 ? "★".repeat(3 - (i % 3)) : ""}</small></span>)}</div>
+  <span className="mem-play">Play</span>
+</div>;
+
+const frames: Frame[] = [
+  { name: "Match / Lobby", project: "82-0", w: 300, h: 600, device: "mobile", fill: "#0E0F14", font: "Clash Display", colors: ["#0E0F14", "#FF5A36", "#7B5CFF", "#F5F5F7"], note: "Competitive 1v1 — rank first, fight second.", ui: <UI82 /> },
+  { name: "Student / Courses", project: "Gamedev Campus", w: 580, h: 380, device: "web", fill: "#F4F7FB", font: "Satoshi", colors: ["#F4F7FB", "#3E7BFA", "#22C38E", "#151A2D"], note: "Learning that levels you up.", ui: <UICampus /> },
+  { name: "Lesson / Accessible", project: "Adapt+", w: 380, h: 520, device: "mobile", fill: "#FFFDF6", font: "Atkinson Hyperlegible", colors: ["#FFFDF6", "#1E3A2F", "#F2B33D", "#0B57D0"], note: "Designed for every learner, AA by default.", ui: <UIAdapt /> },
+  { name: "In-game / HUD", project: "Aetherborn", w: 620, h: 360, device: "web", fill: "#0A0B12", font: "Cinzel", colors: ["#0A0B12", "#C9A96E", "#D33F49", "#4D8CFF"], note: "Information at a glance, never in the way.", ui: <UIHud /> },
+  { name: "Flow / Reading", project: "Silicabook", w: 460, h: 300, device: "web", fill: "#FFFFFF", font: "Inter", colors: ["#FFFFFF", "#111827", "#6366F1", "#E5E7EB"], note: "Mapping the product before pixels.", ui: <UISilica /> },
+  { name: "Levels / Select", project: "Memora & Color World", w: 320, h: 560, device: "mobile", fill: "#FFF4E8", font: "Baloo 2", colors: ["#FFF4E8", "#FF6FA5", "#4CC9F0", "#FFD166"], note: "Big targets, bright rewards, tiny hands.", ui: <UIMemora /> },
+];
+
+export function FigmaRoom() {
+  const ref = React.useRef<HTMLElement>(null);
+  const track = React.useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  const [dist, setDist] = React.useState(0);
+  const [active, setActive] = React.useState(0);
+  React.useEffect(() => {
+    const el = track.current; if (!el) return;
+    const fit = () => setDist(Math.max(0, el.scrollWidth - (el.parentElement?.clientWidth ?? 0)));
+    fit(); const ro = new ResizeObserver(fit); ro.observe(el); return () => ro.disconnect();
+  }, []);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const p = useSpring(scrollYProgress, { stiffness: 80, damping: 22, mass: .4 });
+  const x = useTransform(p, [0.05, 0.95], [0, -dist]);
+  useMotionValueEvent(scrollYProgress, "change", v => setActive(Math.min(frames.length - 1, Math.max(0, Math.round(((v - .05) / .9) * (frames.length - 1))))));
+  const f = frames[active] ?? frames[0]!;
+  const zoom = useTransform(p, [0, .05], [0.92, 1]);
+
+  return <section id="cases" ref={ref} className="figma-room" style={{ height: reduced ? "auto" : `${frames.length * 70 + 60}vh` }} data-reduced={reduced || undefined}>
+    <div className="fr-sticky">
+      <div className="fr-intro">
+        <motion.span className="folio-label" initial={{ opacity: 0, x: -50 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 1, ease }}>02 / STRAIGHT FROM THE CANVAS</motion.span>
+        <motion.h2 initial={{ opacity: 0, x: 80 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 1.1, ease }}>Step inside <em>my Figma.</em></motion.h2>
+      </div>
+      <motion.div className="fg" style={{ scale: zoom }}>
+        <div className="fg-top">
+          <div className="fg-tools">{[MousePointer2, Frame, Square, Pen, Type, Hand, MessageCircle].map((I, i) => <span key={i} data-on={i === 0 || undefined}><I size={14} /></span>)}</div>
+          <span className="fg-file">Portfolio <small>/ {f.project}</small></span>
+          <div className="fg-right"><span className="fg-avatars"><i>Z</i><i>R</i><i>L</i></span><span className="fg-share">Share</span><Play size={13} /><span className="fg-zoom">100%</span></div>
+        </div>
+        <div className="fg-body">
+          <aside className="fg-layers">
+            <small>Pages</small><span data-on>Selected work</span><span>Design system</span><span>Archive</span>
+            <small>Layers</small>
+            {frames.map((fr, i) => <span key={fr.name} data-on={i === active || undefined}><Frame size={11} />{fr.project}<em>{fr.name}</em></span>)}
+          </aside>
+          <div className="fg-canvas">
+            <motion.div ref={track} className="fg-track" style={reduced ? undefined : { x }}>
+              {frames.map((fr, i) => <div key={fr.name} className="fg-frame" data-active={i === active || undefined} style={{ width: fr.w, height: fr.h }}>
+                <span className="fg-label">{fr.project} — {fr.name}</span>
+                <div className="fg-art" style={{ background: fr.fill }}>{fr.ui}</div>
+                {i === active ? <><span className="fg-h tl" /><span className="fg-h tr" /><span className="fg-h bl" /><span className="fg-h br" /><span className="fg-size">{fr.w} × {fr.h}</span></> : null}
+              </div>)}
+            </motion.div>
+            <motion.div className="fg-cursor" animate={{ x: [0, 60, 20, 0], y: [0, 30, -20, 0] }} transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}><MousePointer2 size={18} fill="currentColor" /><span>Zahi</span></motion.div>
+            <motion.div className="fg-cursor two" animate={{ x: [0, -40, 30, 0], y: [0, -30, 10, 0] }} transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}><MousePointer2 size={18} fill="currentColor" /><span>Client</span></motion.div>
+            <div className="fg-comment"><b>Client</b> Love this direction 😍 ship it?</div>
+          </div>
+          <aside className="fg-inspect">
+            <div className="fg-tabs"><span data-on>Design</span><span>Prototype</span></div>
+            <small>Frame</small><div className="fg-row"><span>W {f.w}</span><span>H {f.h}</span></div><div className="fg-row"><span>{f.device === "mobile" ? "iPhone 15" : "Desktop"}</span><span>Auto layout</span></div>
+            <small>Fill</small>{f.colors.map(c => <div key={c} className="fg-swatch"><i style={{ background: c }} />{c}<span>100%</span></div>)}
+            <small>Text</small><div className="fg-font">{f.font}<span>Semibold · 16/24</span></div>
+            <small>Designer’s note</small><p className="fg-note">{f.note}</p>
+          </aside>
+        </div>
+      </motion.div>
+    </div>
+  </section>;
+}

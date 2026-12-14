@@ -1,27 +1,15 @@
 import * as React from "react";
-import { motion } from "motion/react";
 import { ArrowDown, ArrowUpRight, ArrowRight, Menu, X, Plus } from "lucide-react";
-import { Button, Magnetic, Mascot, Reveal, ScrollProgress, SpatialShowcase, TiltCard, useReducedMotion, type MascotMood } from "@/index";
+import { Button, Magnetic, Mascot, Reveal, ScrollProgress, SpatialShowcase, type MascotMood } from "@/index";
 import { Hero } from "./hero";
-import dashboard from "@/assets/work/elegance_dashboard.png.asset.json";
-import partners from "@/assets/work/elegance_partners.png.asset.json";
-import workspaces from "@/assets/work/elegance_workspaces.png.asset.json";
+import { WorkStack, FigmaRoom } from "./work-sections";
 
 const nav = [{ label: "Work", id: "work" }, { label: "Cases", id: "cases" }, { label: "About", id: "about" }, { label: "3D playground", id: "playground" }];
-
-const cases = [
-  { name: "82-0", mark: "82", kind: "MOBILE · COMPETITIVE GAMING", body: "1v1 matches, live rankings and a dark UI library, shipped on the Amazon Appstore.", tags: ["Mobile UI", "UI library", "Game flows"], a: "oklch(0.72 0.12 30)", b: "oklch(0.55 0.1 300)" },
-  { name: "Gamedev Campus", mark: "GC", kind: "EDTECH · WEB PLATFORM", body: "Student portals, course modules and achievements that make learning feel like progress.", tags: ["Web app", "Gamification", "Dashboards"], a: "oklch(0.78 0.1 160)", b: "oklch(0.6 0.1 230)" },
-  { name: "Adapt+", mark: "A+", kind: "EDTECH · ACCESSIBILITY", body: "An adaptive learning SaaS designed to WCAG 2.2 AA, so every learner gets in.", tags: ["SaaS", "WCAG 2.2 AA", "Research"], a: "oklch(0.8 0.09 90)", b: "oklch(0.62 0.08 140)" },
-  { name: "Aetherborn", mark: "Æ", kind: "GAME · HUD & 3D", body: "Game HUD and spatial interface work, with Blender character studies like Gravewrought & Lich.", tags: ["Game HUD", "Blender", "Characters"], a: "oklch(0.6 0.12 280)", b: "oklch(0.72 0.085 80)" },
-  { name: "Silicabook", mark: "Sb", kind: "PRODUCT · DOCUMENTATION", body: "Mockups, flowcharts and documentation that turned a big idea into a buildable product.", tags: ["Flows", "Mockups", "Docs"], a: "oklch(0.75 0.08 220)", b: "oklch(0.85 0.05 95)" },
-  { name: "Memora & Color World", mark: "M", kind: "GAMES · APP FLOWS", body: "Playful game flows and level selects for young players, colourful and clear.", tags: ["Kids", "Level select", "Mobile"], a: "oklch(0.8 0.13 350)", b: "oklch(0.82 0.12 120)" },
-];
 
 const guideStops: Record<string, { x: number; mood: MascotMood; say: string }> = {
   top: { x: 82, mood: "happy", say: "Hey, I’m Zahi! Paint my photo with your cursor ✦" },
   work: { x: 6, mood: "curious", say: "This watch system runs a whole business." },
-  cases: { x: 78, mood: "excited", say: "Games, schools, apps — tilt the cards!" },
+  cases: { x: 80, mood: "excited", say: "Welcome to my Figma — keep scrolling!" },
   about: { x: 8, mood: "idle", say: "4+ years of turning ideas into products." },
   playground: { x: 80, mood: "curious", say: "Drag the watch, it shows the real time." },
   contact: { x: 44, mood: "excited", say: "Let’s build something together!" },
@@ -49,10 +37,6 @@ function FloatingGuide() {
 
 export function Portfolio() {
   const [menu, setMenu] = React.useState(false);
-  const [activeShot, setActiveShot] = React.useState(0);
-  const reduced = useReducedMotion();
-  const shots = [{ src: dashboard.url, name: "Dashboard" }, { src: partners.url, name: "Partners" }, { src: workspaces.url, name: "Workspaces" }];
-  const shot = shots[activeShot] ?? shots[0];
   React.useEffect(() => { document.documentElement.classList.remove("dark"); }, []);
   return <div className="portfolio">
     <ScrollProgress />
@@ -65,21 +49,9 @@ export function Portfolio() {
     </header>
     <main>
       <Hero />
-      <section id="work" className="folio-section work-section">
-        <Reveal><div className="section-topline"><span className="folio-label">01 / SELECTED WORK</span><span className="folio-label">PRODUCTS WITH PURPOSE</span></div><h2>From the first <em>why,</em><br />to the final <em>wow.</em></h2></Reveal>
-        <Reveal><article className="featured-project">
-          <div className="project-heading"><div><span className="folio-label">FEATURED / PRODUCT DESIGN</span><h3>Elegance Moments</h3></div><span className="project-index">01</span></div>
-          <div className="project-screen">{shot && <motion.img key={shot.name} src={shot.src} alt={`Elegance Moments watch business manager — ${shot.name}`} initial={reduced ? false : { opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .5 }} loading="lazy" />}</div>
-          <div className="project-meta"><p>A clear view of a complex business.<br /><span>Luxury watch inventory, workspaces & partner equity.</span></p><div className="shot-tabs" role="group" aria-label="Elegance Moments screens">{shots.map((s, index) => <Button key={s.name} variant={activeShot === index ? "primary" : "ghost"} size="sm" aria-pressed={activeShot === index} onClick={() => setActiveShot(index)}>{s.name}</Button>)}</div></div>
-        </article></Reveal>
-        <div className="project-list">{[{ name: "yallastudy.sa", kind: "Education · Bilingual experiences", url: "https://yallastudy.sa" }, { name: "nolo.sa", kind: "Commerce · Arabic-first design", url: "https://nolo.sa" }, { name: "mqdar.sa", kind: "Business · Digital platforms", url: "https://mqdar.sa" }].map((project, index) => <Reveal key={project.name}><a className="project-row" href={project.url} target="_blank" rel="noopener noreferrer"><span className="folio-label">0{index + 2}</span><h3>{project.name}</h3><span className="project-kind">{project.kind}</span><ArrowUpRight /></a></Reveal>)}</div>
-      </section>
-      <section id="cases" className="folio-section cases-section">
-        <Reveal><div className="section-topline"><span className="folio-label">02 / MORE CASE STUDIES</span><span className="folio-label">MOBILE · WEB · GAMES</span></div><h2>Every product,<br />its own <em>world.</em></h2></Reveal>
-        <div className="case-grid">{cases.map((c, index) => <Reveal key={c.name} delay={index * 70}><TiltCard className="case-card" style={{ ["--case-a" as string]: c.a, ["--case-b" as string]: c.b }}>
-          <div className="case-visual" aria-hidden><span className="case-orb" /><span className="case-word">{c.mark}</span></div>
-          <div className="case-body"><span className="folio-label">{c.kind}</span><h3>{c.name}</h3><p>{c.body}</p><ul>{c.tags.map(t => <li key={t}>{t}</li>)}</ul></div>
-        </TiltCard></Reveal>)}</div>
+      <WorkStack />
+      <FigmaRoom />
+      <section className="folio-section cases-section">
         <Reveal><div className="process-strip">{[["Discover", "Interviews, audits and the real problem."], ["Define", "Flows, architecture and success metrics."], ["Design", "Systems, prototypes and motion."], ["Deliver", "Handoff, build support and iteration."]].map(([t, b], i) => <div key={t}><span className="folio-label">0{i + 1}</span><h3>{t}</h3><p>{b}</p></div>)}</div></Reveal>
       </section>
       <section id="about" className="folio-section about-section">
