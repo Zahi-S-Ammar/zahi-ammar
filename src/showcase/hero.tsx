@@ -83,7 +83,7 @@ export function Hero() {
   const nameFade = useTransform(p, [.3, .5], [1, 0]);
   const outroY = useTransform(p, [.55, .8], [80, 0]);
   const outroO = useTransform(p, [.55, .75], [0, 1]);
-  const veil = useTransform(p, [.5, .8], [0, .55]);
+  const veil = useTransform(p, [.5, .75], [0, 1]);
   const intro = loading && !reduced;
 
   return <section id="top" ref={ref} className="hx" data-reduced={reduced || undefined}>
