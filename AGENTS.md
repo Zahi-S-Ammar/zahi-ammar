@@ -3,3 +3,6 @@
 - Showcase chrome lives in `src/showcase/` (excluded via `.dsignore`); routes render it per page because `__root` must stay providers-only.
 - Motion components must call `useReducedMotion` and skip transforms when it is true.
 - 3D lives in `spatial-scene.tsx`, lazy-imported by `SpatialShowcase` after mount, so three.js never runs during SSR.
+
+- The public portfolio lives in preview-only `src/showcase/portfolio.tsx` with its own stylesheet; legacy catalog URLs redirect to portfolio sections so the library source remains usable without showing its documentation.
+- Portrait effects reference the original photograph through SVG filters and masks, never a replacement portrait; Motion coordinates pointer and scroll reveals with reduced-motion fallbacks.
