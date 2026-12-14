@@ -3,7 +3,7 @@ import { Shell, Caption } from "@/showcase/shell";
 import { SectionHeading, Card } from "@/index";
 
 export const Route = createFileRoute("/typography")({
-  head: () => ({ meta: [{ title: "Typography — Obsidian Luxe" }, { name: "description", content: "Instrument Serif, Geist and JetBrains Mono: the type scale of Zahi Ammar's portfolio system." }, { property: "og:title", content: "Typography — Obsidian Luxe" }, { property: "og:description", content: "Instrument Serif, Geist and JetBrains Mono: the type scale of Zahi Ammar's portfolio system." }] }),
+  head: () => ({ meta: [{ title: "Typography — Ivory Luxe" }, { name: "description", content: "Instrument Serif, Geist and JetBrains Mono: the type scale of Zahi Ammar's portfolio system." }, { property: "og:title", content: "Typography — Ivory Luxe" }, { property: "og:description", content: "Instrument Serif, Geist and JetBrains Mono: the type scale of Zahi Ammar's portfolio system." }] }),
   component: Typography,
 });
 

@@ -8,10 +8,9 @@
 @import "@fontsource/jetbrains-mono/500.css";
 
 /* Obsidian Luxe — Zahi Ammar portfolio design system.
-   Dark is the default theme; add `.light` on <html> for the ivory theme. */
+   Ivory light is the default theme; add `.dark` on <html> for obsidian. */
 
 @custom-variant dark (&:is(.dark *));
-@custom-variant light (&:is(.light *));
 
 @theme inline {
   --font-sans: "Geist Variable", "Geist", ui-sans-serif, system-ui, sans-serif;
@@ -53,6 +52,14 @@
   --color-gold-soft: var(--gold-soft);
   --color-gold-foreground: var(--gold-foreground);
   --color-sage: var(--sage);
+  --color-pixel-hair: var(--pixel-hair);
+  --color-pixel-skin: var(--pixel-skin);
+  --color-pixel-skin-shade: var(--pixel-skin-shade);
+  --color-pixel-beard: var(--pixel-beard);
+  --color-pixel-shirt: var(--pixel-shirt);
+  --color-pixel-tie: var(--pixel-tie);
+  --color-pixel-jacket: var(--pixel-jacket);
+  --color-pixel-eye: var(--pixel-eye);
   --color-success: var(--success);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
@@ -77,6 +84,47 @@
 
 :root {
   --radius: 0.875rem;
+  --background: oklch(0.985 0.003 95);
+  --surface: oklch(0.965 0.005 90);
+  --elevated: oklch(1 0 0);
+  --foreground: oklch(0.18 0.005 285);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.17 0.006 285);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.17 0.006 285);
+  --primary: oklch(0.17 0.006 285);
+  --primary-foreground: oklch(0.975 0.006 90);
+  --secondary: oklch(0.93 0.008 90);
+  --secondary-foreground: oklch(0.17 0.006 285);
+  --muted: oklch(0.93 0.008 90);
+  --muted-foreground: oklch(0.45 0.01 285);
+  --accent: oklch(0.92 0.03 85);
+  --accent-foreground: oklch(0.17 0.006 285);
+  --gold: oklch(0.58 0.1 75);
+  --gold-soft: oklch(0.58 0.1 75 / 12%);
+  --gold-foreground: oklch(0.99 0 0);
+  --sage: oklch(0.5 0.06 155);
+  --success: oklch(0.52 0.13 155);
+  --destructive: oklch(0.55 0.2 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  /* Pixel Zahi sprite palette (character skin/hair, not UI color) */
+  --pixel-hair: oklch(0.28 0.03 55);
+  --pixel-skin: oklch(0.82 0.06 60);
+  --pixel-skin-shade: oklch(0.7 0.07 50);
+  --pixel-beard: oklch(0.34 0.035 55);
+  --pixel-shirt: oklch(0.98 0.004 95);
+  --pixel-tie: oklch(0.74 0.05 155);
+  --pixel-jacket: oklch(0.24 0.006 285);
+  --pixel-eye: oklch(0.16 0.01 285);
+  --border: oklch(0.92 0.004 95);
+  --input: oklch(0 0 0 / 14%);
+  --ring: oklch(0.58 0.1 75);
+  --shadow-soft: 0 1px 2px oklch(0 0 0 / 6%), 0 8px 24px oklch(0 0 0 / 6%);
+  --shadow-lift: 0 2px 4px oklch(0 0 0 / 6%), 0 24px 60px oklch(0 0 0 / 12%);
+  --shadow-glow: 0 0 0 1px oklch(0.58 0.1 75 / 30%), 0 10px 40px oklch(0.58 0.1 75 / 18%);
+}
+
+.dark {
   --background: oklch(0.13 0.004 285);
   --surface: oklch(0.17 0.005 285);
   --elevated: oklch(0.21 0.006 285);
@@ -108,36 +156,6 @@
   --shadow-glow: 0 0 0 1px oklch(0.76 0.085 80 / 30%), 0 10px 40px oklch(0.76 0.085 80 / 22%);
 }
 
-.light {
-  --background: oklch(0.975 0.006 90);
-  --surface: oklch(0.955 0.008 90);
-  --elevated: oklch(1 0 0);
-  --foreground: oklch(0.17 0.006 285);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.17 0.006 285);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.17 0.006 285);
-  --primary: oklch(0.17 0.006 285);
-  --primary-foreground: oklch(0.975 0.006 90);
-  --secondary: oklch(0.93 0.008 90);
-  --secondary-foreground: oklch(0.17 0.006 285);
-  --muted: oklch(0.93 0.008 90);
-  --muted-foreground: oklch(0.45 0.01 285);
-  --accent: oklch(0.92 0.03 85);
-  --accent-foreground: oklch(0.17 0.006 285);
-  --gold: oklch(0.58 0.1 75);
-  --gold-soft: oklch(0.58 0.1 75 / 12%);
-  --gold-foreground: oklch(0.99 0 0);
-  --sage: oklch(0.5 0.06 155);
-  --success: oklch(0.52 0.13 155);
-  --destructive: oklch(0.55 0.2 25);
-  --border: oklch(0 0 0 / 9%);
-  --input: oklch(0 0 0 / 14%);
-  --ring: oklch(0.58 0.1 75);
-  --shadow-soft: 0 1px 2px oklch(0 0 0 / 6%), 0 8px 24px oklch(0 0 0 / 6%);
-  --shadow-lift: 0 2px 4px oklch(0 0 0 / 6%), 0 24px 60px oklch(0 0 0 / 12%);
-  --shadow-glow: 0 0 0 1px oklch(0.58 0.1 75 / 30%), 0 10px 40px oklch(0.58 0.1 75 / 18%);
-}
 
 @utility grain {
   position: relative;

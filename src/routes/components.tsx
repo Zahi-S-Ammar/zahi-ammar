@@ -5,15 +5,16 @@ import { Shell, Caption } from "@/showcase/shell";
 import {
   Avatar, Badge, Button, Card, CardDescription, CardTitle, Input, Label, Magnetic, Marquee, Mascot,
   ProjectCard, Reveal, SectionHeading, SplitText, Stat, Textarea, TiltCard, type MascotMood,
+  SpatialShowcase,
 } from "@/index";
 import portrait from "@/assets/photography/zahi-portrait.jpg";
 
 export const Route = createFileRoute("/components")({
   head: () => ({
     meta: [
-      { title: "Components — Obsidian Luxe" },
+      { title: "Components — Ivory Luxe" },
       { name: "description", content: "Every interactive component of Zahi Ammar's portfolio design system, with variants, states and code." },
-      { property: "og:title", content: "Components — Obsidian Luxe" },
+      { property: "og:title", content: "Components — Ivory Luxe" },
       { property: "og:description", content: "Every interactive component of Zahi Ammar's portfolio design system, with variants, states and code." },
     ],
   }),
@@ -43,7 +44,7 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
   return <div className="flex flex-col gap-3"><Caption>{label}</Caption><div className="flex flex-wrap items-center gap-4">{children}</div></div>;
 }
 
-const items = ["Button", "Badge", "Card", "Field", "SectionHeading", "Reveal", "SplitText", "Magnetic", "TiltCard", "ProjectCard", "Marquee", "Stat", "Avatar", "Mascot", "ScrollMascot", "ScrollProgress", "Composition"];
+const items = ["Button", "Badge", "Card", "Field", "SectionHeading", "Reveal", "SplitText", "Magnetic", "TiltCard", "ProjectCard", "Marquee", "Stat", "Avatar", "Mascot", "ScrollMascot", "SpatialShowcase", "ScrollProgress", "Composition"];
 
 function Components() {
   const [q, setQ] = React.useState("");
@@ -122,8 +123,8 @@ function Components() {
           <Spec id="Avatar" name="Avatar" code={`<Avatar src={portrait} alt="Zahi Ammar" size="lg" ring />`}>
             <Row label="size · shape · ring">{(["sm", "md", "lg"] as const).map((s) => <Avatar key={s} src={portrait} alt="Zahi Ammar" size={s} />)}<Avatar src={portrait} alt="Zahi Ammar" size="lg" ring /><Avatar src={portrait} alt="Zahi Ammar" size="lg" shape="rounded" /></Row>
           </Spec>
-          <Spec id="Mascot" name="Mascot" code={`<Mascot mood="happy" size="lg" label="Orbi" />`}>
-            <Row label="mood — move your cursor, Orbi watches">
+          <Spec id="Mascot" name="Mascot" code={`<Mascot mood="happy" size="lg" label="Pixel Zahi" />`}>
+            <Row label="mood — move your cursor, Pixel Zahi watches">
               {(["idle", "happy", "curious", "excited", "sleepy"] as const).map((m) => (
                 <button key={m} onClick={() => setMood(m)} className="flex flex-col items-center gap-2 rounded-2xl p-3 outline-none hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring aria-pressed:bg-secondary" aria-pressed={mood === m}>
                   <Mascot mood={m} size="md" /><Caption>{m}</Caption>
@@ -133,7 +134,10 @@ function Components() {
             <Row label="size"><Mascot size="sm" mood={mood} /><Mascot size="md" mood={mood} /><Mascot size="lg" mood={mood} /></Row>
           </Spec>
           <Spec id="ScrollMascot" name="ScrollMascot" code={`<ScrollMascot messages={[[0, "Hi!"], [0.5, "Halfway"]]} sleepAfter={6} />`}>
-            <p className="text-muted-foreground">Look right → Orbi rides along as you scroll, gets excited when you scroll fast, talks at milestones and falls asleep after 6 seconds of stillness.</p>
+            <p className="text-muted-foreground">Look right → Pixel Zahi rides along as you scroll, gets excited when you scroll fast, talks at milestones and falls asleep after 6 seconds of stillness.</p>
+          </Spec>
+          <Spec id="SpatialShowcase" name="SpatialShowcase" code={`<SpatialShowcase scene="watch" size="lg" label="3D gold watch" />`}>
+            <Row label="scene — drag to rotate"><div className="grid w-full gap-6 md:grid-cols-2"><SpatialShowcase scene="watch" size="md" label="3D gold watch showing the real time" /><SpatialShowcase scene="artifact" size="md" surface="elevated" label="Floating gold sculpture" /></div></Row>
           </Spec>
           <Spec id="ScrollProgress" name="ScrollProgress" code={`<ScrollProgress />`}>
             <p className="text-muted-foreground">The gold hairline at the very top of the window fills as you scroll.</p>

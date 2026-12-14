@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ColorsRouteImport } from './routes/colors'
 import { Route as ComponentsRouteImport } from './routes/components'
 import { Route as TypographyRouteImport } from './routes/typography'
+import { Route as WorkRouteImport } from './routes/work'
 import { Route as Char91__componentChar93PreviewSplatRouteImport } from './routes/[__component].preview.$'
 import { Route as Char91__mockupChar93PreviewSplatRouteImport } from './routes/[__mockup].preview.$'
 
@@ -36,6 +37,11 @@ const TypographyRoute = TypographyRouteImport.update({
   path: '/typography',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkRoute = WorkRouteImport.update({
+  id: '/work',
+  path: '/work',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const Char91__componentChar93PreviewSplatRoute =
   Char91__componentChar93PreviewSplatRouteImport.update({
     id: '/__component/preview/$',
@@ -54,6 +60,7 @@ export interface FileRoutesByFullPath {
   '/colors': typeof ColorsRoute
   '/components': typeof ComponentsRoute
   '/typography': typeof TypographyRoute
+  '/work': typeof WorkRoute
   '/__component/preview/$': typeof Char91__componentChar93PreviewSplatRoute
   '/__mockup/preview/$': typeof Char91__mockupChar93PreviewSplatRoute
 }
@@ -62,6 +69,7 @@ export interface FileRoutesByTo {
   '/colors': typeof ColorsRoute
   '/components': typeof ComponentsRoute
   '/typography': typeof TypographyRoute
+  '/work': typeof WorkRoute
   '/__component/preview/$': typeof Char91__componentChar93PreviewSplatRoute
   '/__mockup/preview/$': typeof Char91__mockupChar93PreviewSplatRoute
 }
@@ -71,6 +79,7 @@ export interface FileRoutesById {
   '/colors': typeof ColorsRoute
   '/components': typeof ComponentsRoute
   '/typography': typeof TypographyRoute
+  '/work': typeof WorkRoute
   '/__component/preview/$': typeof Char91__componentChar93PreviewSplatRoute
   '/__mockup/preview/$': typeof Char91__mockupChar93PreviewSplatRoute
 }
@@ -81,6 +90,7 @@ export interface FileRouteTypes {
     | '/colors'
     | '/components'
     | '/typography'
+    | '/work'
     | '/__component/preview/$'
     | '/__mockup/preview/$'
   fileRoutesByTo: FileRoutesByTo
@@ -89,6 +99,7 @@ export interface FileRouteTypes {
     | '/colors'
     | '/components'
     | '/typography'
+    | '/work'
     | '/__component/preview/$'
     | '/__mockup/preview/$'
   id:
@@ -97,6 +108,7 @@ export interface FileRouteTypes {
     | '/colors'
     | '/components'
     | '/typography'
+    | '/work'
     | '/__component/preview/$'
     | '/__mockup/preview/$'
   fileRoutesById: FileRoutesById
@@ -106,6 +118,7 @@ export interface RootRouteChildren {
   ColorsRoute: typeof ColorsRoute
   ComponentsRoute: typeof ComponentsRoute
   TypographyRoute: typeof TypographyRoute
+  WorkRoute: typeof WorkRoute
   Char91__componentChar93PreviewSplatRoute: typeof Char91__componentChar93PreviewSplatRoute
   Char91__mockupChar93PreviewSplatRoute: typeof Char91__mockupChar93PreviewSplatRoute
 }
@@ -140,6 +153,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TypographyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/work': {
+      id: '/work'
+      path: '/work'
+      fullPath: '/work'
+      preLoaderRoute: typeof WorkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/__component/preview/$': {
       id: '/__component/preview/$'
       path: '/__component/preview/$'
@@ -162,6 +182,7 @@ const rootRouteChildren: RootRouteChildren = {
   ColorsRoute: ColorsRoute,
   ComponentsRoute: ComponentsRoute,
   TypographyRoute: TypographyRoute,
+  WorkRoute: WorkRoute,
   Char91__componentChar93PreviewSplatRoute:
     Char91__componentChar93PreviewSplatRoute,
   Char91__mockupChar93PreviewSplatRoute: Char91__mockupChar93PreviewSplatRoute,

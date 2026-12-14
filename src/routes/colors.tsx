@@ -3,7 +3,7 @@ import { Shell, Caption } from "@/showcase/shell";
 import { SectionHeading } from "@/index";
 
 export const Route = createFileRoute("/colors")({
-  head: () => ({ meta: [{ title: "Colors — Obsidian Luxe" }, { name: "description", content: "Semantic color tokens of the Obsidian Luxe portfolio design system, in dark and light." }, { property: "og:title", content: "Colors — Obsidian Luxe" }, { property: "og:description", content: "Semantic color tokens of the Obsidian Luxe portfolio design system, in dark and light." }] }),
+  head: () => ({ meta: [{ title: "Colors — Ivory Luxe" }, { name: "description", content: "Semantic color tokens of the Ivory Luxe portfolio design system, in dark and light." }, { property: "og:title", content: "Colors — Ivory Luxe" }, { property: "og:description", content: "Semantic color tokens of the Ivory Luxe portfolio design system, in dark and light." }] }),
   component: Colors,
 });
 
@@ -16,7 +16,7 @@ const groups: Array<[string, Array<[string, string, string]>]> = [
 function Colors() {
   return (
     <Shell>
-      <SectionHeading eyebrow="01 — Color" title="Obsidian, ivory & champagne gold" description="Three hues do all the work. Always reach for the token — never a raw value. Toggle the theme to check both modes." />
+      <SectionHeading eyebrow="01 — Color" title="Ivory, obsidian & champagne gold" description="Three hues do all the work. Always reach for the token — never a raw value. Toggle the theme to check both modes." />
       <div className="mt-16 flex flex-col gap-16">
         {groups.map(([name, items]) => (
           <section key={name} className="flex flex-col gap-6">

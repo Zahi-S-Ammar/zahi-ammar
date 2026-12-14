@@ -8,11 +8,12 @@ const nav = [
   { to: "/colors", label: "Colors" },
   { to: "/typography", label: "Typography" },
   { to: "/components", label: "Components" },
+  { to: "/work", label: "Work" },
 ] as const;
 
 export function Shell({ children }: { children: React.ReactNode }) {
-  const [light, setLight] = React.useState(false);
-  React.useEffect(() => { document.documentElement.classList.toggle("light", light); }, [light]);
+  const [dark, setDark] = React.useState(false);
+  React.useEffect(() => { document.documentElement.classList.toggle("dark", dark); }, [dark]);
   return (
     <div className="grain min-h-screen bg-background">
       <ScrollProgress />
@@ -27,14 +28,14 @@ export function Shell({ children }: { children: React.ReactNode }) {
               </Link>
             ))}
           </nav>
-          <Button variant="outline" size="icon" aria-label={light ? "Switch to dark theme" : "Switch to light theme"} onClick={() => setLight((v) => !v)}>
-            {light ? <Moon /> : <Sun />}
+          <Button variant="outline" size="icon" aria-label={dark ? "Switch to light theme" : "Switch to dark theme"} onClick={() => setDark((v) => !v)}>
+            {dark ? <Sun /> : <Moon />}
           </Button>
         </div>
       </header>
       <main className="mx-auto max-w-7xl px-6 py-16">{children}</main>
-      <ScrollMascot className="hidden md:block" messages={[[0, "Hi, I'm Orbi!"], [0.35, "Ooh, nice tokens"], [0.75, "Almost there…"], [0.97, "Let's build!"]]} />
-      <footer className="border-t border-border py-10 text-center font-mono text-eyebrow uppercase tracking-[0.18em] text-muted-foreground">Obsidian Luxe · Design system for Zahi Ammar</footer>
+      <ScrollMascot className="hidden md:block" messages={[[0, "Hi, I'm Zahi!"], [0.35, "Ooh, nice tokens"], [0.75, "Almost there…"], [0.97, "Let's build!"]]} />
+      <footer className="border-t border-border py-10 text-center font-mono text-eyebrow uppercase tracking-[0.18em] text-muted-foreground">Ivory Luxe · Design system for Zahi Ammar</footer>
     </div>
   );
 }

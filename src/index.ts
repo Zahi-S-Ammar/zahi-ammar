@@ -14,5 +14,6 @@ export * from "./components/ds/stat";
 export * from "./components/ds/avatar";
 export * from "./components/ds/scroll-progress";
 export * from "./components/ds/mascot";
+export * from "./components/ds/spatial-showcase";
 export { cn } from "./lib/utils";
 export { useReducedMotion } from "./lib/use-reduced-motion";

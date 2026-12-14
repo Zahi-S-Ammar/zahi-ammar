@@ -1,17 +1,18 @@
-# Obsidian Luxe — Zahi Ammar Portfolio Design System
+# Ivory Luxe — Zahi Ammar Portfolio Design System
 
 Dark, cinematic, expensive. Built for an immersive 3D UI/UX portfolio: lots of black space, an editorial serif, champagne-gold accents, and motion that responds to the visitor.
 
 ## Philosophy
-- **Restraint reads as luxury.** Three hues: obsidian, ivory, gold. Gold is a spotlight — one gold action per view.
-- **Everything reacts.** Hover, scroll and cursor all produce feedback (tilt, magnetic pull, reveals, Orbi the mascot).
+- **Restraint reads as luxury.** Three hues: ivory, obsidian ink, champagne gold. Gold is a spotlight — one gold action per view.
+- **Everything reacts.** Hover, scroll and cursor all produce feedback (tilt, magnetic pull, reveals, Pixel Zahi, the 8-bit character).
 - **Motion is slow and smooth.** Use `ease-luxe` and 500–1000ms durations. No snappy linear transitions.
 - **Accessibility is non-negotiable (WCAG 2.2 AA).** Every motion component respects `prefers-reduced-motion`.
 
 ## Setup
 - Import the theme once: `import "@/design-system/obsidian-luxe/styles.css"` (or merge it into the app's entry CSS).
 - Fonts (Geist, Instrument Serif, JetBrains Mono) are bundled via @fontsource imports inside styles.css — no extra links needed.
-- Dark is the default. Add the `light` class to `<html>` for the ivory theme.
+- Light ivory is the default. Add the `dark` class to `<html>` for the obsidian theme.
+- `SpatialShowcase` renders interactive 3D (three.js, React Three Fiber, drei). It lazy-loads in the browser; install `three @react-three/fiber @react-three/drei` in the consumer.
 
 ## Hard rules
 - Use tokens only: `bg-background`, `bg-surface`, `bg-elevated`, `text-muted-foreground`, `bg-gold`, `shadow-lift`… never raw hex/oklch.
@@ -34,3 +35,10 @@ Dark, cinematic, expensive. Built for an immersive 3D UI/UX portfolio: lots of b
 ```
 
 See `design-tokens.md` and `components.md` for the full token and component lists.
+
+## Craft rules (Impeccable · Unslop · Hairline)
+- 1px hairline borders (`border-border`) and soft shadows; never heavy drop shadows or glowing neon.
+- No generic AI tropes: no purple gradients, floating blobs, filler icons or stock "dashboard" mockups — show Zahi's real work.
+- Editorial hierarchy: one display headline per view, generous negative space, 8pt rhythm.
+- Use `SpatialShowcase` for 3D case-study stages (one per section); drag-to-rotate, still under reduced motion.
+- `Mascot` / `ScrollMascot` are Pixel Zahi — keep the sprite palette (`--pixel-*`) for the character only, never for UI.
