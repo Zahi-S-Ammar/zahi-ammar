@@ -10,7 +10,7 @@ Dark, cinematic, expensive. Built for an immersive 3D UI/UX portfolio: lots of b
 
 ## Setup
 - Import the theme once: `import "@/design-system/obsidian-luxe/styles.css"` (or merge it into the app's entry CSS).
-- Load fonts in the root head: Geist, Instrument Serif, JetBrains Mono from Google Fonts.
+- Fonts (Geist, Instrument Serif, JetBrains Mono) are bundled via @fontsource imports inside styles.css — no extra links needed.
 - Dark is the default. Add the `light` class to `<html>` for the ivory theme.
 
 ## Hard rules

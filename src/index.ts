@@ -1,3 +1,4 @@
+import "./styles.css";
 export * from "./components/ds/button";
 export * from "./components/ds/badge";
 export * from "./components/ds/card";
