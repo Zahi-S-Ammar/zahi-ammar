@@ -1,0 +1,719 @@
+{
+  "meta": {
+    "name": "The Reading Room",
+    "package": "@ws-fqqterqxhsqowfgykb6s/d9e285b1-6635-45ad-909b-9765b131dddb",
+    "version": "1.0.0",
+    "framework": "react",
+    "css_framework": "tailwind",
+    "starter_template": "custom_design_system",
+    "theme_files": [
+      "src/styles.css"
+    ],
+    "source_type": "local",
+    "source_manifest": {
+      "#enrichment": "4393f1eeead47315a2eb630e27915990cfc0c07e6a5ac9adb710cf909bc37df1",
+      ".dsignore": "2c7d76468c15bc0f1499420154f01ae3",
+      ".gitignore": "6059213806e442947666752f3db6bfdc",
+      ".lovable/meta.yaml": "86a17ac0d6b10fddfde4cdc325cb93a7",
+      ".lovable/north-star/north-star.md": "ed2a9f7c5866fd917d1d66df81050d26",
+      ".lovable/project.json": "4dce0d43eec24a485108a55227b6ab91",
+      ".lovable/sources.yaml": "d60f4c15e1261caabb4a28841c7246e9",
+      ".lovable/system.md": "74f2650b57ad058bf98680e1ef9ba87e",
+      "AGENTS.md": "f1d0fc3509fc00fb190ffa72b9906290",
+      "README.md": "219e70a5f6d3bcf9e4254d88e2c14a1c",
+      "bunfig.toml": "25f4c8696b22b0943db7191e0cdf7942",
+      "components.json": "30d3d035361ce807021f5c54620962e9",
+      "eslint.config.js": "1b68885bb513c6396cb8f0606bbd892b",
+      "lovable.toml": "956f55f44ff7952457c73fd1122d6bcd",
+      "mockupPreviewPlugin.ts": "331c56b72ab88e9510bdaf1f21f2370e",
+      "package.json": "e3a8fe8c0d912ddfb975d58b7bfa1cc8",
+      "public/favicon.ico": "9f504444f85a5af2eef9264b02ae40be",
+      "src/assets/photography/zahi-portrait.jpg": "b0db4dc59414d6e39b2c43cd02a6d1ff",
+      "src/components/ds/avatar.tsx": "0e8e8e3423071b1e7639e4b866a6475a",
+      "src/components/ds/badge.tsx": "52fec40cd17dfd0036c30e7bcd15123c",
+      "src/components/ds/button.tsx": "410095eccf91c28ccd603942fd3e6226",
+      "src/components/ds/card.tsx": "c68b76dc60d73a314a46929f588252f4",
+      "src/components/ds/field.tsx": "38342fef481bad04f2aeaddc3bc6dd64",
+      "src/components/ds/magnetic.tsx": "1ec40e130c0958e974216a2574f5c60e",
+      "src/components/ds/marquee.tsx": "3e02d85fb311cebcd69ba3c533a64b73",
+      "src/components/ds/mascot.tsx": "1e82d152d0d3087661b66f8df1e18217",
+      "src/components/ds/project-card.tsx": "f3093e4953a048d5385af5d3727600ab",
+      "src/components/ds/reveal.tsx": "24ceae6a9d35a4e0b03d4042d497b6fb",
+      "src/components/ds/scroll-progress.tsx": "6f08575e3df4bb762321ef55dc5794cd",
+      "src/components/ds/section-heading.tsx": "c137a71fc4428e168d94b064dc5e9670",
+      "src/components/ds/split-text.tsx": "cabd07ce1752d83afbac281cd323c7f7",
+      "src/components/ds/stat.tsx": "6cded3a641586bc1a09dd396ec7b39c6",
+      "src/components/ds/tilt-card.tsx": "22a0635e94ef2127dac9a21f78255f7e",
+      "src/index.ts": "9e9715c574b00c3ab742607d8994b518",
+      "src/lib/use-reduced-motion.ts": "8f323c977debdc7ef53ff67d90d25a89",
+      "src/lib/utils.ts": "d9837f38cc05303254571985e3164050",
+      "src/mockup-preview.d.ts": "ae9d81e2b8514e13fd59b5b6bece9a64",
+      "src/routeTree.gen.ts": "b493492c3c7229d800131062a1facc31",
+      "src/router.tsx": "8f905e713b0eba7fa8148b7995a708c9",
+      "src/routes/[__component].preview.$.tsx": "e63e4b151fa738d36cb24710d2dbea18",
+      "src/routes/[__mockup].preview.$.tsx": "bc9ea23fc46521b323ef461c9e77ff48",
+      "src/routes/__root.tsx": "8073118341d752619f61ff24a7dd7e8d",
+      "src/routes/colors.tsx": "da59979189527667c1aa6a5556c05e93",
+      "src/routes/components.tsx": "6fde6015feaa399f1416a74c31bec41d",
+      "src/routes/index.tsx": "3f6754a5bb736d55994b50a39cf4395b",
+      "src/routes/typography.tsx": "813b94d4f1a140bd417927ca9eb0244d",
+      "src/showcase/shell.tsx": "b539296a832d2f3230423bd20368e08b",
+      "src/styles.css": "c6de561a4a9662cb35752f66220e61a0",
+      "tsconfig.json": "5498ac94bab14bcff2c29aca84eba5b1",
+      "vite.config.ts": "3d1de821ec73e593158ec814878c573f"
+    },
+    "pipeline_version": 8
+  },
+  "tokens": {
+    "color": [
+      {
+        "name": "--background",
+        "raw": "oklch(0.13 0.004 285)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--surface",
+        "raw": "oklch(0.17 0.005 285)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--elevated",
+        "raw": "oklch(0.21 0.006 285)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--foreground",
+        "raw": "oklch(0.94 0.008 95)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--card",
+        "raw": "oklch(0.17 0.005 285)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--card-foreground",
+        "raw": "oklch(0.94 0.008 95)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--popover",
+        "raw": "oklch(0.21 0.006 285)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--popover-foreground",
+        "raw": "oklch(0.94 0.008 95)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--primary",
+        "raw": "oklch(0.94 0.008 95)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--primary-foreground",
+        "raw": "oklch(0.13 0.004 285)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--secondary",
+        "raw": "oklch(0.23 0.006 285)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--secondary-foreground",
+        "raw": "oklch(0.94 0.008 95)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--muted",
+        "raw": "oklch(0.21 0.006 285)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--muted-foreground",
+        "raw": "oklch(0.68 0.01 90)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--accent",
+        "raw": "oklch(0.25 0.012 80)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--accent-foreground",
+        "raw": "oklch(0.94 0.008 95)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--gold",
+        "raw": "oklch(0.76 0.085 80)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--gold-soft",
+        "raw": "oklch(0.76 0.085 80 / 14%)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--gold-foreground",
+        "raw": "oklch(0.15 0.01 80)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--sage",
+        "raw": "oklch(0.72 0.05 155)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--success",
+        "raw": "oklch(0.74 0.12 155)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--destructive",
+        "raw": "oklch(0.66 0.19 25)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--destructive-foreground",
+        "raw": "oklch(0.98 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--border",
+        "raw": "oklch(1 0 0 / 9%)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--input",
+        "raw": "oklch(1 0 0 / 12%)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--ring",
+        "raw": "oklch(0.76 0.085 80)",
+        "source": "src/styles.css"
+      }
+    ],
+    "spacing": [
+      {
+        "name": "--text-display--letter-spacing",
+        "raw": "-0.03em",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-headline--letter-spacing",
+        "raw": "-0.02em",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-eyebrow--letter-spacing",
+        "raw": "0.18em",
+        "source": "src/styles.css"
+      }
+    ],
+    "typography": [
+      {
+        "name": "--font-sans",
+        "raw": "\"Geist\", ui-sans-serif, system-ui, sans-serif",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--font-display",
+        "raw": "\"Instrument Serif\", ui-serif, Georgia, serif",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--font-mono",
+        "raw": "\"JetBrains Mono\", ui-monospace, monospace",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-display",
+        "raw": "clamp(3.5rem, 9vw, 9rem)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-display--line-height",
+        "raw": "0.92",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-headline",
+        "raw": "clamp(2.25rem, 5vw, 4.5rem)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-headline--line-height",
+        "raw": "1",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-eyebrow",
+        "raw": "0.75rem",
+        "source": "src/styles.css"
+      }
+    ],
+    "radius": [
+      {
+        "name": "--radius-sm",
+        "raw": "calc(var(--radius) - 6px)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--radius-md",
+        "raw": "calc(var(--radius) - 4px)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--radius-xl",
+        "raw": "calc(var(--radius) + 8px)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--radius-2xl",
+        "raw": "calc(var(--radius) + 16px)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--radius",
+        "raw": "0.875rem",
+        "source": "src/styles.css"
+      }
+    ],
+    "shadow": [
+      {
+        "name": "--shadow-soft",
+        "raw": "0 1px 2px oklch(0 0 0 / 40%), 0 8px 24px oklch(0 0 0 / 30%)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--shadow-lift",
+        "raw": "0 2px 4px oklch(0 0 0 / 40%), 0 24px 60px oklch(0 0 0 / 50%)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--shadow-glow",
+        "raw": "0 0 0 1px oklch(0.76 0.085 80 / 30%), 0 10px 40px oklch(0.76 0.085 80 / 22%)",
+        "source": "src/styles.css"
+      }
+    ],
+    "other": [
+      {
+        "name": "--ease-luxe",
+        "raw": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--ease-spring",
+        "raw": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--animate-float",
+        "raw": "float 6s var(--ease-luxe) infinite",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--animate-marquee",
+        "raw": "marquee 30s linear infinite",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--animate-blink",
+        "raw": "blink 5s infinite",
+        "source": "src/styles.css"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Button",
+      "file": "src/components/ds/button.tsx",
+      "import_path": "",
+      "props": [
+        {
+          "name": "variant",
+          "type": "enum",
+          "values": [
+            "primary",
+            "gold",
+            "outline",
+            "ghost",
+            "link",
+            "destructive"
+          ],
+          "default": "primary"
+        },
+        {
+          "name": "size",
+          "type": "enum",
+          "values": [
+            "sm",
+            "md",
+            "lg",
+            "icon"
+          ],
+          "default": "md"
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "name": "Badge",
+      "file": "src/components/ds/badge.tsx",
+      "import_path": "",
+      "props": [
+        {
+          "name": "variant",
+          "type": "enum",
+          "values": [
+            "default",
+            "gold",
+            "solid",
+            "success"
+          ],
+          "default": "default"
+        },
+        {
+          "name": "dot",
+          "type": "boolean",
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "name": "Card",
+      "file": "src/components/ds/card.tsx",
+      "import_path": "",
+      "props": [
+        {
+          "name": "variant",
+          "type": "enum",
+          "values": [
+            "surface",
+            "glass",
+            "outline",
+            "interactive"
+          ],
+          "default": "surface"
+        },
+        {
+          "name": "padding",
+          "type": "enum",
+          "values": [
+            "none",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        }
+      ]
+    },
+    {
+      "name": "CardTitle",
+      "file": "src/components/ds/card.tsx",
+      "import_path": ""
+    },
+    {
+      "name": "CardDescription",
+      "file": "src/components/ds/card.tsx",
+      "import_path": ""
+    },
+    {
+      "name": "Label",
+      "file": "src/components/ds/field.tsx",
+      "import_path": ""
+    },
+    {
+      "name": "Input",
+      "file": "src/components/ds/field.tsx",
+      "import_path": ""
+    },
+    {
+      "name": "Textarea",
+      "file": "src/components/ds/field.tsx",
+      "import_path": ""
+    },
+    {
+      "name": "SectionHeading",
+      "file": "src/components/ds/section-heading.tsx",
+      "import_path": "",
+      "props": [
+        {
+          "name": "eyebrow",
+          "type": "string"
+        },
+        {
+          "name": "title",
+          "type": "any",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "any"
+        },
+        {
+          "name": "align",
+          "type": "enum",
+          "values": [
+            "start",
+            "center"
+          ],
+          "default": "start"
+        }
+      ]
+    },
+    {
+      "name": "Reveal",
+      "file": "src/components/ds/reveal.tsx",
+      "import_path": "",
+      "props": [
+        {
+          "name": "from",
+          "type": "enum",
+          "values": [
+            "up",
+            "fade",
+            "scale"
+          ],
+          "default": "up"
+        },
+        {
+          "name": "delay",
+          "type": "number",
+          "default": "0"
+        }
+      ]
+    },
+    {
+      "name": "SplitText",
+      "file": "src/components/ds/split-text.tsx",
+      "import_path": "",
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "stagger",
+          "type": "number",
+          "default": "60"
+        }
+      ]
+    },
+    {
+      "name": "Magnetic",
+      "file": "src/components/ds/magnetic.tsx",
+      "import_path": "",
+      "props": [
+        {
+          "name": "strength",
+          "type": "number",
+          "default": "0.35"
+        }
+      ]
+    },
+    {
+      "name": "TiltCard",
+      "file": "src/components/ds/tilt-card.tsx",
+      "import_path": "",
+      "props": [
+        {
+          "name": "max",
+          "type": "number",
+          "default": "8"
+        }
+      ]
+    },
+    {
+      "name": "ProjectCard",
+      "file": "src/components/ds/project-card.tsx",
+      "import_path": "",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "year",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "tags",
+          "type": "any"
+        },
+        {
+          "name": "media",
+          "type": "any"
+        },
+        {
+          "name": "href",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Marquee",
+      "file": "src/components/ds/marquee.tsx",
+      "import_path": "",
+      "props": [
+        {
+          "name": "items",
+          "type": "any",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "Stat",
+      "file": "src/components/ds/stat.tsx",
+      "import_path": "",
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "suffix",
+          "type": "string"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "Avatar",
+      "file": "src/components/ds/avatar.tsx",
+      "import_path": "",
+      "props": [
+        {
+          "name": "size",
+          "type": "enum",
+          "values": [
+            "sm",
+            "md",
+            "lg",
+            "portrait"
+          ],
+          "default": "md"
+        },
+        {
+          "name": "shape",
+          "type": "enum",
+          "values": [
+            "circle",
+            "rounded"
+          ],
+          "default": "circle"
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "alt",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "ring",
+          "type": "boolean",
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "name": "ScrollProgress",
+      "file": "src/components/ds/scroll-progress.tsx",
+      "import_path": ""
+    },
+    {
+      "name": "Mascot",
+      "file": "src/components/ds/mascot.tsx",
+      "import_path": "",
+      "props": [
+        {
+          "name": "size",
+          "type": "enum",
+          "values": [
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ],
+          "default": "md"
+        },
+        {
+          "name": "mood",
+          "type": "enum",
+          "values": [
+            "idle",
+            "happy",
+            "curious",
+            "sleepy",
+            "excited"
+          ],
+          "default": "idle"
+        },
+        {
+          "name": "followCursor",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "Orbi, the portfolio mascot"
+        }
+      ]
+    },
+    {
+      "name": "ScrollMascot",
+      "file": "src/components/ds/mascot.tsx",
+      "import_path": "",
+      "props": [
+        {
+          "name": "sleepAfter",
+          "type": "number",
+          "default": "6"
+        },
+        {
+          "name": "messages",
+          "type": "any"
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "file": "src/assets/photography/zahi-portrait.jpg",
+      "kind": "photography",
+      "format": "jpg"
+    }
+  ]
+}
