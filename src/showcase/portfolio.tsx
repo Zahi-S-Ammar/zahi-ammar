@@ -1,8 +1,8 @@
 import * as React from "react";
-import { motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
+import { motion } from "motion/react";
 import { ArrowDown, ArrowUpRight, ArrowRight, Menu, X, Plus } from "lucide-react";
 import { Button, Magnetic, Mascot, Reveal, ScrollProgress, SpatialShowcase, TiltCard, useReducedMotion, type MascotMood } from "@/index";
-import portrait from "@/assets/photography/zahi-portrait.jpg";
+import { Hero } from "./hero";
 import dashboard from "@/assets/work/elegance_dashboard.png.asset.json";
 import partners from "@/assets/work/elegance_partners.png.asset.json";
 import workspaces from "@/assets/work/elegance_workspaces.png.asset.json";
@@ -19,7 +19,7 @@ const cases = [
 ];
 
 const guideStops: Record<string, { x: number; mood: MascotMood; say: string }> = {
-  top: { x: 82, mood: "happy", say: "Hey, I’m Zahi! Hover my photo ✦" },
+  top: { x: 82, mood: "happy", say: "Hey, I’m Zahi! Paint my photo with your cursor ✦" },
   work: { x: 6, mood: "curious", say: "This watch system runs a whole business." },
   cases: { x: 78, mood: "excited", say: "Games, schools, apps — tilt the cards!" },
   about: { x: 8, mood: "idle", say: "4+ years of turning ideas into products." },
@@ -47,48 +47,6 @@ function FloatingGuide() {
   </div>;
 }
 
-function Portrait() {
-  const ref = React.useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
-  const [hovered, setHovered] = React.useState(false);
-  const [point, setPoint] = React.useState({ x: 640, y: 700 });
-  const [radius, setRadius] = React.useState(0);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], [0, reduced ? 0 : 100]);
-  const tx = useMotionValue(0), ty = useMotionValue(0);
-  const rotateY = useSpring(useTransform(tx, [-.5, .5], reduced ? [0, 0] : [-9, 9]), { stiffness: 120, damping: 18 });
-  const rotateX = useSpring(useTransform(ty, [-.5, .5], reduced ? [0, 0] : [7, -7]), { stiffness: 120, damping: 18 });
-  const [lens, setLens] = React.useState({ x: 50, y: 50 });
-  React.useEffect(() => scrollYProgress.on("change", (value) => setRadius(Math.max(0, value) * 2100)), [scrollYProgress]);
-  return <motion.div ref={ref} className="portrait-stage" data-hovered={hovered || undefined} style={{ y, rotateX, rotateY, transformPerspective: 1400 }} onPointerEnter={() => setHovered(true)} onPointerLeave={() => { setHovered(false); tx.set(0); ty.set(0); }} onPointerMove={(event) => {
-    const box = event.currentTarget.getBoundingClientRect();
-    const nx = (event.clientX - box.left) / box.width, ny = (event.clientY - box.top) / box.height;
-    tx.set(nx - .5); ty.set(ny - .5); setLens({ x: nx * 100, y: ny * 100 });
-    setPoint({ x: nx * 1282, y: ny * 1920 });
-  }}>
-    <span aria-hidden className="portrait-halo" style={{ left: `${lens.x}%`, top: `${lens.y}%` }} />
-    <svg viewBox="0 0 1282 1920" role="img" aria-label="Zahi Ammar — an ink-stroke portrait revealing his real photograph" className="portrait-art">
-      <defs>
-        <filter id="portrait-ink" colorInterpolationFilters="sRGB">
-          <feColorMatrix type="saturate" values="0" />
-          <feConvolveMatrix order="3" kernelMatrix="-1 -1 -1 -1 8 -1 -1 -1 -1" divisor="1" bias="0" />
-          <feComponentTransfer><feFuncA type="linear" slope="2.8" /></feComponentTransfer>
-          <feColorMatrix values="0 0 0 0 .25 0 0 0 0 .29 0 0 0 0 .25 3 3 3 0 0" />
-        </filter>
-        <mask id="portrait-brush">{Array.from({ length: 19 }, (_, index) => <path key={index} d={`M ${340 + index * 32} ${270 + Math.sin(index * 1.7) * 100} Q ${310 + index * 34} 850 ${300 + index * 34} ${1580 + Math.cos(index * 1.6) * 90}`} fill="none" stroke="white" strokeWidth="44" strokeLinecap="round" />)}</mask>
-        <mask id="photo-reveal"><motion.circle cx={point.x} cy={point.y} fill="white" animate={{ r: reduced ? 2300 : hovered ? Math.max(radius, 380) : radius }} transition={{ duration: reduced ? 0 : 1.25, ease: [0.22, 1, 0.36, 1] }} /></mask>
-      </defs>
-      <g mask="url(#portrait-brush)">
-        <image href={portrait} width="1282" height="1920" opacity="0.2" className="portrait-wash" />
-        <image href={portrait} width="1282" height="1920" filter="url(#portrait-ink)" opacity="0.85" />
-        <image href={portrait} width="1282" height="1920" mask="url(#photo-reveal)" />
-      </g>
-    </svg>
-    <span aria-hidden className="portrait-lens" style={{ left: `${lens.x}%`, top: `${lens.y}%` }} />
-    <span className="portrait-signature">a little art. a little me.</span>
-  </motion.div>;
-}
-
 export function Portfolio() {
   const [menu, setMenu] = React.useState(false);
   const [activeShot, setActiveShot] = React.useState(0);
@@ -106,22 +64,7 @@ export function Portfolio() {
       {menu && <nav className="mobile-nav" aria-label="Mobile navigation">{nav.map(item => <a key={item.id} href={`#${item.id}`} onClick={() => setMenu(false)}>{item.label}<ArrowUpRight /></a>)}<a href="mailto:zahiammar56@gmail.com">Let’s talk <ArrowUpRight /></a></nav>}
     </header>
     <main>
-      <section id="top" className="portfolio-hero">
-        <Portrait />
-        <div aria-hidden className="hero-aurora"><span /><span /><span /></div>
-        <div className="hero-copy hero-glass">
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1 }} className="folio-label"><span className="availability-dot" /> UI/UX & PRODUCT DESIGNER</motion.p>
-          <h1><motion.span initial={reduced ? false : { y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}>Zahi Ammar<span className="hero-period">.</span></motion.span></h1>
-          <motion.p className="hero-statement" initial={reduced ? false : { y: 35, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 1.2, delay: .15 }}>Making digital<br />feel <em>human.</em></motion.p>
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: .4 }}>
-            <p className="hero-description">Thoughtful products. Immersive worlds.<br />A little unexpected, always intentional.</p>
-            <div className="hero-chips">{["Product design", "Design systems", "3D & game UI", "RTL / LTR"].map(c => <span key={c}>{c}</span>)}</div>
-            <Magnetic><Button asChild size="lg" variant="primary"><a href="#work">Explore my work <ArrowDown /></a></Button></Magnetic>
-          </motion.div>
-        </div>
-        <div className="hero-bottom"><span className="folio-label">BASED IN LEBANON · CREATING EVERYWHERE</span><a href="#work" className="scroll-link">SCROLL TO DISCOVER <ArrowDown size={15} /></a></div>
-        <span className="hero-side-note" aria-hidden="true">PORTFOLIO / 2026</span>
-      </section>
+      <Hero />
       <section id="work" className="folio-section work-section">
         <Reveal><div className="section-topline"><span className="folio-label">01 / SELECTED WORK</span><span className="folio-label">PRODUCTS WITH PURPOSE</span></div><h2>From the first <em>why,</em><br />to the final <em>wow.</em></h2></Reveal>
         <Reveal><article className="featured-project">

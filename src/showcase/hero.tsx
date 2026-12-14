@@ -1,0 +1,118 @@
+import * as React from "react";
+import { motion, useScroll, useSpring, useTransform, AnimatePresence } from "motion/react";
+import { ArrowDown } from "lucide-react";
+import { useReducedMotion } from "@/index";
+import portrait from "@/assets/photography/zahi-portrait.jpg";
+
+const COLS = 28;
+const roles = ["UI/UX DESIGN", "PRODUCT DESIGN", "DESIGN SYSTEMS", "3D & GAME UI", "RTL / LTR", "PROTOTYPING"];
+
+/** Pixel trail: wherever the cursor passes, the real photo appears in pixel blocks, then dissolves. */
+function PixelTrail({ disabled }: { disabled: boolean }) {
+  const canvas = React.useRef<HTMLCanvasElement>(null);
+  React.useEffect(() => {
+    const el = canvas.current; if (!el || disabled) return;
+    const ctx = el.getContext("2d")!; const img = new Image(); img.src = portrait;
+    const cols = COLS; let cells = new Float32Array(0), rows = 0, size = 0, raf = 0, last = 0;
+    const fit = () => {
+      const r = el.getBoundingClientRect(); el.width = r.width; el.height = r.height;
+      size = r.width / cols; rows = Math.ceil(r.height / size); cells = new Float32Array(cols * rows);
+    };
+    fit(); const ro = new ResizeObserver(fit); ro.observe(el);
+    const move = (e: PointerEvent) => {
+      const r = el.getBoundingClientRect(); const cx = Math.floor((e.clientX - r.left) / size), cy = Math.floor((e.clientY - r.top) / size);
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const x = cx + dx, y = cy + dy; if (x < 0 || y < 0 || x >= cols || y >= rows) continue;
+        const v = dx === 0 && dy === 0 ? 1 : 0.55 + Math.random() * 0.4; const i = y * cols + x; cells[i] = Math.max(cells[i] ?? 0, v);
+      }
+    };
+    window.addEventListener("pointermove", move);
+    const draw = (t: number) => {
+      const dt = Math.min((t - last) / 1000, 0.05); last = t;
+      ctx.clearRect(0, 0, el.width, el.height);
+      if (img.complete && img.naturalWidth) {
+        // object-fit: cover; object-position: 50% 22%
+        const s = Math.max(el.width / img.naturalWidth, el.height / img.naturalHeight);
+        const w = img.naturalWidth * s, h = img.naturalHeight * s, ox = (el.width - w) / 2, oy = (el.height - h) * 0.22;
+        for (let i = 0; i < cells.length; i++) {
+          const v = cells[i] ?? 0; if (v <= 0.01) continue;
+          cells[i] = v - dt * 0.9;
+          const x = (i % cols) * size, y = Math.floor(i / cols) * size;
+          ctx.globalAlpha = Math.min(1, v * 1.4);
+          ctx.drawImage(img, (x - ox) / s, (y - oy) / s, size / s, size / s, x, y, size + 0.5, size + 0.5);
+        }
+        ctx.globalAlpha = 1;
+      }
+      raf = requestAnimationFrame(draw);
+    };
+    raf = requestAnimationFrame(draw);
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); window.removeEventListener("pointermove", move); };
+  }, [disabled]);
+  return <canvas ref={canvas} aria-hidden className="hx-trail" />;
+}
+
+function Loader({ onDone }: { onDone: () => void }) {
+  const [n, setN] = React.useState(0);
+  React.useEffect(() => {
+    let raf = 0; const start = performance.now();
+    const tick = (t: number) => { const p = Math.min(1, (t - start) / 1600); setN(Math.round((1 - Math.pow(1 - p, 3)) * 100)); if (p < 1) raf = requestAnimationFrame(tick); else setTimeout(onDone, 250); };
+    raf = requestAnimationFrame(tick); return () => cancelAnimationFrame(raf);
+  }, [onDone]);
+  return <motion.div className="hx-loader" exit={{ clipPath: "inset(0 0 100% 0)" }} transition={{ duration: 1, ease: [0.76, 0, 0.24, 1] }}>
+    <span className="hx-loader-name">Zahi Ammar — Portfolio</span>
+    <span className="hx-loader-count">{n}</span>
+    <span className="hx-loader-bar" style={{ transform: `scaleX(${n / 100})` }} />
+  </motion.div>;
+}
+
+/** Cinematic pinned hero: an ink portrait in a frame that opens to full screen as you scroll. */
+export function Hero() {
+  const ref = React.useRef<HTMLElement>(null);
+  const reduced = useReducedMotion();
+  const [loading, setLoading] = React.useState(true);
+  const done = React.useCallback(() => setLoading(false), []);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const p = useSpring(scrollYProgress, { stiffness: 90, damping: 24, mass: .4 });
+  const [narrow, setNarrow] = React.useState(false);
+  React.useEffect(() => { const m = matchMedia("(max-width: 700px)"); const f = () => setNarrow(m.matches); f(); m.addEventListener("change", f); return () => m.removeEventListener("change", f); }, []);
+  const clip = useTransform(p, [0, .55], [narrow ? "inset(22% 20% 18% 20% round 220px 220px 28px 28px)" : "inset(16% 37% 16% 37% round 220px 220px 28px 28px)", "inset(0% 0% 0% 0% round 0px 0px 0px 0px)"]);
+  const imgScale = useTransform(p, [0, .6], [1.25, 1]);
+  const ink = useTransform(p, [.1, .5], [1, 0]);
+  const left = useTransform(p, [0, .5], ["0vw", "-60vw"]);
+  const right = useTransform(p, [0, .5], ["0vw", "60vw"]);
+  const nameFade = useTransform(p, [.3, .5], [1, 0]);
+  const outroY = useTransform(p, [.55, .8], [80, 0]);
+  const outroO = useTransform(p, [.55, .75], [0, 1]);
+  const veil = useTransform(p, [.5, .8], [0, .55]);
+  const intro = loading && !reduced;
+
+  return <section id="top" ref={ref} className="hx" data-reduced={reduced || undefined}>
+    <AnimatePresence>{intro ? <Loader key="l" onDone={done} /> : null}</AnimatePresence>
+    <div className="hx-sticky">
+      <motion.div className="hx-frame" style={reduced ? undefined : { clipPath: clip }}>
+        <motion.img src={portrait} alt="Zahi Ammar, seated in a green armchair, wearing a white shirt and sage tie" className="hx-photo" style={reduced ? undefined : { scale: imgScale }} />
+        <motion.img src={portrait} alt="" aria-hidden className="hx-photo hx-ink" style={reduced ? { opacity: 0 } : { scale: imgScale, opacity: ink }} />
+        <PixelTrail disabled={reduced} />
+        <motion.div className="hx-veil" style={{ opacity: veil }} />
+      </motion.div>
+
+      <motion.div className="hx-names" style={{ opacity: nameFade }} aria-hidden>
+        <motion.span style={{ x: left }} initial={intro ? { y: "110%" } : false} animate={{ y: 0 }} transition={{ delay: 2, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}>Zahi</motion.span>
+        <motion.span style={{ x: right }} initial={intro ? { y: "110%" } : false} animate={{ y: 0 }} transition={{ delay: 2.1, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}><em>Ammar</em></motion.span>
+      </motion.div>
+      <h1 className="sr-only">Zahi Ammar — UI/UX & Product Designer</h1>
+
+      <motion.div className="hx-meta hx-meta-l" style={{ opacity: nameFade }}><span className="hx-dot" />Available for projects<br />UI/UX & Product Designer</motion.div>
+      <motion.div className="hx-meta hx-meta-r" style={{ opacity: nameFade }}>Move your cursor<br />over the portrait ✦</motion.div>
+
+      <motion.div className="hx-outro" style={{ y: outroY, opacity: outroO }}>
+        <p className="hx-outro-label">Based in Lebanon · Creating everywhere</p>
+        <p className="hx-outro-title">Making digital<br />feel <em>human.</em></p>
+        <p className="hx-outro-body">Thoughtful products, design systems and immersive worlds — a little unexpected, always intentional.</p>
+      </motion.div>
+
+      <div className="hx-ticker" aria-hidden><div>{[...roles, ...roles, ...roles].map((r, i) => <span key={i}>{r}<b>✦</b></span>)}</div></div>
+      <a href="#work" className="hx-scroll">Scroll <ArrowDown size={14} /></a>
+    </div>
+  </section>;
+}
