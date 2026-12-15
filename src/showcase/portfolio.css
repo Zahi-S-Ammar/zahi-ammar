@@ -357,7 +357,8 @@ a.stack-link:hover { background: var(--foreground); color: var(--background); }
 
 /* Editorial project context — kept outside the pinned visual showcases. */
 .project-stories { border-top: 1px solid var(--border); }
-.stories-intro { max-width: 640px; color: var(--muted-foreground); line-height: 1.8; margin-bottom: 48px; }
+.project-stories .folio-label { color: var(--foreground); font-size: 12px; }
+.stories-intro { max-width: 640px; color: var(--foreground); font-size: 17px; line-height: 1.8; margin-bottom: 48px; }
 .project-story { border-top: 1px solid var(--border); }
 .project-story summary { display: grid; grid-template-columns: 48px 1fr 24px; gap: 24px; align-items: center; padding: 28px 0; cursor: pointer; list-style: none; }
 .project-story summary::-webkit-details-marker { display: none; }
@@ -366,11 +367,13 @@ a.stack-link:hover { background: var(--foreground); color: var(--background); }
 .project-story summary svg { transition: transform .4s var(--ease-luxe); }
 .project-story[open] summary svg { transform: rotate(45deg); }
 .story-content { padding: 0 0 36px 72px; }
-.story-role { color: var(--gold); font-size: 14px; margin-bottom: 24px; }
+.story-role { color: var(--foreground); font-size: 16px; font-weight: 500; margin-bottom: 24px; }
 .story-content dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
 .story-content dt, .sk-practice dt { font-family: var(--font-mono); font-size: 11px; margin-bottom: 12px; }
 .story-content dd, .sk-practice dd { color: var(--muted-foreground); font-size: 14px; line-height: 1.8; }
-.story-focus { margin-top: 28px; font-size: 12px; color: var(--muted-foreground); }
+.story-content dt { color: var(--foreground); font-size: 12px; font-weight: 500; }
+.story-content dd { color: var(--foreground); font-size: 16px; }
+.story-focus { margin-top: 28px; font-size: 14px; line-height: 1.8; color: var(--foreground); }
 .sk-practice { border-top: 1px solid var(--border); padding-top: 40px; margin-top: 70px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px 64px; }
 .sk-practice > .folio-label { grid-column: 1 / -1; }
 .sk-practice h3 { font-family: var(--font-display); font-size: 40px; line-height: 1.1; }
