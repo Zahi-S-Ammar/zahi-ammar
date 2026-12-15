@@ -1,4 +1,6 @@
 # Portfolio
+- [x] Apply the selected Gambarino and Switzer pairing and replace transition screenshots with vision-to-creation imagery.
+- [x] Verify font loading, banner scrolling, and desktop/mobile layouts.
 - [x] Replace visible catalog pages with portfolio navigation and content.
 - [x] Create a stroke-to-photo opening portrait with hover and scroll motion.
 - [x] Present real work, skills, 3D exploration and email contact.

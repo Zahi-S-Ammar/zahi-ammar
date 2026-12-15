@@ -7,3 +7,4 @@
 - The public portfolio lives in preview-only `src/showcase/portfolio.tsx` with its own stylesheet; legacy catalog URLs redirect to portfolio sections so the library source remains usable without showing its documentation.
 - Portrait effects reference the original photograph through SVG filters and masks, never a replacement portrait; Motion coordinates pointer and scroll reveals with reduced-motion fallbacks.
 - Section transitions stay in preview-only showcase modules and use native sticky scrolling with reduced-motion fallbacks, so they never ship as library components or trap navigation.
+- Load Fontshare fonts from official CDN URLs in the canonical theme, never redistribute their binaries through attach; the licence requires each third party to obtain its own font access.

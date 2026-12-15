@@ -10,13 +10,13 @@ Dark, cinematic, expensive. Built for an immersive 3D UI/UX portfolio: lots of b
 
 ## Setup
 - Import the theme once: `import "@/design-system/obsidian-luxe/styles.css"` (or merge it into the app's entry CSS).
-- Fonts (Geist, Instrument Serif, JetBrains Mono) are bundled via @fontsource imports inside styles.css — no extra links needed.
+- The theme loads Gambarino (display) and variable Switzer (body) directly from Fontshare using CSS @font-face; JetBrains Mono labels remain bundled through @fontsource. Do not redistribute Fontshare font binaries with the library. Each consumer must be independently bound by Fontshare's licence; self-hosting requires obtaining their own files from Fontshare. Gambarino has one regular style; italic accents use browser-synthesized oblique, not a separate italic font.
 - Light ivory is the default. Add the `dark` class to `<html>` for the obsidian theme.
 - `SpatialShowcase` renders interactive 3D (three.js, React Three Fiber, drei). It lazy-loads in the browser; install `three @react-three/fiber @react-three/drei` in the consumer.
 
 ## Hard rules
 - Use tokens only: `bg-background`, `bg-surface`, `bg-elevated`, `text-muted-foreground`, `bg-gold`, `shadow-lift`… never raw hex/oklch.
-- Headlines use `font-display` (`text-display`, `text-headline`). Body uses Geist. Eyebrows/labels use `font-mono text-eyebrow uppercase tracking-[0.18em]`.
+- Headlines use Gambarino through `font-display` (`text-display`, `text-headline`). Body uses Switzer through `font-sans`. Eyebrows/labels use `font-mono text-eyebrow uppercase tracking-[0.18em]`.
 - Buttons are pill-shaped `Button`; never style a `<div>` as a button.
 - Wrap section content in `Reveal`; big headings use `SplitText`; primary CTAs go inside `Magnetic`; work tiles use `ProjectCard`.
 - Use `ScrollMascot` once per page at most; `Mascot` for inline appearances.

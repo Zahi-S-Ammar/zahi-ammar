@@ -2,20 +2,28 @@ import * as React from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { ArrowDown } from "lucide-react";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
-import elegance from "@/assets/work/elegance_dashboard.png.asset.json";
-import study from "@/assets/work/yallastudy_homepage.png.asset.json";
-import nolo from "@/assets/work/nolo_storefront.jpg.asset.json";
-import mqdar from "@/assets/work/mqdar_storefront.jpg.asset.json";
+import imagine from "@/assets/illustrations/vision-imagine.jpg.asset.json";
+import explore from "@/assets/illustrations/vision-explore.jpg.asset.json";
+import refine from "@/assets/illustrations/vision-refine.jpg.asset.json";
+import create from "@/assets/illustrations/vision-create.jpg.asset.json";
+
+const visionImages = [
+  { asset: imagine, name: "01 / Imagine", description: "A sunlit architectural doorway opening onto blue sky and an olive tree" },
+  { asset: explore, name: "02 / Explore", description: "Pencil-drawn design explorations in an open sketchbook" },
+  { asset: refine, name: "03 / Refine", description: "Folded white paper studies exploring shape and structure" },
+  { asset: create, name: "04 / Create", description: "Ribbed glass, brushed metal and sage fabric in a tactile material study" },
+];
 
 interface ProcessImageProps {
   progress: MotionValue<number>;
   image: string;
   name: string;
+  description: string;
   index: number;
   reduced: boolean;
 }
 
-function ProcessImage({ progress, image, name, index, reduced }: ProcessImageProps) {
+function ProcessImage({ progress, image, name, description, index, reduced }: ProcessImageProps) {
   const direction = index % 2 === 0 ? -1 : 1;
   const start = index * 0.055;
   const x = useTransform(progress, [start, start + 0.32, 0.85, 1], [direction * 180, 0, 0, direction * 24]);
@@ -23,7 +31,7 @@ function ProcessImage({ progress, image, name, index, reduced }: ProcessImagePro
   const rotate = useTransform(progress, [start, start + 0.32, 1], [direction * 16, direction * 6, direction * 3]);
   const opacity = useTransform(progress, [start, start + 0.15], [0, 1]);
   return <motion.figure className={`process-banner-image process-banner-image-${index}`} style={reduced ? undefined : { x, y, rotate, opacity }}>
-    <img src={image} alt={`${name} interface designed by Zahi Ammar`} loading="lazy" />
+    <img src={image} alt={description} loading="lazy" />
     <figcaption>{name}</figcaption>
   </motion.figure>;
 }
@@ -43,13 +51,13 @@ export const ProcessTransition = React.forwardRef<HTMLElement, ProcessTransition
       else if (forwardedRef) forwardedRef.current = node;
     }}>
       <div className="process-banner">
-        <span className="folio-label process-banner-eyebrow">FROM THE WORK / TO THE PROCESS</span>
+        <span className="folio-label process-banner-eyebrow">FROM VISION / TO CREATION</span>
         <div className="process-banner-images">
-          {[{ asset: elegance, name: "Elegance Moments" }, { asset: study, name: "yallastudy.sa" }, { asset: nolo, name: "nolo.sa" }, { asset: mqdar, name: "mqdar.sa" }].map((item, index) => <ProcessImage key={item.name} image={item.asset.url} name={item.name} index={index} progress={scrollYProgress} reduced={reduced} />)}
+          {visionImages.map((item, index) => <ProcessImage key={item.name} image={item.asset.url} name={item.name} description={item.description} index={index} progress={scrollYProgress} reduced={reduced} />)}
         </div>
         <motion.div className="process-banner-copy" style={reduced ? undefined : { y: titleY }}>
           <h2 id="process-banner-title">Before the pixels.<br /><em>There’s a process.</em></h2>
-          <p>Research. Intent. Iteration.</p>
+          <p>Imagine. Explore. Refine. Create.</p>
         </motion.div>
         <a href="#design-process" className="process-banner-next"><span>THE WAY I WORK</span><ArrowDown size={20} aria-hidden="true" /></a>
       </div>
