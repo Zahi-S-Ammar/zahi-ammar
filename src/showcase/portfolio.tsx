@@ -56,9 +56,9 @@ export function Portfolio() {
     <header className="portfolio-header">
       <a href="#top" className="wordmark" aria-label="Zahi Ammar, home">za<span>h</span>i.</a>
       <nav className="desktop-nav" aria-label="Main navigation">{nav.map(item => <a key={item.id} href={`#${item.id}`}>{item.label}</a>)}</nav>
-      <Button asChild variant="outline" className="desktop-contact"><a href="mailto:zahiammar56@gmail.com">Let’s talk <ArrowUpRight /></a></Button>
+      <Button asChild variant="outline" className="desktop-contact"><a href="#contact">Let’s talk <ArrowUpRight /></a></Button>
       <Button variant="ghost" size="icon" className="mobile-menu" aria-label={menu ? "Close navigation" : "Open navigation"} aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X /> : <Menu />}</Button>
-      {menu && <nav className="mobile-nav" aria-label="Mobile navigation">{nav.map(item => <a key={item.id} href={`#${item.id}`} onClick={() => setMenu(false)}>{item.label}<ArrowUpRight /></a>)}<a href="mailto:zahiammar56@gmail.com">Let’s talk <ArrowUpRight /></a></nav>}
+      {menu && <nav className="mobile-nav" aria-label="Mobile navigation">{nav.map(item => <a key={item.id} href={`#${item.id}`} onClick={() => setMenu(false)}>{item.label}<ArrowUpRight /></a>)}<a href="#contact" onClick={() => setMenu(false)}>Let’s talk <ArrowUpRight /></a></nav>}
     </header>
     <main>
       <Hero />
