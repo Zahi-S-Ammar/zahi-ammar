@@ -356,6 +356,39 @@ a.stack-link:hover { background: var(--foreground); color: var(--background); }
 @media (prefers-reduced-motion: reduce) { .sk-ring.r2 { animation: none; } }
 
 /* Editorial project context — kept outside the pinned visual showcases. */
+.process-transition { position: relative; height: 210svh; border-block: 1px solid var(--border); }
+.process-banner { position: sticky; top: 0; height: 100svh; min-height: 660px; overflow: hidden; isolation: isolate; background: var(--surface); display: grid; place-items: center; }
+.process-banner-eyebrow { position: absolute; top: 6%; left: 8%; color: var(--foreground); }
+.process-banner-images { position: absolute; inset: 0; z-index: -1; }
+.process-banner-image { position: absolute; width: 28%; margin: 0; padding: 8px; background: var(--elevated); border: 1px solid var(--border); box-shadow: var(--shadow-lift); }
+.process-banner-image img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.process-banner-image figcaption { font-family: var(--font-mono); font-size: 11px; color: var(--foreground); padding: 10px 4px 4px; }
+.process-banner-image-0 { left: -5%; top: 14%; }
+.process-banner-image-1 { right: -5%; top: 13%; }
+.process-banner-image-2 { left: 3%; bottom: 12%; }
+.process-banner-image-3 { right: 3%; bottom: 11%; }
+.process-banner-copy { text-align: center; max-width: 64%; }
+.portfolio .process-banner-copy h2 { font-size: 76px; line-height: 1.05; margin: 0 0 24px; }
+.process-banner-copy p { color: var(--foreground); font-size: 16px; }
+.process-banner-next { position: absolute; bottom: 5%; display: flex; flex-direction: column; align-items: center; gap: 16px; font-family: var(--font-mono); font-size: 11px; color: var(--foreground); }
+#design-process { scroll-margin-top: 30px; }
+.process-transition[data-still] { height: auto; }
+.process-transition[data-still] .process-banner { position: relative; }
+@media (max-width: 700px) {
+  .process-transition { height: 185svh; }
+  .process-banner { min-height: 620px; }
+  .process-banner-copy { max-width: 94%; }
+  .portfolio .process-banner-copy h2 { font-size: 44px; }
+  .process-banner-image { width: 48%; }
+  .process-banner-image-0 { left: -9%; top: 14%; }
+  .process-banner-image-1 { right: -9%; top: 13%; }
+  .process-banner-image-2 { left: -7%; bottom: 14%; }
+  .process-banner-image-3 { right: -7%; bottom: 13%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .process-transition { height: auto; }
+  .process-banner { position: relative; }
+}
 .project-stories { border-top: 1px solid var(--border); }
 .project-stories .folio-label { color: var(--foreground); font-size: 12px; }
 .stories-intro { max-width: 640px; color: var(--foreground); font-size: 17px; line-height: 1.8; margin-bottom: 48px; }

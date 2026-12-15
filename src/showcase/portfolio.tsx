@@ -4,6 +4,7 @@ import { Button, Mascot, Reveal, ScrollProgress, SpatialShowcase, type MascotMoo
 import { Hero } from "./hero";
 import { WorkStack, FigmaRoom } from "./work-sections";
 import { SkillsUniverse, CvTimeline, LetsTalk } from "./more-sections";
+import { ProcessTransition } from "./process-transition";
 
 const nav = [{ label: "Work", id: "work" }, { label: "Cases", id: "cases" }, { label: "Skills", id: "skills" }, { label: "CV", id: "cv" }, { label: "3D", id: "playground" }, { label: "Contact", id: "contact" }];
 
@@ -70,7 +71,8 @@ export function Portfolio() {
           <div className="story-content"><p className="story-role">{story.role}</p><dl><div><dt>The challenge</dt><dd>{story.challenge}</dd></div><div><dt>My approach</dt><dd>{story.approach}</dd></div><div><dt>What I delivered</dt><dd>{story.delivery}</dd></div></dl><p className="story-focus">{story.focus}</p></div>
         </details></Reveal>)}</div>
       </section>
-      <section className="folio-section cases-section">
+      <ProcessTransition />
+      <section id="design-process" className="folio-section cases-section">
         <Reveal><div className="process-strip">{[["Discover", "User interviews, competitive research, heuristic evaluations and accessibility audits — understand the problem before choosing the interface."], ["Define", "User journeys, information architecture and interaction maps — turn research into clear flows and a shared product direction."], ["Design", "Wireframes, high-fidelity prototypes and scalable Figma systems — test the experience, including Arabic RTL and accessible states."], ["Deliver", "Developer-ready specifications, production component libraries and hands-on front-end collaboration — carry the design through to launch."]].map(([t, b], i) => <div key={t}><span className="folio-label">0{i + 1}</span><h3>{t}</h3><p>{b}</p></div>)}</div></Reveal>
       </section>
       <section id="about" className="folio-section about-section">
