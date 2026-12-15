@@ -118,15 +118,14 @@
 .floating-guide[data-side="right"] .guide-bubble { left: auto; right: 30%; translate: 0 -10px; }
 .floating-guide[data-side="left"] .guide-bubble { left: 70%; translate: 0 -10px; }
 @keyframes bubble-in { from { opacity: 0; transform: translateY(10px) scale(.9); } }
-/* Cute "Let's talk" button the guide carries at his feet — visible while scrolling and at rest. */
-.guide-cta { position: absolute; top: 100%; left: 50%; translate: -50% -16px; pointer-events: auto; display: inline-flex; align-items: center; gap: 7px; padding: 10px 17px; border-radius: 999px; font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; white-space: nowrap; color: var(--primary-foreground); background: linear-gradient(135deg, color-mix(in oklch, var(--gold) 72%, white), var(--gold)); border: 1px solid color-mix(in oklch, white 45%, transparent); box-shadow: 0 10px 26px oklch(0 0 0 / 14%), inset 0 1px 0 color-mix(in oklch, white 55%, transparent); animation: cta-in .8s var(--ease-spring) .3s both; transition: scale .45s var(--ease-spring), box-shadow .45s var(--ease-luxe); }
-.guide-cta::after { content: ""; position: absolute; inset: -3px; border-radius: 999px; border: 1px solid color-mix(in oklch, var(--gold) 55%, transparent); opacity: 0; pointer-events: none; animation: cta-halo 2.8s var(--ease-luxe) 1.6s infinite; }
+/* Cute "Let's talk" button the guide carries at his feet — an 8-bit panel with stepped
+   corners, a hard outline and a solid offset shadow. It only surfaces when you settle. */
+.guide-cta { --cta-edge: color-mix(in oklch, var(--gold) 45%, var(--foreground)); --cta-shadow: color-mix(in oklch, var(--foreground) 30%, transparent); --cta-drop: 5px; --cta-clip: polygon(0 4px, 2px 4px, 2px 2px, 4px 2px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 2px, calc(100% - 2px) 2px, calc(100% - 2px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 2px) calc(100% - 4px), calc(100% - 2px) calc(100% - 2px), calc(100% - 4px) calc(100% - 2px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 2px), 2px calc(100% - 2px), 2px calc(100% - 4px), 0 calc(100% - 4px)); position: absolute; top: 100%; left: 50%; translate: -50% -16px; pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 0; clip-path: var(--cta-clip); font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; white-space: nowrap; color: var(--primary-foreground); background: linear-gradient(135deg, color-mix(in oklch, var(--gold) 72%, white), var(--gold)); filter: drop-shadow(2px 0 0 var(--cta-edge)) drop-shadow(-2px 0 0 var(--cta-edge)) drop-shadow(0 2px 0 var(--cta-edge)) drop-shadow(0 -2px 0 var(--cta-edge)) drop-shadow(var(--cta-drop) var(--cta-drop) 0 var(--cta-shadow)); animation: cta-in .8s var(--ease-spring) .3s both; transition: scale .45s var(--ease-spring), filter .45s var(--ease-luxe); }
 .guide-cta-icon { image-rendering: pixelated; filter: drop-shadow(0 1px 0 color-mix(in oklch, white 45%, transparent)); transition: translate .45s var(--ease-spring); }
-.guide-cta:hover { scale: 1.07; box-shadow: 0 14px 32px oklch(0 0 0 / 18%), inset 0 1px 0 color-mix(in oklch, white 65%, transparent); }
+.guide-cta:hover { scale: 1.06; --cta-drop: 7px; }
 .guide-cta:hover .guide-cta-icon { translate: 0 -2px; }
-.guide-cta:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+.guide-cta:focus-visible { --cta-edge: var(--foreground); --cta-drop: 6px; }
 @keyframes cta-in { from { opacity: 0; transform: translateY(16px) scale(.7); } }
-@keyframes cta-halo { 0% { opacity: .8; scale: .96; } 70%, 100% { opacity: 0; scale: 1.2; } }
 .cases-section { border-top: 1px solid var(--border); background: linear-gradient(180deg, transparent, var(--surface)); }
 .case-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .case-card { height: 100%; overflow: hidden; border-radius: 24px; }
@@ -145,7 +144,7 @@
 .process-strip p { font-size: 14px; color: var(--muted-foreground); }
 @media (max-width: 1100px) { .case-grid { grid-template-columns: repeat(2, 1fr); } .process-strip { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 700px) { .case-grid, .process-strip { grid-template-columns: 1fr; } .hero-glass { padding: 26px 22px; max-width: 100%; } .floating-guide .guide-bubble { max-width: 170px; font-size: 12px; } .floating-guide > [role="img"] { width: 5.5rem; } .floating-guide .guide-cta { padding: 9px 14px; font-size: 10px; } }
-@media (prefers-reduced-motion: reduce) { .hero-aurora span, .floating-guide, .guide-cta, .guide-cta::after { animation: none; } .floating-guide, .guide-cta { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-aurora span, .floating-guide, .guide-cta { animation: none; } .floating-guide, .guide-cta { transition: none; } }
 
 /* ===== Cinematic hero ===== */
 .hx { position: relative; height: 320vh; }

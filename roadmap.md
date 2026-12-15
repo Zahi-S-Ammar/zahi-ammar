@@ -13,3 +13,5 @@
 - [x] Verify the button navigates to the contact section on desktop and mobile.
 - [x] Swap the Let's talk button icon for a pixelated speech bubble and show it only when the visitor settles.
 - [x] Verify the pixel icon and the appear/hide behaviour on desktop and mobile.
+- [x] Restyle the Let's talk button itself as a pixel panel with stepped corners, hard outline and offset shadow.
+- [x] Verify the pixel button and its focus state on desktop and mobile.
