@@ -1,4 +1,5 @@
 import * as React from "react";
+import { WorldsGallery } from "./worlds-gallery";
 import { ArrowUpRight, Menu, X, Plus } from "lucide-react";
 import { Button, Mascot, Reveal, ScrollProgress, SpatialShowcase, type MascotMood } from "@/index";
 import { Hero } from "./hero";
@@ -143,6 +144,7 @@ export function Portfolio() {
           <StudyDivider index="004" label="Worlds" />
         </div>
         <div className="folio-section spatial-next"><Reveal><h3>Worlds in the making.</h3><p>Aetherborn, Gravewrought & character studies.<br />Game interfaces and Blender explorations.</p></Reveal><span className="folio-label">3D ART / SPATIAL UI / GAME HUD</span></div>
+        <WorldsGallery />
       </section>
       <SkillsUniverse />
       <CvTimeline />
