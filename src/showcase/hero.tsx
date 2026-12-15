@@ -13,40 +13,53 @@ function PixelTrail({ disabled }: { disabled: boolean }) {
   React.useEffect(() => {
     const el = canvas.current; if (!el || disabled) return;
     const ctx = el.getContext("2d")!; const img = new Image(); img.src = portrait;
-    const cols = COLS; let cells = new Float32Array(0), rows = 0, size = 0, raf = 0, last = 0;
-    const fit = () => {
-      el.width = el.offsetWidth; el.height = el.offsetHeight;
-      size = el.width / cols; rows = Math.ceil(el.height / size); cells = new Float32Array(cols * rows);
-    };
-    fit(); const ro = new ResizeObserver(fit); ro.observe(el);
-    const move = (e: PointerEvent) => {
-      const r = el.getBoundingClientRect(); const k = el.offsetWidth / r.width; const cx = Math.floor((e.clientX - r.left) * k / size), cy = Math.floor((e.clientY - r.top) * k / size);
-      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
-        const x = cx + dx, y = cy + dy; if (x < 0 || y < 0 || x >= cols || y >= rows) continue;
-        const v = dx === 0 && dy === 0 ? 1 : 0.55 + Math.random() * 0.4; const i = y * cols + x; cells[i] = Math.max(cells[i] ?? 0, v);
-      }
-    };
-    window.addEventListener("pointermove", move);
+    const cols = COLS; let cells = new Float32Array(0), rows = 0, size = 0, raf = 0, last = 0, visible = true;
     const draw = (t: number) => {
+      raf = 0;
+      if (!visible || document.hidden) return;
       const dt = Math.min((t - last) / 1000, 0.05); last = t;
       ctx.clearRect(0, 0, el.width, el.height);
+      let alive = false;
       if (img.complete && img.naturalWidth) {
         // object-fit: cover; object-position: 50% 22%
         const s = Math.max(el.width / img.naturalWidth, el.height / img.naturalHeight);
         const w = img.naturalWidth * s, h = img.naturalHeight * s, ox = (el.width - w) / 2, oy = (el.height - h) * (window.innerWidth > 700 ? 0 : 0.22);
         for (let i = 0; i < cells.length; i++) {
           const v = cells[i] ?? 0; if (v <= 0.01) continue;
-          cells[i] = v - dt * 0.9;
+          alive = true; cells[i] = v - dt * 0.9;
           const x = (i % cols) * size, y = Math.floor(i / cols) * size;
           ctx.globalAlpha = Math.min(1, v * 1.4);
           ctx.drawImage(img, (x - ox) / s, (y - oy) / s, size / s, size / s, x, y, size + 0.5, size + 0.5);
         }
         ctx.globalAlpha = 1;
-      }
-      raf = requestAnimationFrame(draw);
+      } else alive = true;
+      if (alive) raf = requestAnimationFrame(draw);
     };
-    raf = requestAnimationFrame(draw);
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); window.removeEventListener("pointermove", move); };
+    const wake = () => {
+      if (!raf && visible && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(draw); }
+    };
+    const fit = () => {
+      el.width = el.offsetWidth; el.height = el.offsetHeight;
+      size = el.width / cols; rows = Math.ceil(el.height / size); cells = new Float32Array(cols * rows);
+    };
+    const move = (e: PointerEvent) => {
+      const r = el.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
+      const k = el.offsetWidth / r.width; const cx = Math.floor((e.clientX - r.left) * k / size), cy = Math.floor((e.clientY - r.top) * k / size);
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const x = cx + dx, y = cy + dy; if (x < 0 || y < 0 || x >= cols || y >= rows) continue;
+        const v = dx === 0 && dy === 0 ? 1 : 0.55 + Math.random() * 0.4; const i = y * cols + x; cells[i] = Math.max(cells[i] ?? 0, v);
+      }
+      wake();
+    };
+    const visibility = () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else wake(); };
+    fit(); const ro = new ResizeObserver(fit); ro.observe(el);
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry?.isIntersecting ?? false;
+      if (visible) wake(); else { cancelAnimationFrame(raf); raf = 0; }
+    });
+    io.observe(el); window.addEventListener("pointermove", move, { passive: true }); document.addEventListener("visibilitychange", visibility);
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); window.removeEventListener("pointermove", move); document.removeEventListener("visibilitychange", visibility); };
   }, [disabled]);
   return <canvas ref={canvas} aria-hidden className="hx-trail" />;
 }

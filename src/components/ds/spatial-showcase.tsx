@@ -32,17 +32,28 @@ export interface SpatialShowcaseProps extends React.HTMLAttributes<HTMLDivElemen
 export const SpatialShowcase = React.forwardRef<HTMLDivElement, SpatialShowcaseProps>(
   ({ scene = "watch", label, surface, size, className, children, ...props }, ref) => {
     const reduced = useReducedMotion();
-    const [mounted, setMounted] = React.useState(false);
+    const target = React.useRef<HTMLDivElement>(null);
+    const [nearby, setNearby] = React.useState(false);
+    const [visible, setVisible] = React.useState(false);
     const [ready, setReady] = React.useState(false);
-    React.useEffect(() => setMounted(true), []);
+    React.useImperativeHandle(ref, () => target.current!, []);
+    React.useEffect(() => {
+      const el = target.current; if (!el) return;
+      const load = new IntersectionObserver(([entry]) => {
+        if (entry?.isIntersecting) { setNearby(true); load.disconnect(); }
+      }, { rootMargin: "600px 0px" });
+      const activity = new IntersectionObserver(([entry]) => setVisible(entry?.isIntersecting ?? false), { rootMargin: "100px 0px" });
+      load.observe(el); activity.observe(el);
+      return () => { load.disconnect(); activity.disconnect(); };
+    }, []);
     return (
-      <div ref={ref} role="img" aria-label={label} data-scene-ready={ready ? "" : undefined}
+      <div ref={target} role="img" aria-label={label} data-scene-ready={ready ? "" : undefined}
         className={cn(spatialShowcaseVariants({ surface, size }), className)} {...props}>
         {!ready ? <div aria-hidden className="absolute inset-0 grid place-items-center"><span className="size-16 animate-pulse rounded-full bg-gold-soft" /></div> : null}
-        {mounted ? (
+        {nearby ? (
           <React.Suspense fallback={null}>
             <div className={cn("absolute inset-0 transition-opacity duration-1000 ease-luxe", ready ? "opacity-100" : "opacity-0")}>
-              <SpatialScene scene={scene} animate={!reduced} onReady={() => setReady(true)} />
+              <SpatialScene scene={scene} animate={!reduced} active={visible} onReady={() => setReady(true)} />
             </div>
           </React.Suspense>
         ) : null}

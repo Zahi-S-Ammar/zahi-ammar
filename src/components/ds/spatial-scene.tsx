@@ -100,9 +100,9 @@ function Artifact({ animate }: { animate: boolean }) {
   );
 }
 
-export default function SpatialScene({ scene, animate, onReady }: { scene: "watch" | "artifact"; animate: boolean; onReady: () => void }) {
+export default function SpatialScene({ scene, animate, active, onReady }: { scene: "watch" | "artifact"; animate: boolean; active: boolean; onReady: () => void }) {
   return (
-    <Canvas dpr={[1, 2]} camera={{ position: [0, 0, 6.8], fov: 38 }} gl={{ antialias: true, alpha: true }} onCreated={() => onReady()}>
+    <Canvas frameloop={active ? "always" : "demand"} dpr={[1, 2]} camera={{ position: [0, 0, 6.8], fov: 38 }} gl={{ antialias: true, alpha: true }} onCreated={() => onReady()}>
       <ambientLight intensity={0.5} />
       <directionalLight position={[3, 4, 5]} intensity={1.6} />
       <Environment resolution={256}>

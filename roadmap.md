@@ -17,3 +17,5 @@
 - [x] Verify the pixel button and its focus state on desktop and mobile.
 - [x] Strengthen the Let's talk button's pixel borders and add a Figma showcase link.
 - [x] Verify the new borders and external Figma navigation on desktop and mobile.
+- [x] Reduce idle portrait rendering and defer off-screen 3D work without changing appearance or content.
+- [x] Repeat the performance audit and verify the portrait interaction and 3D showcase.
