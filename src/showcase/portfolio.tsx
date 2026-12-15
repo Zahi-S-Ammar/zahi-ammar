@@ -1,5 +1,5 @@
 import * as React from "react";
-import { ArrowUpRight, Menu, X, Plus, Sparkles } from "lucide-react";
+import { ArrowUpRight, Menu, X, Plus } from "lucide-react";
 import { Button, Mascot, Reveal, ScrollProgress, SpatialShowcase, type MascotMood } from "@/index";
 import { Hero } from "./hero";
 import { WorkStack, FigmaRoom } from "./work-sections";
@@ -28,13 +28,35 @@ const guideStops: Record<string, { x: number; mood: MascotMood; say: string }> =
   contact: { x: 86, mood: "excited", say: "Let’s build something together!" },
 };
 
-/** Pixel Zahi floats across the page right-to-left, stopping at each section to talk,
- *  and always keeps a cute "Let's talk" button within reach — while scrolling and at rest. */
+/** Pixel-art speech bubble, drawn on a 12x10 grid so it matches Pixel Zahi's sprite. */
+const PIXEL_BUBBLE = [
+  "..########..",
+  ".##########.",
+  "############",
+  "############",
+  "############",
+  "############",
+  ".##########.",
+  "..#####.....",
+  "..###.......",
+  "..##........",
+];
+
+function PixelTalkIcon({ size = 13 }: { size?: number }) {
+  return <svg className="guide-cta-icon" width={size} height={size} viewBox="0 0 12 10" fill="currentColor" aria-hidden="true" focusable="false" shapeRendering="crispEdges">
+    {PIXEL_BUBBLE.flatMap((row, y) => [...row].map((cell, x) => cell === "#" ? <rect key={`${x}-${y}`} x={x} y={y} width={1} height={1} /> : null))}
+  </svg>;
+}
+
+/** Pixel Zahi floats across the page right-to-left, stopping at each section to talk.
+ *  The "Let's talk" button is a peekaboo: it stays hidden while you scroll and only
+ *  surfaces once you settle, then disappears again as soon as you move. */
 function FloatingGuide() {
   const [id, setId] = React.useState("top");
   const [sleepy, setSleepy] = React.useState(false);
   const [scrolling, setScrolling] = React.useState(false);
   const [atContact, setAtContact] = React.useState(false);
+  const [ctaReady, setCtaReady] = React.useState(false);
   React.useEffect(() => {
     const els = Object.keys(guideStops).map(k => document.getElementById(k)).filter(Boolean) as HTMLElement[];
     const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) setId(e.target.id); }), { rootMargin: "-45% 0px -45% 0px" });
@@ -44,22 +66,25 @@ function FloatingGuide() {
     if (contact) cio.observe(contact);
     let idle: ReturnType<typeof setTimeout>;
     let calm: ReturnType<typeof setTimeout>;
+    let cta: ReturnType<typeof setTimeout>;
     const moving = { current: false };
     const wake = () => {
       setSleepy(false);
+      setCtaReady(false);
       if (!moving.current) { moving.current = true; setScrolling(true); }
-      clearTimeout(idle); clearTimeout(calm);
+      clearTimeout(idle); clearTimeout(calm); clearTimeout(cta);
       idle = setTimeout(() => setSleepy(true), 9000);
       calm = setTimeout(() => { moving.current = false; setScrolling(false); }, 900);
+      cta = setTimeout(() => setCtaReady(true), 1700);
     };
     wake(); window.addEventListener("scroll", wake, { passive: true });
-    return () => { io.disconnect(); cio.disconnect(); window.removeEventListener("scroll", wake); clearTimeout(idle); clearTimeout(calm); };
+    return () => { io.disconnect(); cio.disconnect(); window.removeEventListener("scroll", wake); clearTimeout(idle); clearTimeout(calm); clearTimeout(cta); };
   }, []);
   const stop = guideStops[id] ?? guideStops.top!;
   return <div className="floating-guide" style={{ left: `${stop.x}vw` }} data-side={stop.x > 50 ? "right" : "left"} data-state={scrolling ? "moving" : "resting"}>
     <div key={id} className="guide-bubble" role="status">{sleepy ? "zzz… scroll to wake me" : stop.say}</div>
     <Mascot mood={sleepy ? "sleepy" : stop.mood} size="lg" label="Pixel Zahi, the portfolio guide" />
-    {!atContact && <a className="guide-cta" href="#contact"><Sparkles size={13} aria-hidden="true" />Let’s talk</a>}
+    {!atContact && ctaReady && <a className="guide-cta" href="#contact"><PixelTalkIcon />Let’s talk</a>}
   </div>;
 }
 

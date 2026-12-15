@@ -121,11 +121,10 @@
 /* Cute "Let's talk" button the guide carries at his feet — visible while scrolling and at rest. */
 .guide-cta { position: absolute; top: 100%; left: 50%; translate: -50% -16px; pointer-events: auto; display: inline-flex; align-items: center; gap: 7px; padding: 10px 17px; border-radius: 999px; font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; white-space: nowrap; color: var(--primary-foreground); background: linear-gradient(135deg, color-mix(in oklch, var(--gold) 72%, white), var(--gold)); border: 1px solid color-mix(in oklch, white 45%, transparent); box-shadow: 0 10px 26px oklch(0 0 0 / 14%), inset 0 1px 0 color-mix(in oklch, white 55%, transparent); animation: cta-in .8s var(--ease-spring) .3s both; transition: scale .45s var(--ease-spring), box-shadow .45s var(--ease-luxe); }
 .guide-cta::after { content: ""; position: absolute; inset: -3px; border-radius: 999px; border: 1px solid color-mix(in oklch, var(--gold) 55%, transparent); opacity: 0; pointer-events: none; animation: cta-halo 2.8s var(--ease-luxe) 1.6s infinite; }
-.guide-cta svg { transition: rotate .5s var(--ease-spring); }
+.guide-cta-icon { image-rendering: pixelated; filter: drop-shadow(0 1px 0 color-mix(in oklch, white 45%, transparent)); transition: translate .45s var(--ease-spring); }
 .guide-cta:hover { scale: 1.07; box-shadow: 0 14px 32px oklch(0 0 0 / 18%), inset 0 1px 0 color-mix(in oklch, white 65%, transparent); }
-.guide-cta:hover svg { rotate: 18deg; }
+.guide-cta:hover .guide-cta-icon { translate: 0 -2px; }
 .guide-cta:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
-.floating-guide[data-state="moving"] .guide-cta { scale: .88; }
 @keyframes cta-in { from { opacity: 0; transform: translateY(16px) scale(.7); } }
 @keyframes cta-halo { 0% { opacity: .8; scale: .96; } 70%, 100% { opacity: 0; scale: 1.2; } }
 .cases-section { border-top: 1px solid var(--border); background: linear-gradient(180deg, transparent, var(--surface)); }

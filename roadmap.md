@@ -11,3 +11,5 @@
 - [x] Verify the screenshot and corrected count in the portfolio.
 - [x] Give Pixel Zahi a cute "Let's talk" button that follows the visitor while scrolling and at rest.
 - [x] Verify the button navigates to the contact section on desktop and mobile.
+- [x] Swap the Let's talk button icon for a pixelated speech bubble and show it only when the visitor settles.
+- [x] Verify the pixel icon and the appear/hide behaviour on desktop and mobile.
