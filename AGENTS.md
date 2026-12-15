@@ -8,3 +8,5 @@
 - Portrait effects reference the original photograph through SVG filters and masks, never a replacement portrait; Motion coordinates pointer and scroll reveals with reduced-motion fallbacks.
 - Section transitions stay in preview-only showcase modules and use native sticky scrolling with reduced-motion fallbacks, so they never ship as library components or trap navigation.
 - Load Fontshare fonts from official CDN URLs in the canonical theme, never redistribute their binaries through attach; the licence requires each third party to obtain its own font access.
+- Horizontal slide-in reveals are triggered by an untransformed parent (Motion variants), never by the shifted element itself; on narrow screens the shifted element is clipped and its own viewport check never fires.
+- `SpatialShowcase` wraps the lazy scene in an error boundary, so a device without WebGL keeps the still placeholder instead of crashing the page.

@@ -42,7 +42,7 @@ function PixelTrail({ disabled }: { disabled: boolean }) {
       el.width = el.offsetWidth; el.height = el.offsetHeight;
       size = el.width / cols; rows = Math.ceil(el.height / size); cells = new Float32Array(cols * rows);
     };
-    const move = (e: PointerEvent) => {
+    const move = (e: { clientX: number; clientY: number }) => {
       const r = el.getBoundingClientRect();
       if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
       const k = el.offsetWidth / r.width; const cx = Math.floor((e.clientX - r.left) * k / size), cy = Math.floor((e.clientY - r.top) * k / size);
@@ -52,14 +52,16 @@ function PixelTrail({ disabled }: { disabled: boolean }) {
       }
       wake();
     };
+    // Touch browsers stop sending pointer moves once a swipe becomes a scroll, so follow the finger directly.
+    const touch = (e: TouchEvent) => { const t = e.touches[0]; if (t) move(t); };
     const visibility = () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else wake(); };
     fit(); const ro = new ResizeObserver(fit); ro.observe(el);
     const io = new IntersectionObserver(([entry]) => {
       visible = entry?.isIntersecting ?? false;
       if (visible) wake(); else { cancelAnimationFrame(raf); raf = 0; }
     });
-    io.observe(el); window.addEventListener("pointermove", move, { passive: true }); document.addEventListener("visibilitychange", visibility);
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); window.removeEventListener("pointermove", move); document.removeEventListener("visibilitychange", visibility); };
+    io.observe(el); window.addEventListener("pointermove", move, { passive: true }); window.addEventListener("touchstart", touch, { passive: true }); window.addEventListener("touchmove", touch, { passive: true }); document.addEventListener("visibilitychange", visibility);
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); window.removeEventListener("pointermove", move); window.removeEventListener("touchstart", touch); window.removeEventListener("touchmove", touch); document.removeEventListener("visibilitychange", visibility); };
   }, [disabled]);
   return <canvas ref={canvas} aria-hidden className="hx-trail" />;
 }

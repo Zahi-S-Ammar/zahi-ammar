@@ -24,7 +24,7 @@ type Project = { name: string; kind: string; line: string; body: string; url?: s
 function EleganceVisual() {
   const shots = [dashboard.url, partners.url, workspaces.url];
   return <div className="ev">{shots.map((s, i) => <motion.img key={s} src={s} alt={["Elegance Moments dashboard", "Partner equity screen", "Workspace picker"][i]} loading="lazy"
-    initial={{ opacity: 0, y: 60, rotate: i === 1 ? 0 : i === 0 ? -4 : 4 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .4 }} transition={{ duration: 1, delay: i * .15, ease }} />)}</div>;
+    variants={{ hidden: { opacity: 0, y: 60, rotate: i === 1 ? 0 : i === 0 ? -4 : 4 }, show: { opacity: 1, y: 0 } }} transition={{ duration: 1, delay: i * .15, ease }} />)}</div>;
 }
 
 const projects: Project[] = [
@@ -40,9 +40,10 @@ function StackCard({ p, i, total, progress }: { p: Project; i: number; total: nu
   const start = i / total;
   const scale = useTransform(progress, [start, 1], [1, reduced ? 1 : 1 - (total - i) * 0.04]);
   return <div className="stack-slot" style={{ top: `calc(110px + ${i * 26}px)` }}>
-    <motion.article className="stack-card" style={{ scale, ["--tone" as string]: p.tone }} data-flip={fromLeft ? undefined : ""}>
-      <motion.div className="stack-visual" initial={reduced ? false : { x: fromLeft ? -220 : 220, opacity: 0, rotate: fromLeft ? -3 : 3 }} whileInView={{ x: 0, opacity: 1, rotate: 0 }} viewport={{ once: false, amount: .35 }} transition={{ duration: 1.1, ease }}>{p.visual}</motion.div>
-      <motion.div className="stack-copy" initial={reduced ? false : { x: fromLeft ? 220 : -220, opacity: 0 }} whileInView={{ x: 0, opacity: 1 }} viewport={{ once: false, amount: .35 }} transition={{ duration: 1.1, delay: .1, ease }}>
+    <motion.article className="stack-card" style={{ scale, ["--tone" as string]: p.tone }} data-flip={fromLeft ? undefined : ""}
+      initial={reduced ? false : "hidden"} whileInView="show" viewport={{ once: false, amount: .2 }}>
+      <motion.div className="stack-visual" variants={{ hidden: { x: fromLeft ? -220 : 220, opacity: 0, rotate: fromLeft ? -3 : 3 }, show: { x: 0, opacity: 1, rotate: 0 } }} transition={{ duration: 1.1, ease }}>{p.visual}</motion.div>
+      <motion.div className="stack-copy" variants={{ hidden: { x: fromLeft ? 220 : -220, opacity: 0 }, show: { x: 0, opacity: 1 } }} transition={{ duration: 1.1, delay: .1, ease }}>
         <span className="stack-index">0{i + 1}<small>/0{total}</small></span>
         <span className="folio-label">{p.kind}</span>
         <h3>{p.name}</h3>
@@ -60,10 +61,10 @@ export function WorkStack() {
   return <section id="work" ref={ref} className="work-stack">
     <div className="ws-head">
       <motion.span className="folio-label" initial={{ opacity: 0, x: -60 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 1, ease }}>01 / SELECTED WORK</motion.span>
-      <h2 className="ws-title">
-        <motion.span initial={{ x: "-40vw", opacity: 0 }} whileInView={{ x: 0, opacity: 1 }} viewport={{ once: true, amount: .5 }} transition={{ duration: 1.3, ease }}>From the first <em>why,</em></motion.span>
-        <motion.span initial={{ x: "40vw", opacity: 0 }} whileInView={{ x: 0, opacity: 1 }} viewport={{ once: true, amount: .5 }} transition={{ duration: 1.3, delay: .1, ease }}>to the final <em>wow.</em></motion.span>
-      </h2>
+      <motion.h2 className="ws-title" initial="hidden" whileInView="show" viewport={{ once: true, amount: .3 }}>
+        <motion.span variants={{ hidden: { x: "-40vw", opacity: 0 }, show: { x: 0, opacity: 1 } }} transition={{ duration: 1.3, ease }}>From the first <em>why,</em></motion.span>
+        <motion.span variants={{ hidden: { x: "40vw", opacity: 0 }, show: { x: 0, opacity: 1 } }} transition={{ duration: 1.3, delay: .1, ease }}>to the final <em>wow.</em></motion.span>
+      </motion.h2>
     </div>
     {projects.map((p, i) => <StackCard key={p.name} p={p} i={i} total={projects.length} progress={scrollYProgress} />)}
   </section>;

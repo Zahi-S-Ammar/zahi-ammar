@@ -6,6 +6,14 @@ import type { SpatialSceneName } from "./spatial-scene";
 
 const SpatialScene = React.lazy(() => import("./spatial-scene"));
 
+/** Catches a failed WebGL start (old phones, blocked GPU) so the stage stays calm instead of breaking the page. */
+class SceneBoundary extends React.Component<{ onFail: () => void; children: React.ReactNode }, { failed: boolean }> {
+  override state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  override componentDidCatch() { this.props.onFail(); }
+  override render() { return this.state.failed ? null : this.props.children; }
+}
+
 export const spatialShowcaseVariants = cva(
   "relative isolate overflow-hidden rounded-2xl border border-border",
   {
@@ -37,6 +45,7 @@ export const SpatialShowcase = React.forwardRef<HTMLDivElement, SpatialShowcaseP
     const [nearby, setNearby] = React.useState(false);
     const [visible, setVisible] = React.useState(false);
     const [ready, setReady] = React.useState(false);
+    const [failed, setFailed] = React.useState(false);
     React.useImperativeHandle(ref, () => target.current!, []);
     React.useEffect(() => {
       const el = target.current; if (!el) return;
@@ -50,16 +59,16 @@ export const SpatialShowcase = React.forwardRef<HTMLDivElement, SpatialShowcaseP
     return (
       <div ref={target} role="img" aria-label={label} data-scene-ready={ready ? "" : undefined}
         className={cn(spatialShowcaseVariants({ surface, size }), className)} {...props}>
-        {!ready ? <div aria-hidden className="absolute inset-0 grid place-items-center"><span className="size-16 animate-pulse rounded-full bg-gold-soft" /></div> : null}
-        {nearby ? (
-          <React.Suspense fallback={null}>
+        {!ready ? <div aria-hidden className="absolute inset-0 grid place-items-center"><span className={cn("size-16 rounded-full bg-gold-soft", !failed && "animate-pulse")} /></div> : null}
+        {nearby && !failed ? (
+          <SceneBoundary onFail={() => setFailed(true)}><React.Suspense fallback={null}>
             <div className={cn("absolute inset-0 transition-opacity duration-1000 ease-luxe", ready ? "opacity-100" : "opacity-0")}>
               <SpatialScene scene={scene} animate={!reduced} active={visible} onReady={() => setReady(true)} />
             </div>
-          </React.Suspense>
+          </React.Suspense></SceneBoundary>
         ) : null}
         {children ? <div className="pointer-events-none absolute inset-x-0 bottom-0 p-6">{children}</div> : null}
-        <span className="pointer-events-none absolute right-5 top-5 font-mono text-eyebrow uppercase tracking-[0.18em] text-muted-foreground">Drag to rotate</span>
+        {failed ? null : <span className="pointer-events-none absolute right-5 top-5 font-mono text-eyebrow uppercase tracking-[0.18em] text-muted-foreground">Drag to rotate</span>}
       </div>
     );
   },

@@ -93,7 +93,7 @@ export function CvTimeline() {
     </div>
     <div className="cv-track" ref={ref}>
       <motion.span className="cv-line" style={{ scaleY: line }} />
-      {timeline.map((t, i) => <motion.article key={t.role + t.where} className="cv-item" initial={{ opacity: 0, x: 140 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: .4 }} transition={{ duration: 1, ease }}>
+      {timeline.map((t, i) => <motion.article key={t.role + t.where} className="cv-item" initial={{ opacity: 0, x: 140 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: .15 }} transition={{ duration: 1, ease }}>
         <span className="cv-dot" /><span className="cv-when">{t.when}</span><h3>{t.role}</h3><p className="cv-where">{t.where}</p><p>{t.body}</p>
         <span className="cv-n">0{i + 1}</span>
       </motion.article>)}

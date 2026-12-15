@@ -82,7 +82,7 @@ function FloatingGuide() {
     return () => { io.disconnect(); cio.disconnect(); window.removeEventListener("scroll", wake); clearTimeout(idle); clearTimeout(calm); clearTimeout(cta); };
   }, []);
   const stop = guideStops[id] ?? guideStops.top!;
-  return <div className="floating-guide" style={{ left: `${stop.x}vw` }} data-side={stop.x > 50 ? "right" : "left"} data-state={scrolling ? "moving" : "resting"}>
+  return <div className="floating-guide" style={{ left: `${stop.x}vw` }} data-side={stop.x > 50 ? "right" : "left"} data-stop={id} data-state={scrolling ? "moving" : "resting"}>
     <div key={id} className="guide-bubble" role="status">{sleepy ? "zzz… scroll to wake me" : stop.say}</div>
     <Mascot mood={sleepy ? "sleepy" : stop.mood} size="lg" label="Pixel Zahi, the portfolio guide" />
     {!atContact && ctaReady && <a className="guide-cta" href="#contact"><PixelTalkIcon />Let’s talk</a>}
