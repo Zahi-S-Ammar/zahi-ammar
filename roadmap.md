@@ -19,3 +19,5 @@
 - [x] Verify the new borders and external Figma navigation on desktop and mobile.
 - [x] Reduce idle portrait rendering and defer off-screen 3D work without changing appearance or content.
 - [x] Repeat the performance audit and verify the portrait interaction and 3D showcase.
+- [x] Add a textured Aetherborn game relic and a perfume motion-ad study to the 3D playground.
+- [x] Verify both new objects, their materials, controls, reduced motion and desktop/mobile layouts.

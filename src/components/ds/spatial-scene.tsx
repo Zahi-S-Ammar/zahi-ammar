@@ -2,18 +2,16 @@ import * as React from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { ContactShadows, Environment, Float, Lightformer, PresentationControls, RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
+import { canvasTexture } from "./spatial-textures";
+import { GameRelic, ProductBottle } from "./spatial-studies";
+
+export type SpatialSceneName = "watch" | "artifact" | "game" | "product";
 
 // 3D material colors are physical surface colors (metal, glass), not UI tokens.
 const GOLD = "#c9a96e";
 const DIAL = "#16161a";
 const IVORY = "#f3efe6";
 
-function canvasTexture(size: number, draw: (c: CanvasRenderingContext2D, s: number) => void, repeat = 1) {
-  const el = document.createElement("canvas"); el.width = el.height = size;
-  const c = el.getContext("2d")!; draw(c, size);
-  const t = new THREE.CanvasTexture(el); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(repeat, repeat); t.anisotropy = 8;
-  return t;
-}
 function useTextures() {
   return React.useMemo(() => {
     // guilloché sunburst dial with printed minute track
@@ -100,9 +98,9 @@ function Artifact({ animate }: { animate: boolean }) {
   );
 }
 
-export default function SpatialScene({ scene, animate, active, onReady }: { scene: "watch" | "artifact"; animate: boolean; active: boolean; onReady: () => void }) {
+export default function SpatialScene({ scene, animate, active, onReady }: { scene: SpatialSceneName; animate: boolean; active: boolean; onReady: () => void }) {
   return (
-    <Canvas frameloop={active ? "always" : "demand"} dpr={[1, 2]} camera={{ position: [0, 0, 6.8], fov: 38 }} gl={{ antialias: true, alpha: true }} onCreated={() => onReady()}>
+    <Canvas frameloop={active ? "always" : "demand"} dpr={[1, 2]} camera={{ position: [0, 0, scene === "product" ? 7.8 : 6.8], fov: 38 }} gl={{ antialias: true, alpha: true }} onCreated={() => onReady()}>
       <ambientLight intensity={0.5} />
       <directionalLight position={[3, 4, 5]} intensity={1.6} />
       <Environment resolution={256}>
@@ -111,9 +109,9 @@ export default function SpatialScene({ scene, animate, active, onReady }: { scen
         <Lightformer intensity={1} position={[5, -1, 1]} rotation-y={-Math.PI / 2} scale={[20, 2, 1]} />
       </Environment>
       <PresentationControls global={false} cursor snap polar={[-0.4, 0.4]} azimuth={[-0.8, 0.8]}>
-        {scene === "watch" ? <Watch animate={animate} /> : <Artifact animate={animate} />}
+        {scene === "watch" ? <Watch animate={animate} /> : scene === "artifact" ? <Artifact animate={animate} /> : scene === "game" ? <GameRelic animate={animate} /> : <ProductBottle animate={animate} />}
       </PresentationControls>
-      <ContactShadows position={[0, -2.1, 0]} opacity={0.35} scale={8} blur={2.6} far={4} />
+      <ContactShadows position={[0, scene === "product" ? -1.55 : -2.1, 0]} opacity={0.35} scale={8} blur={2.6} far={4} />
     </Canvas>
   );
 }

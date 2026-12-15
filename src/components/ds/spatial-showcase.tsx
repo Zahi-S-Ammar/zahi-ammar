@@ -2,6 +2,7 @@ import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
+import type { SpatialSceneName } from "./spatial-scene";
 
 const SpatialScene = React.lazy(() => import("./spatial-scene"));
 
@@ -17,8 +18,8 @@ export const spatialShowcaseVariants = cva(
 );
 
 export interface SpatialShowcaseProps extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof spatialShowcaseVariants> {
-  /** Which 3D piece to render: a live luxury watch, or a gold sculpture. */
-  scene?: "watch" | "artifact";
+  /** Which 3D piece to render: a watch, sculpture, game relic, or product film study. */
+  scene?: SpatialSceneName;
   /** Accessible description of the 3D piece. */
   label: string;
   /** Optional overlay caption (eyebrow, title) rendered on top of the canvas. */
