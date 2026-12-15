@@ -87,15 +87,31 @@
 .spatial-next { padding-bottom: 12px; }
 /* Renders have white studio backdrops: multiply melts them into the page. */
 .worlds-gallery { overflow: hidden; padding: 70px 0 110px; }
-.worlds-track { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3vw; padding: 0 6%; will-change: transform; }
-.world-render { margin: 0; will-change: transform; background: var(--secondary); }
+.worlds-track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4vw 3vw; padding: 0 6%; will-change: transform; }
+.world-render { align-self: start; margin: 0; will-change: transform; background: var(--secondary); }
+.world-render[data-clone] { display: none; }
+.worlds-gallery[data-still] .world-render { opacity: 1 !important; transform: none !important; }
 .world-render img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; mix-blend-mode: multiply; user-select: none; transition: scale .8s var(--ease-luxe); }
+.world-render[data-kind="scene"] { background: var(--elevated); }
+.world-render[data-kind="scene"] img { aspect-ratio: 4 / 3; mix-blend-mode: normal; }
+.world-render[data-fit="cover"] img { object-fit: cover; }
 .world-render:hover img { scale: 1.08; }
 .world-render figcaption { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); display: flex; align-items: baseline; gap: 10px; font-size: 13px; color: var(--foreground); transition: border-color .5s; }
 .world-render:hover figcaption { border-color: var(--gold); }
 .world-render figcaption span { font-family: var(--font-mono); font-size: 10px; color: var(--gold); }
 .world-render figcaption em { margin-left: auto; font-family: var(--font-mono); font-style: normal; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted-foreground); }
-@media (max-width: 700px) { .worlds-gallery { padding: 50px 0 80px; } .worlds-track { display: flex; width: max-content; gap: 5vw; padding: 0 6vw; } .world-render { width: 46vw; } .worlds-gallery[data-still] { overflow-x: auto; } .world-render figcaption { flex-wrap: wrap; } }
+@keyframes worlds-auto { to { transform: translate3d(calc(-50% - 2.5vw), 0, 0); } }
+@media (max-width: 700px) {
+ .worlds-gallery { padding: 50px 0 80px; }
+ .worlds-track { display: flex; width: max-content; gap: 5vw; margin-left: 6vw; padding: 0; animation: worlds-auto 70s linear infinite; animation-play-state: paused; }
+ .worlds-gallery[data-active]:not([data-paused]) .worlds-track { animation-play-state: running; }
+ .world-render, .world-render[data-clone] { display: block; width: 64vw; flex: none; opacity: 1 !important; transform: none !important; }
+ .world-render[data-kind="scene"] { width: 76vw; }
+ .worlds-gallery[data-still] { overflow-x: auto; scrollbar-width: thin; }
+ .worlds-gallery[data-still] .worlds-track { animation: none; margin-right: 6vw; }
+ .worlds-gallery[data-still] .world-render[data-clone] { display: none; }
+ .world-render figcaption { flex-wrap: wrap; }
+}
 .contact-section { text-align: center; padding-top: 120px; padding-bottom: 120px; }
 .contact-section h2 { margin-bottom: 40px; }
 .email-link { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 13px; margin-top: 28px; color: var(--muted-foreground); }

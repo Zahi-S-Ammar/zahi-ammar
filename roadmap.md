@@ -21,3 +21,6 @@
 - [x] Repeat the performance audit and verify the portrait interaction and 3D showcase.
 - [x] Add a textured Aetherborn game relic and a perfume motion-ad study to the 3D playground.
 - [x] Verify both new objects, their materials, controls, reduced motion and desktop/mobile layouts.
+- [x] Add the Drive fantasy church and environment scenes to the game-art gallery.
+- [x] Add seamless mobile auto-scrolling and verify touch pausing, reduced motion and layouts.
+- [x] Replace the church with the angled version and the empty land with the graveyard and concrete wartime room.
