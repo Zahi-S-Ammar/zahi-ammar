@@ -51,7 +51,7 @@ const FILL: Record<string, string> = {
 const CELLS = SPRITE.flatMap((row, y) => [...row].map((c, x) => (FILL[c] ? { x, y, f: FILL[c] } : null)).filter(Boolean)) as { x: number; y: number; f: string }[];
 
 /**
- * "Pixel Zahi" — an 8-bit portrait of Zahi Ammar. Crisp SVG pixels: the eyes
+ * "Pixel Zahi": an 8-bit portrait of Zahi Ammar. Crisp SVG pixels: the eyes
  * follow the cursor, he blinks, breathes, tilts when curious, smiles, waves when
  * excited and dozes off when sleepy.
  */

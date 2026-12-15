@@ -2,7 +2,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 export interface SectionHeadingProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
-  /** Small numbered label above the title, e.g. "01 — Work". */
+  /** Small numbered label above the title, e.g. "01: Work". */
   eyebrow?: string;
   title: React.ReactNode;
   description?: React.ReactNode;

@@ -12,7 +12,7 @@ export const Label = React.forwardRef<HTMLLabelElement, LabelProps>(({ className
 Label.displayName = "Label";
 
 export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {}
-/** Underline text input — editorial, minimal. */
+/** Underline text input: editorial, minimal. */
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(({ className, ...props }, ref) => (
   <input ref={ref} className={cn(fieldBase, "h-12", className)} {...props} />
 ));

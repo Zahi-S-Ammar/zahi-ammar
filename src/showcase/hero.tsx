@@ -72,7 +72,7 @@ function Loader({ onDone }: { onDone: () => void }) {
     raf = requestAnimationFrame(tick); return () => cancelAnimationFrame(raf);
   }, [onDone]);
   return <motion.div className="hx-loader" exit={{ clipPath: "inset(0 0 100% 0)" }} transition={{ duration: 1, ease: [0.76, 0, 0.24, 1] }}>
-    <span className="hx-loader-name">Zahi Ammar — Portfolio</span>
+    <span className="hx-loader-name">Zahi Ammar · Portfolio</span>
     <span className="hx-loader-count">{n}</span>
     <span className="hx-loader-bar" style={{ transform: `scaleX(${n / 100})` }} />
   </motion.div>;
@@ -115,7 +115,7 @@ export function Hero() {
         <motion.span style={{ x: left }} initial={intro ? { y: "110%" } : false} animate={{ y: 0 }} transition={{ delay: 2, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}>Zahi</motion.span>
         <motion.span style={{ x: right }} initial={intro ? { y: "110%" } : false} animate={{ y: 0 }} transition={{ delay: 2.1, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}><em>Ammar</em></motion.span>
       </motion.div>
-      <h1 className="sr-only">Zahi Ammar — UI/UX & Product Designer</h1>
+      <h1 className="sr-only">Zahi Ammar, UI/UX & Product Designer</h1>
 
       <motion.div className="hx-meta hx-meta-l" style={{ opacity: nameFade }}><span className="hx-dot" />Available for projects<br />UI/UX & Product Designer</motion.div>
       <motion.div className="hx-meta hx-meta-r" style={{ opacity: nameFade }}>Move your cursor<br />over the portrait ✦</motion.div>
@@ -123,7 +123,7 @@ export function Hero() {
       <motion.div className="hx-outro" style={{ y: outroY, opacity: outroO }}>
         <p className="hx-outro-label">Based in Lebanon · Creating everywhere</p>
         <p className="hx-outro-title">Making digital<br />feel <em>human.</em></p>
-        <p className="hx-outro-body">Thoughtful products, design systems and immersive worlds — a little unexpected, always intentional.</p>
+        <p className="hx-outro-body">Thoughtful products, design systems and immersive worlds. A little unexpected, always intentional.</p>
       </motion.div>
 
       <div className="hx-ticker" aria-hidden><div>{[...roles, ...roles, ...roles].map((r, i) => <span key={i}>{r}<b>✦</b></span>)}</div></div>

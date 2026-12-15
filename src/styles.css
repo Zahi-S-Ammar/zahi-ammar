@@ -20,7 +20,7 @@
   font-display: swap;
 }
 
-/* Obsidian Luxe — Zahi Ammar portfolio design system.
+/* Obsidian Luxe: Zahi Ammar portfolio design system.
    Ivory light is the default theme; add `.dark` on <html> for obsidian. */
 
 @custom-variant dark (&:is(.dark *));

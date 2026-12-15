@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 export interface MagneticProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** How strongly the child follows the cursor (0–1). */
+  /** How strongly the child follows the cursor (0 to 1). */
   strength?: number;
 }
 

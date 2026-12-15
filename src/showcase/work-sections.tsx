@@ -16,7 +16,7 @@ function ShotMock({ url, src, alt }: { url: string; src: string; alt: string }) 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 /* ------------------------------------------------------------------ */
-/* 01 — Sticky stack: each project slides in from alternating sides.   */
+/* 01: Sticky stack: each project slides in from alternating sides.   */
 /* ------------------------------------------------------------------ */
 
 type Project = { name: string; kind: string; line: string; body: string; url?: string; tone: string; visual: React.ReactNode };
@@ -28,10 +28,10 @@ function EleganceVisual() {
 }
 
 const projects: Project[] = [
-  { name: "Elegance Moments", kind: "B2B DESKTOP · PRODUCT DESIGN", line: "A clear view of a complex business.", body: "Inventory, workspaces and partner equity for a luxury watch trader — dense data made calm, in light and dark.", tone: "oklch(0.58 0.1 75)", visual: <EleganceVisual /> },
-  { name: "yallastudy.sa", kind: "STUDY ABROAD · RTL & GROWTH", line: "A clearer path to studying abroad.", body: "Arabic-first educational consultancy helping Saudi students study languages in the Philippines — clear program information and consultation journeys, supported by TikTok and Snapchat acquisition campaigns.", url: "https://yallastudy.sa", tone: "oklch(0.55 0.12 250)", visual: <ShotMock url="yallastudy.sa" src={yallastudy.url} alt="Actual yallastudy.sa homepage showing Arabic study-in-the-Philippines information over a library photograph" /> },
-  { name: "nolo.sa", kind: "E-COMMERCE · BILINGUAL STOREFRONT", line: "Healthy breakfast, ready in a cup.", body: "A Saudi storefront for cornflakes and granola cups with no added sugar — bilingual Arabic/English navigation, product badges and family-box bundles.", url: "https://nolo.sa", tone: "oklch(0.62 0.15 55)", visual: <ShotMock url="nolo.sa" src={nolo.url} alt="nolo.sa storefront with Nolo cereal cups" /> },
-  { name: "mqdar.sa", kind: "E-COMMERCE · ARABIC-FIRST", line: "A world of flavours, Saudi made.", body: "An Arabic-first storefront for Saudi coffee, spices and seeds — quick category access, curated bundles and trust signals like fast shipping and secure payment.", url: "https://mqdar.sa", tone: "oklch(0.5 0.17 25)", visual: <ShotMock url="mqdar.sa" src={mqdar.url} alt="mqdar.sa storefront with spice jars" /> },
+  { name: "Elegance Moments", kind: "B2B DESKTOP · PRODUCT DESIGN", line: "A clear view of a complex business.", body: "Inventory, workspaces and partner equity for a luxury watch trader, with dense data made calm, in light and dark.", tone: "oklch(0.58 0.1 75)", visual: <EleganceVisual /> },
+  { name: "yallastudy.sa", kind: "STUDY ABROAD · RTL & GROWTH", line: "A clearer path to studying abroad.", body: "Arabic-first educational consultancy helping Saudi students study languages in the Philippines, with clear program information and consultation journeys, supported by TikTok and Snapchat acquisition campaigns.", url: "https://yallastudy.sa", tone: "oklch(0.55 0.12 250)", visual: <ShotMock url="yallastudy.sa" src={yallastudy.url} alt="Actual yallastudy.sa homepage showing Arabic study-in-the-Philippines information over a library photograph" /> },
+  { name: "nolo.sa", kind: "E-COMMERCE · BILINGUAL STOREFRONT", line: "Healthy breakfast, ready in a cup.", body: "A Saudi storefront for cornflakes and granola cups with no added sugar, with bilingual Arabic/English navigation, product badges and family-box bundles.", url: "https://nolo.sa", tone: "oklch(0.62 0.15 55)", visual: <ShotMock url="nolo.sa" src={nolo.url} alt="nolo.sa storefront with Nolo cereal cups" /> },
+  { name: "mqdar.sa", kind: "E-COMMERCE · ARABIC-FIRST", line: "A world of flavours, Saudi made.", body: "An Arabic-first storefront for Saudi coffee, spices and seeds, with quick category access, curated bundles and trust signals like fast shipping and secure payment.", url: "https://mqdar.sa", tone: "oklch(0.5 0.17 25)", visual: <ShotMock url="mqdar.sa" src={mqdar.url} alt="mqdar.sa storefront with spice jars" /> },
 ];
 
 function StackCard({ p, i, total, progress }: { p: Project; i: number; total: number; progress: MotionValue<number> }) {
@@ -70,7 +70,7 @@ export function WorkStack() {
 }
 
 /* ------------------------------------------------------------------ */
-/* 02 — The Figma room: a pinned, horizontally-scrolling design canvas */
+/* 02: The Figma room: a pinned, horizontally-scrolling design canvas */
 /* ------------------------------------------------------------------ */
 
 type Frame = { name: string; project: string; w: number; h: number; device: "mobile" | "web"; fill: string; font: string; colors: string[]; note: string; ui: React.ReactNode };
@@ -78,7 +78,7 @@ type Frame = { name: string; project: string; w: number; h: number; device: "mob
 const UI82 = () => <div className="m82">
   <div className="m82-top"><span>Ranked</span><b>1,284 RP</b></div>
   <div className="m82-vs"><div><i style={{ background: "#ff5a36" }} />You</div><strong>VS</strong><div><i style={{ background: "#7b5cff" }} />Rami_K</div></div>
-  <div className="m82-score"><span>82</span><em>—</em><span>0</span></div>
+  <div className="m82-score"><span>82</span><em>:</em><span>0</span></div>
   <span className="m82-btn">Find match</span>
   <ol>{["Layla.M", "You", "Omar_77", "Nour"].map((n, i) => <li key={n} data-me={n === "You" || undefined}><b>{i + 1}</b>{n}<span>{2400 - i * 190}</span></li>)}</ol>
   <nav>{["◎", "▲", "♛", "☺"].map(g => <span key={g}>{g}</span>)}</nav>
@@ -119,7 +119,7 @@ const UIMemora = () => <div className="mem">
 </div>;
 
 const frames: Frame[] = [
-  { name: "Match / Lobby", project: "82-0", w: 300, h: 600, device: "mobile", fill: "#0E0F14", font: "Clash Display", colors: ["#0E0F14", "#FF5A36", "#7B5CFF", "#F5F5F7"], note: "Competitive 1v1 — rank first, fight second.", ui: <UI82 /> },
+  { name: "Match / Lobby", project: "82-0", w: 300, h: 600, device: "mobile", fill: "#0E0F14", font: "Clash Display", colors: ["#0E0F14", "#FF5A36", "#7B5CFF", "#F5F5F7"], note: "Competitive 1v1: rank first, fight second.", ui: <UI82 /> },
   { name: "Student / Courses", project: "Gamedev Campus", w: 580, h: 380, device: "web", fill: "#F4F7FB", font: "Satoshi", colors: ["#F4F7FB", "#3E7BFA", "#22C38E", "#151A2D"], note: "Learning that levels you up.", ui: <UICampus /> },
   { name: "Lesson / Accessible", project: "Adapt+", w: 380, h: 520, device: "mobile", fill: "#FFFDF6", font: "Atkinson Hyperlegible", colors: ["#FFFDF6", "#1E3A2F", "#F2B33D", "#0B57D0"], note: "Designed for every learner, AA by default.", ui: <UIAdapt /> },
   { name: "In-game / HUD", project: "Aetherborn", w: 620, h: 360, device: "web", fill: "#0A0B12", font: "Cinzel", colors: ["#0A0B12", "#C9A96E", "#D33F49", "#4D8CFF"], note: "Information at a glance, never in the way.", ui: <UIHud /> },
@@ -169,7 +169,7 @@ export function FigmaRoom() {
           <div className="fg-canvas">
             <motion.div ref={track} className="fg-track" style={reduced ? undefined : { x }}>
               {frames.map((fr, i) => <div key={fr.name} className="fg-frame" data-active={i === active || undefined} style={{ width: fr.w, height: fr.h }}>
-                <span className="fg-label">{fr.project} — {fr.name}</span>
+                <span className="fg-label">{fr.project} / {fr.name}</span>
                 <div className="fg-art" style={{ background: fr.fill }}>{fr.ui}</div>
                 {i === active ? <><span className="fg-h tl" /><span className="fg-h tr" /><span className="fg-h bl" /><span className="fg-h br" /><span className="fg-size">{fr.w} × {fr.h}</span></> : null}
               </div>)}

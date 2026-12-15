@@ -68,15 +68,15 @@ export function SkillsUniverse() {
 
 /* ---------------- CV: scroll-drawn timeline ---------------- */
 const timeline = [
-  { when: "Mar 2025 — Present", role: "Freelance Senior UI/UX & Product Designer", where: "Independent", body: "Worked on 10+ projects across web applications, B2B SaaS tools and storefronts, from research and wireframing to UI design and delivery. Built scalable Figma libraries for Arabic RTL / LTR and managed TikTok and Snapchat acquisition campaigns for yallastudy.sa." },
+  { when: "Mar 2025 to Present", role: "Freelance Senior UI/UX & Product Designer", where: "Independent", body: "Worked on 10+ projects across web applications, B2B SaaS tools and storefronts, from research and wireframing to UI design and delivery. Built scalable Figma libraries for Arabic RTL / LTR and managed TikTok and Snapchat acquisition campaigns for yallastudy.sa." },
   { when: "Co-founder", role: "Lead Product / UI/UX Designer", where: "Silicabook · Adapt+", body: "Turned static textbooks into accessible, personal lessons. WCAG 2.2 AA for neurodiverse and special-needs students." },
   { when: "Co-founder", role: "Lead Product Designer", where: "GameDev Campus", body: "Gamified learning paths, student dashboards and the Questboard project simulator, with a design system wired into production." },
-  { when: "Jan — Jul 2026", role: "Game UI/UX & 3D Visual Designer", where: "Aetherborn · IncuGameCon Studios", body: "In-game HUD systems and Blender look-development aligned with real-time engine limits." },
-  { when: "Product", role: "Product UI/UX & Brand Designer", where: "NextPlay · 82-0", body: "0-to-1 mobile product shipped on the Amazon Appstore — research, identity and the full component library." },
-  { when: "Oct — Nov 2024", role: "UX/UI Designer (Trainee)", where: "Pixel Company", body: "Research, usability testing and accessibility audits for mobile and web prototypes." },
+  { when: "Jan to Jul 2026", role: "Game UI/UX & 3D Visual Designer", where: "Aetherborn · IncuGameCon Studios", body: "In-game HUD systems and Blender look-development aligned with real-time engine limits." },
+  { when: "Product", role: "Product UI/UX & Brand Designer", where: "NextPlay · 82-0", body: "0-to-1 mobile product shipped on the Amazon Appstore, covering research, identity and the full component library." },
+  { when: "Oct to Nov 2024", role: "UX/UI Designer (Trainee)", where: "Pixel Company", body: "Research, usability testing and accessibility audits for mobile and web prototypes." },
 ];
-const education = ["B.Sc. Computer Science — Arab Open University, graduated 2026", "Full-Stack Web Engineering Bootcamp — Arab Open University, 6-month intensive program"];
-const certifications = ["Design User Experiences with Figma — LinkedIn Learning", "Digital Heroes Programme & Diploma — PwC Middle East / Kubicle", "Building Dashboards & Data Visualizations in Power BI — Kubicle", "Project Management Program — INJAZ Al-Arab × PMI", "Certified Scout Trainer (3 Beads Wood Badge) — Lebanese Scout Association / Arab Scout Federation"];
+const education = ["B.Sc. Computer Science, Arab Open University, graduated 2026", "Full-Stack Web Engineering Bootcamp, Arab Open University, 6-month intensive program"];
+const certifications = ["Design User Experiences with Figma, LinkedIn Learning", "Digital Heroes Programme & Diploma, PwC Middle East / Kubicle", "Building Dashboards & Data Visualizations in Power BI, Kubicle", "Project Management Program, INJAZ Al-Arab × PMI", "Certified Scout Trainer (3 Beads Wood Badge), Lebanese Scout Association / Arab Scout Federation"];
 
 export function CvTimeline() {
   const ref = React.useRef<HTMLDivElement>(null);
@@ -124,7 +124,7 @@ export function LetsTalk() {
       <motion.span style={reduced ? undefined : { x: rightX }}><em>talk.</em></motion.span>
     </motion.div>
     <h2 className="sr-only">Let’s talk</h2>
-    <div className="talk-brief"><p>A new product, a complex interface or a team looking for a hands-on designer — I’d love to hear what you’re working on.</p><div><span className="folio-label">A GOOD FIRST MESSAGE</span><p>Tell me about your product, the problem you want to solve and your timeline. Share a link or a few screens if you have them.</p></div></div>
+    <div className="talk-brief"><p>A new product, a complex interface or a team looking for a hands-on designer? I’d love to hear what you’re working on.</p><div><span className="folio-label">A GOOD FIRST MESSAGE</span><p>Tell me about your product, the problem you want to solve and your timeline. Share a link or a few screens if you have them.</p></div></div>
     <div className="talk-grid">
       <a className="talk-card main" href="mailto:zahiammar56@gmail.com"><Mail /><span>Write to me</span><b>zahiammar56@gmail.com</b><ArrowUpRight className="talk-arrow" /></a>
       <button type="button" className="talk-card" onClick={copy}>{copied ? <Check /> : <Copy />}<span>{copied ? "Copied!" : "Copy email"}</span><b>One click</b></button>

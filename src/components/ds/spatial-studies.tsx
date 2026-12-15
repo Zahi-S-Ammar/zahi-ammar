@@ -80,56 +80,62 @@ export function GameRelic({ animate }: StudyProps) {
 
 function useProductTextures() {
   return React.useMemo(() => {
-    const glass = canvasTexture(512, (c, s) => {
-      c.fillStyle = "#888"; c.fillRect(0, 0, s, s);
-      for (let x = 0; x < s; x += 16) { const g = c.createLinearGradient(x, 0, x + 16, 0); g.addColorStop(0, "#666"); g.addColorStop(.45, "#aaa"); g.addColorStop(1, "#666"); c.fillStyle = g; c.fillRect(x, 0, 16, s); }
-      for (let i = 0; i < 600; i++) { c.fillStyle = "rgba(255,255,255,.08)"; c.fillRect(Math.random() * s, Math.random() * s, 1, 30); }
-    }, 2);
-    const cap = canvasTexture(256, (c, s) => {
-      c.fillStyle = "#777"; c.fillRect(0, 0, s, s);
-      for (let i = 0; i < 1400; i++) { const v = 80 + Math.random() * 120; c.strokeStyle = `rgba(${v},${v},${v},.35)`; const y = Math.random() * s; c.beginPath(); c.moveTo(0, y); c.lineTo(s, y + Math.random() * 2); c.stroke(); }
-    }, 2);
+    // Fine vertical knurling for the cap side.
+    const knurl = canvasTexture(256, (c, s) => {
+      for (let x = 0; x < s; x += 8) { const g = c.createLinearGradient(x, 0, x + 8, 0); g.addColorStop(0, "#444"); g.addColorStop(.5, "#ddd"); g.addColorStop(1, "#444"); c.fillStyle = g; c.fillRect(x, 0, 8, s); }
+    }, 3);
+    // Honed travertine for the plinth.
+    const stone = canvasTexture(512, (c, s) => {
+      c.fillStyle = "#d8cdbb"; c.fillRect(0, 0, s, s);
+      for (let i = 0; i < 260; i++) { const y = Math.random() * s; c.strokeStyle = `rgba(${150 + Math.random() * 70},${135 + Math.random() * 60},${110 + Math.random() * 50},${.08 + Math.random() * .2})`; c.lineWidth = .5 + Math.random() * 3; c.beginPath(); c.moveTo(0, y); c.bezierCurveTo(s * .3, y + Math.random() * 14 - 7, s * .7, y + Math.random() * 14 - 7, s, y + Math.random() * 10 - 5); c.stroke(); }
+      for (let i = 0; i < 500; i++) { c.fillStyle = `rgba(90,75,55,${Math.random() * .35})`; c.beginPath(); c.ellipse(Math.random() * s, Math.random() * s, 1 + Math.random() * 5, .6 + Math.random() * 1.4, 0, 0, Math.PI * 2); c.fill(); }
+    });
+    stone.colorSpace = THREE.SRGBColorSpace;
     const label = canvasTexture(1024, (c, s) => {
-      c.fillStyle = "#eee9df"; c.fillRect(0, 0, s, s); c.strokeStyle = "#a5844f"; c.lineWidth = 5; c.strokeRect(45, 45, s - 90, s - 90); c.strokeRect(60, 60, s - 120, s - 120);
-      c.fillStyle = "#1b1b1c"; c.textAlign = "center"; c.font = "58px monospace"; c.fillText("ZAHI ATELIER", s / 2, 210);
-      c.font = "170px Georgia"; c.fillText("No. 01", s / 2, 455);
-      c.fillStyle = "#9a783e"; c.font = "italic 82px Georgia"; c.fillText("Lumière", s / 2, 610);
-      c.fillStyle = "#333236"; c.font = "38px monospace"; c.fillText("EAU DE PARFUM", s / 2, 770); c.font = "28px monospace"; c.fillText("50 ML  ·  OBJECT STUDY", s / 2, 845);
+      c.fillStyle = "#f3eee4"; c.fillRect(0, 0, s, s);
+      for (let i = 0; i < 9000; i++) { c.fillStyle = `rgba(120,100,70,${Math.random() * .05})`; c.fillRect(Math.random() * s, Math.random() * s, 2, 2); }
+      c.strokeStyle = "#a5844f"; c.lineWidth = 4; c.strokeRect(40, 40, s - 80, s - 80);
+      c.fillStyle = "#1b1b1c"; c.textAlign = "center"; c.font = "54px monospace"; c.fillText("Z A H I   A T E L I E R", s / 2, 200);
+      c.font = "190px Georgia"; c.fillText("No. 01", s / 2, 470);
+      c.fillStyle = "#9a783e"; c.font = "italic 88px Georgia"; c.fillText("Lumière", s / 2, 640);
+      c.fillRect(s / 2 - 90, 705, 180, 3);
+      c.fillStyle = "#333236"; c.font = "40px monospace"; c.fillText("EAU DE PARFUM", s / 2, 800); c.font = "30px monospace"; c.fillText("50 ML  ·  1.7 FL OZ", s / 2, 870);
     });
     label.colorSpace = THREE.SRGBColorSpace;
-    return { glass, cap, label };
+    return { knurl, stone, label };
   }, []);
 }
 
-/** A motion-ad perfume study with fluted glass, golden liquid and a brushed cap. */
+/** A motion-ad perfume study: heavy clear glass, amber liquid, a dip tube and a polished cap on honed stone. */
 export function ProductBottle({ animate }: StudyProps) {
   const tex = useProductTextures();
   const product = React.useRef<THREE.Group>(null);
-  const rings = React.useRef<THREE.Group>(null);
+  // Cap profile with chamfered top and bottom edges, spun on a lathe.
+  const cap = React.useMemo(() => new THREE.LatheGeometry([[0, 0], [.4, 0], [.44, .04], [.44, .72], [.4, .78], [.3, .8], [0, .8]].map(([x, y]) => new THREE.Vector2(x, y)), 96), []);
   useFrame((_, dt) => {
-    if (!animate) return;
-    if (product.current) product.current.rotation.y += Math.min(dt, .05) * .22;
-    if (rings.current) { rings.current.rotation.y -= Math.min(dt, .05) * .18; rings.current.rotation.z += Math.min(dt, .05) * .08; }
+    if (animate && product.current) product.current.rotation.y += Math.min(dt, .05) * .22;
   });
-  return <Float speed={animate ? 1 : 0} rotationIntensity={animate ? .08 : 0} floatIntensity={animate ? .35 : 0}>
-    <group ref={product} position={[0, .12, 0]} rotation={[0, -.45, 0]}>
-      <RoundedBox args={[1.8, 2.35, .9]} radius={.16} smoothness={5}>
-        <meshPhysicalMaterial color="#b9cec4" transmission={.9} attenuationColor="#8faf9f" attenuationDistance={1.4} thickness={.5} roughness={.1} ior={1.47} clearcoat={1} clearcoatRoughness={.06} bumpMap={tex.glass} bumpScale={.018} />
+  return <Float speed={animate ? 1 : 0} rotationIntensity={animate ? .06 : 0} floatIntensity={animate ? .25 : 0}>
+    <group ref={product} position={[0, -.02, 0]} rotation={[0, -.45, 0]}>
+      {/* Opaque contents first, so they refract through the glass. */}
+      <RoundedBox args={[1.42, 1.5, .56]} radius={.1} smoothness={6} position={[0, -.17, 0]}>
+        <meshPhysicalMaterial color="#c9822b" emissive="#7a3f0c" emissiveIntensity={.35} roughness={.08} metalness={0} clearcoat={1} clearcoatRoughness={.05} />
       </RoundedBox>
-      <RoundedBox args={[1.55, 1.35, .64]} radius={.1} position={[0, -.38, 0]}>
-        <meshPhysicalMaterial color="#a76623" transmission={.18} transparent opacity={.88} roughness={.16} thickness={.4} clearcoat={.7} />
+      <mesh position={[0, .1, 0]}><cylinderGeometry args={[.02, .02, 2.05, 12]} /><meshStandardMaterial color="#f1ede4" roughness={.35} /></mesh>
+      <mesh position={[0, .6, 0]}><boxGeometry args={[1.38, .012, .52]} /><meshStandardMaterial color="#f0c98a" roughness={.2} /></mesh>
+      {/* Heavy clear glass body with a thick base. */}
+      <RoundedBox args={[1.7, 2.3, .86]} radius={.14} smoothness={8}>
+        <meshPhysicalMaterial color="#dbe6e0" transmission={1} thickness={.35} ior={1.45} roughness={.04} attenuationColor="#9fb8ab" attenuationDistance={2.2} envMapIntensity={.45} specularIntensity={.6} />
       </RoundedBox>
-      <mesh position={[0, -.02, .461]}><planeGeometry args={[1.3, 1.25]} /><meshBasicMaterial map={tex.label} toneMapped={false} /></mesh>
-      <mesh position={[0, 1.32, 0]}><cylinderGeometry args={[.36, .4, .36, 48]} /><meshPhysicalMaterial color="#dce8e2" transmission={.9} thickness={.25} roughness={.12} /></mesh>
-      <mesh position={[0, 1.8, 0]}><cylinderGeometry args={[.48, .48, .72, 64]} /><meshStandardMaterial color={GOLD} metalness={1} roughness={.28} bumpMap={tex.cap} bumpScale={.045} /></mesh>
-      {Array.from({ length: 36 }, (_, i) => { const a = i / 36 * Math.PI * 2; return <mesh key={i} position={[Math.sin(a) * .48, 1.8, Math.cos(a) * .48]} rotation={[0, a, 0]}><boxGeometry args={[.018, .62, .022]} /><meshStandardMaterial color="#d8bc82" metalness={1} roughness={.24} /></mesh>; })}
-      <mesh position={[0, 2.17, 0]}><cylinderGeometry args={[.44, .48, .05, 64]} /><meshStandardMaterial color="#d7bd87" metalness={1} roughness={.2} /></mesh>
+      <mesh position={[0, -.02, .436]}><planeGeometry args={[.98, .98]} /><meshBasicMaterial map={tex.label} toneMapped={false} /></mesh>
+      {/* Neck, crimped collar and cap. */}
+      <mesh position={[0, 1.22, 0]}><cylinderGeometry args={[.26, .3, .16, 48]} /><meshPhysicalMaterial color="#dbe6e0" transmission={1} thickness={.2} ior={1.45} roughness={.05} envMapIntensity={.45} /></mesh>
+      <mesh position={[0, 1.35, 0]}><cylinderGeometry args={[.33, .33, .12, 64]} /><meshStandardMaterial color="#d8bc82" metalness={1} roughness={.18} /></mesh>
+      <mesh position={[0, 1.35, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[.33, .022, 12, 64]} /><meshStandardMaterial color={GOLD} metalness={1} roughness={.22} /></mesh>
+      <mesh geometry={cap} position={[0, 1.42, 0]}><meshPhysicalMaterial color={GOLD} metalness={1} roughness={.14} clearcoat={.6} clearcoatRoughness={.1} bumpMap={tex.knurl} bumpScale={.02} envMapIntensity={1.4} /></mesh>
     </group>
-    <group ref={rings}>
-      <mesh rotation={[1.15, .25, .3]}><torusGeometry args={[1.65, .012, 8, 160]} /><meshStandardMaterial color={GOLD} metalness={1} roughness={.25} /></mesh>
-      <mesh rotation={[1.8, -.4, -.25]}><torusGeometry args={[1.9, .008, 8, 160]} /><meshBasicMaterial color="#dbc59b" transparent opacity={.65} /></mesh>
-    </group>
-    <mesh position={[0, -1.35, 0]}><cylinderGeometry args={[1.45, 1.65, .18, 64]} /><meshStandardMaterial color="#202023" metalness={.55} roughness={.32} /></mesh>
-    <pointLight position={[2, 2, 2]} color="#ffe2a8" intensity={2.5} distance={6} />
+    <mesh position={[0, -1.32, 0]}><cylinderGeometry args={[1.5, 1.5, .26, 96]} /><meshStandardMaterial map={tex.stone} bumpMap={tex.stone} bumpScale={.015} roughness={.72} /></mesh>
+    <pointLight position={[2, 2, 2.5]} color="#ffe2a8" intensity={2.2} distance={7} />
+    <pointLight position={[-2.2, .6, 1.5]} color="#ffffff" intensity={1.2} distance={6} />
   </Float>;
 }
