@@ -187,6 +187,7 @@
 .hx-veil { position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in oklch, var(--photo-scrim) 94%, transparent), color-mix(in oklch, var(--photo-scrim) 80%, transparent) 45%, transparent); pointer-events: none; }
 .hx-names { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 0 3vw; pointer-events: none; color: var(--foreground); }
 .hx-names span { display: block; font-family: var(--font-display); font-size: clamp(5rem, 17vw, 19rem); line-height: .8; letter-spacing: -.04em; overflow: hidden; }
+.hx-names span:last-child { padding-inline-end: .15em; }
 .hx-names em { font-style: italic; }
 .hx-meta { position: absolute; z-index: 3; bottom: 92px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; line-height: 1.8; color: var(--muted-foreground); }
 .hx-meta-l { left: 4vw; } .hx-meta-r { right: 4vw; text-align: right; }
