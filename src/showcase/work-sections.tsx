@@ -148,8 +148,11 @@ export function FigmaRoom() {
   return <section id="cases" ref={ref} className="figma-room" style={{ height: reduced ? "auto" : `${frames.length * 70 + 60}vh` }} data-reduced={reduced || undefined}>
     <div className="fr-sticky">
       <div className="fr-intro">
-        <motion.span className="folio-label" initial={{ opacity: 0, x: -50 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 1, ease }}>02 / STRAIGHT FROM THE CANVAS</motion.span>
-        <motion.h2 initial={{ opacity: 0, x: 80 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 1.1, ease }}>Step inside <em>my Figma.</em></motion.h2>
+        <div className="fr-heading">
+          <motion.span className="folio-label" initial={{ opacity: 0, x: -50 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 1, ease }}>02 / STRAIGHT FROM THE CANVAS</motion.span>
+          <motion.h2 initial={{ opacity: 0, x: 80 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 1.1, ease }}>Step inside <em>my Figma.</em></motion.h2>
+        </div>
+        <a className="figma-open" href="https://www.figma.com/design/Bfk5hRhBgXghNLYVYgzTyI/Portfolio?node-id=0-1" target="_blank" rel="noopener noreferrer">Open Figma file <ArrowUpRight size={16} aria-hidden="true" /></a>
       </div>
       <motion.div className="fg" style={{ scale: zoom }}>
         <div className="fg-top">

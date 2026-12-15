@@ -15,3 +15,5 @@
 - [x] Verify the pixel icon and the appear/hide behaviour on desktop and mobile.
 - [x] Restyle the Let's talk button itself as a pixel panel with stepped corners, hard outline and offset shadow.
 - [x] Verify the pixel button and its focus state on desktop and mobile.
+- [x] Strengthen the Let's talk button's pixel borders and add a Figma showcase link.
+- [x] Verify the new borders and external Figma navigation on desktop and mobile.
