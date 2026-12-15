@@ -1,5 +1,5 @@
 import * as React from "react";
-import { ArrowUpRight, Menu, X, Plus } from "lucide-react";
+import { ArrowUpRight, Menu, X, Plus, Sparkles } from "lucide-react";
 import { Button, Mascot, Reveal, ScrollProgress, SpatialShowcase, type MascotMood } from "@/index";
 import { Hero } from "./hero";
 import { WorkStack, FigmaRoom } from "./work-sections";
@@ -28,23 +28,38 @@ const guideStops: Record<string, { x: number; mood: MascotMood; say: string }> =
   contact: { x: 86, mood: "excited", say: "Let’s build something together!" },
 };
 
-/** Pixel Zahi floats across the page right-to-left, stopping at each section to talk. */
+/** Pixel Zahi floats across the page right-to-left, stopping at each section to talk,
+ *  and always keeps a cute "Let's talk" button within reach — while scrolling and at rest. */
 function FloatingGuide() {
   const [id, setId] = React.useState("top");
   const [sleepy, setSleepy] = React.useState(false);
+  const [scrolling, setScrolling] = React.useState(false);
+  const [atContact, setAtContact] = React.useState(false);
   React.useEffect(() => {
     const els = Object.keys(guideStops).map(k => document.getElementById(k)).filter(Boolean) as HTMLElement[];
     const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) setId(e.target.id); }), { rootMargin: "-45% 0px -45% 0px" });
     els.forEach(el => io.observe(el));
-    let t: ReturnType<typeof setTimeout>;
-    const wake = () => { setSleepy(false); clearTimeout(t); t = setTimeout(() => setSleepy(true), 9000); };
+    const contact = document.getElementById("contact");
+    const cio = new IntersectionObserver(entries => entries.forEach(e => setAtContact(e.isIntersecting)), { rootMargin: "-25% 0px -25% 0px" });
+    if (contact) cio.observe(contact);
+    let idle: ReturnType<typeof setTimeout>;
+    let calm: ReturnType<typeof setTimeout>;
+    const moving = { current: false };
+    const wake = () => {
+      setSleepy(false);
+      if (!moving.current) { moving.current = true; setScrolling(true); }
+      clearTimeout(idle); clearTimeout(calm);
+      idle = setTimeout(() => setSleepy(true), 9000);
+      calm = setTimeout(() => { moving.current = false; setScrolling(false); }, 900);
+    };
     wake(); window.addEventListener("scroll", wake, { passive: true });
-    return () => { io.disconnect(); window.removeEventListener("scroll", wake); clearTimeout(t); };
+    return () => { io.disconnect(); cio.disconnect(); window.removeEventListener("scroll", wake); clearTimeout(idle); clearTimeout(calm); };
   }, []);
   const stop = guideStops[id] ?? guideStops.top!;
-  return <div className="floating-guide" style={{ left: `${stop.x}vw` }} data-side={stop.x > 50 ? "right" : "left"}>
+  return <div className="floating-guide" style={{ left: `${stop.x}vw` }} data-side={stop.x > 50 ? "right" : "left"} data-state={scrolling ? "moving" : "resting"}>
     <div key={id} className="guide-bubble" role="status">{sleepy ? "zzz… scroll to wake me" : stop.say}</div>
     <Mascot mood={sleepy ? "sleepy" : stop.mood} size="lg" label="Pixel Zahi, the portfolio guide" />
+    {!atContact && <a className="guide-cta" href="#contact"><Sparkles size={13} aria-hidden="true" />Let’s talk</a>}
   </div>;
 }
 

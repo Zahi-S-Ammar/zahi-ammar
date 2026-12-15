@@ -9,3 +9,5 @@
 - [x] Verify expanded content and interactions on desktop and mobile.
 - [x] Replace the yallastudy preview with a real homepage screenshot and update the experience count to 10+ projects.
 - [x] Verify the screenshot and corrected count in the portfolio.
+- [x] Give Pixel Zahi a cute "Let's talk" button that follows the visitor while scrolling and at rest.
+- [x] Verify the button navigates to the contact section on desktop and mobile.
