@@ -744,7 +744,7 @@ export function mockupPreviewPlugin(options: MockupPreviewPluginOptions = {}): P
       sitemapSource,
     );
     const routeSource = (source: string) =>
-      hasSitemapInventory
+      hasSitemapInventory && !source.includes("sitemap: false")
         ? source.replace("\n  component:", "\n  staticData: { sitemap: false },\n  component:")
         : source;
     const mockupChanged = await writeFileIfChanged(
