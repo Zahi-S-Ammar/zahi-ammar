@@ -9,6 +9,22 @@ import nolo from "@/assets/work/nolo_storefront.jpg.asset.json";
 import mqdar from "@/assets/work/mqdar_storefront.jpg.asset.json";
 import yallastudy from "@/assets/work/yallastudy_homepage.png.asset.json";
 import lumere from "@/assets/work/lumere_storefront.jpg.asset.json";
+import scent from "@/assets/work/scent_storefront.jpg.asset.json";
+import home82 from "@/assets/work/82_home.png.asset.json";
+import classic82 from "@/assets/work/82_classic.png.asset.json";
+import results82 from "@/assets/work/82_results.png.asset.json";
+import leaderboard82 from "@/assets/work/82_leaderboard.png.asset.json";
+
+const screens82 = [
+  { name: "Home / Choose your mode", asset: home82, alt: "82-0 home screen with Classic, Hoop IQ and 1V1 basketball modes" },
+  { name: "Classic / Build your team", asset: classic82, alt: "82-0 Classic player selection with basketball statistics and roster positions" },
+  { name: "Results / Team record", asset: results82, alt: "82-0 results screen showing a 56-24 record and sharing options" },
+  { name: "Leaderboard / Rankings", asset: leaderboard82, alt: "82-0 leaderboard with podium rankings and the player's score" },
+];
+
+function Screens82() {
+  return <div className="stack-screens-82">{screens82.map(screen => <img key={screen.name} src={screen.asset.url} alt={screen.alt} loading="lazy" />)}</div>;
+}
 
 function ShotMock({ url, src, alt }: { url: string; src: string; alt: string }) {
   return <div className="bm"><div className="bm-bar"><i /><i /><i /><span>{url}</span></div><img src={src} alt={alt} loading="lazy" className="bm-shot" /></div>;
@@ -70,15 +86,6 @@ export function WorkStack() {
 
 type Frame = { name: string; project: string; w: number; h: number; device: "mobile" | "web"; fill: string; font: string; colors: string[]; note: string; ui: React.ReactNode };
 
-const UI82 = () => <div className="m82">
-  <div className="m82-top"><span>Ranked</span><b>1,284 RP</b></div>
-  <div className="m82-vs"><div><i style={{ background: "#ff5a36" }} />You</div><strong>VS</strong><div><i style={{ background: "#7b5cff" }} />Rami_K</div></div>
-  <div className="m82-score"><span>82</span><em>:</em><span>0</span></div>
-  <span className="m82-btn">Find match</span>
-  <ol>{["Layla.M", "You", "Omar_77", "Nour"].map((n, i) => <li key={n} data-me={n === "You" || undefined}><b>{i + 1}</b>{n}<span>{2400 - i * 190}</span></li>)}</ol>
-  <nav>{["◎", "▲", "♛", "☺"].map(g => <span key={g}>{g}</span>)}</nav>
-</div>;
-
 const UICampus = () => <div className="gc">
   <aside>{["Home", "Courses", "Quests", "Team"].map((n, i) => <span key={n} data-on={i === 1 || undefined}>{n}</span>)}</aside>
   <div className="gc-main">
@@ -119,11 +126,12 @@ const projects: Project[] = [
   { name: "nolo.sa", kind: "E-COMMERCE · BILINGUAL STOREFRONT", line: "Healthy breakfast, ready in a cup.", body: "A Saudi storefront for cornflakes and granola cups with no added sugar, with bilingual Arabic/English navigation, product badges and family-box bundles.", url: "https://nolo.sa", tone: "oklch(0.62 0.15 55)", visual: <ShotMock url="nolo.sa" src={nolo.url} alt="nolo.sa storefront with Nolo cereal cups" /> },
   { name: "mqdar.sa", kind: "E-COMMERCE · ARABIC-FIRST", line: "A world of flavours, Saudi made.", body: "An Arabic-first storefront for Saudi coffee, spices and seeds, with quick category access, curated bundles and trust signals like fast shipping and secure payment.", url: "https://mqdar.sa", tone: "oklch(0.5 0.17 25)", visual: <ShotMock url="mqdar.sa" src={mqdar.url} alt="mqdar.sa storefront with spice jars" /> },
   { name: "LUMÈRE", kind: "FASHION E-COMMERCE · ART DIRECTION", line: "Menswear, quietly confident.", body: "An editorial storefront for an independent New York menswear label, with collection-led browsing, lookbooks, product storytelling and a restrained luxury visual system.", url: "https://lumere.lovable.app/", tone: "oklch(0.45 0.08 25)", visual: <ShotMock url="lumere.lovable.app" src={lumere.url} alt="LUMÈRE New York menswear homepage with editorial navigation and a fashion campaign photograph" /> },
-  { name: "82-0", kind: "MOBILE GAME · UX & UI", line: "Competition, ranked and ready.", body: "End-to-end product design for a competitive mobile game shipped on the Amazon Appstore, covering player research, match flows, rankings, visual identity and developer-ready prototypes.", note: "Shipped on Amazon Appstore", tone: "oklch(0.62 0.16 35)", visual: <div className="stack-ui stack-ui-82"><UI82 /></div> },
+  { name: "82-0", kind: "MOBILE GAME · UX & UI", line: "Build your all-time basketball team.", body: "A basketball game with Classic, Hoop IQ and 1V1 modes. Product design spans player selection, roster building, team records, leaderboards and social challenges, with a cohesive visual identity and developer-ready prototypes.", note: "Shipped on Amazon Appstore", tone: "oklch(0.62 0.16 35)", visual: <Screens82 /> },
+  { name: "Lumière & Co.", kind: "CUSTOM BEAUTY · E-COMMERCE", line: "A scent that feels like you.", body: "A Beirut-made beauty storefront where customers choose a base, scent, size and intensity, then personalize their bottle. The experience connects product discovery with a custom-blend journey and cash-on-delivery ordering across Lebanon.", url: "https://scent-my-style.lovable.app/", tone: "var(--gold)", visual: <ShotMock url="scent-my-style.lovable.app" src={scent.url} alt="Actual Lumière & Co. homepage with custom beauty bottles, pastel photography and the Pick the base, Pick the scent headline" /> },
 ];
 
 const frames: Frame[] = [
-  { name: "Match / Lobby", project: "82-0", w: 300, h: 600, device: "mobile", fill: "#0E0F14", font: "Clash Display", colors: ["#0E0F14", "#FF5A36", "#7B5CFF", "#F5F5F7"], note: "Competitive 1v1: rank first, fight second.", ui: <UI82 /> },
+  ...screens82.map(screen => ({ name: screen.name, project: "82-0", w: 300, h: 480, device: "mobile" as const, fill: "#0E0F14", font: "Original project typography", colors: ["#0E0F14", "#FF8A1C", "#404678", "#FFFFFF"], note: "Basketball modes, roster building and rankings, shown in the original design screens.", ui: <img className="fg-screen" src={screen.asset.url} alt={screen.alt} loading="lazy" /> })),
   { name: "Student / Courses", project: "Gamedev Campus", w: 580, h: 380, device: "web", fill: "#F4F7FB", font: "Satoshi", colors: ["#F4F7FB", "#3E7BFA", "#22C38E", "#151A2D"], note: "Learning that levels you up.", ui: <UICampus /> },
   { name: "Lesson / Accessible", project: "Adapt+", w: 380, h: 520, device: "mobile", fill: "#FFFDF6", font: "Atkinson Hyperlegible", colors: ["#FFFDF6", "#1E3A2F", "#F2B33D", "#0B57D0"], note: "Designed for every learner, AA by default.", ui: <UIAdapt /> },
   { name: "In-game / HUD", project: "Aetherborn", w: 620, h: 360, device: "web", fill: "#0A0B12", font: "Cinzel", colors: ["#0A0B12", "#C9A96E", "#D33F49", "#4D8CFF"], note: "Information at a glance, never in the way.", ui: <UIHud /> },

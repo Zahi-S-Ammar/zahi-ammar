@@ -32,3 +32,6 @@
 - [x] Replace the opening portrait with the newly uploaded photograph and verify its existing effects.
 - [x] Recover the earlier Portfolio Maker and Lumere links and add the live LUMÈRE storefront alongside the 82-0 Figma card.
 - [x] Verify both new cards and their layouts on desktop and mobile.
+- [x] Replace the recreated 82-0 visual with the four supplied screens in selected work and the Figma showcase.
+- [x] Capture Scent My Style and add its real homepage as a live project card.
+- [x] Verify the new screenshots, live link and desktop/mobile layouts.
