@@ -27,3 +27,5 @@
 - [x] Fix selected work cards hidden on phones, add touch support to the opening photo, and survive devices without 3D support.
 - [x] Remove unused styles, the old catalog shell and an unused image; verify in Chrome, Safari and Firefox engines at phone, tablet and desktop sizes.
 - [x] Add crawler rules, a page list, a canonical address and profile details for search engines.
+- [x] Bundle all Lovable-hosted portfolio images and the CV so Vercel can serve them.
+- [ ] Verify the repaired images on https://zahi-ammar.vercel.app after GitHub sync and Vercel deployment.
