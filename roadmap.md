@@ -35,3 +35,6 @@
 - [x] Replace the recreated 82-0 visual with the four supplied screens in selected work and the Figma showcase.
 - [x] Capture Scent My Style and add its real homepage as a live project card.
 - [x] Verify the new screenshots, live link and desktop/mobile layouts.
+- [x] Replace card 05 with the live WAZEN personal finance portal and an actual website screenshot.
+- [x] Replace card 07’s homepage image with its actual Build your blend screen.
+- [x] Verify both card replacements on desktop and mobile.
