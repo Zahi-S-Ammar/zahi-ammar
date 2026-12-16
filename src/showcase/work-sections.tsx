@@ -7,16 +7,16 @@ import partners from "@/assets/work/elegance_partners.png.asset.json";
 import workspaces from "@/assets/work/elegance_workspaces.png.asset.json";
 import nolo from "@/assets/work/nolo_storefront.jpg.asset.json";
 import mqdar from "@/assets/work/mqdar_storefront.jpg.asset.json";
-import yallastudy from "@/assets/work/yallastudy_homepage.png.asset.json";
+import yallastudy from "@/assets/work/yallastudy_homepage.jpg.asset.json";
 import portal from "@/assets/work/wazen_portal.jpg.asset.json";
 import scent from "@/assets/work/scent_blend.jpg.asset.json";
 import scentOrders from "@/assets/work/scent_orders.jpg.asset.json";
 import scentProducts from "@/assets/work/scent_products.jpg.asset.json";
 import scentScents from "@/assets/work/scent_scents.jpg.asset.json";
-import home82 from "@/assets/work/82_home.png.asset.json";
-import classic82 from "@/assets/work/82_classic.png.asset.json";
-import results82 from "@/assets/work/82_results.png.asset.json";
-import leaderboard82 from "@/assets/work/82_leaderboard.png.asset.json";
+import home82 from "@/assets/work/82_home.webp.asset.json";
+import classic82 from "@/assets/work/82_classic.webp.asset.json";
+import results82 from "@/assets/work/82_results.webp.asset.json";
+import leaderboard82 from "@/assets/work/82_leaderboard.webp.asset.json";
 
 const screens82 = [
   { name: "Home / Choose your mode", asset: home82, alt: "82-0 home screen with Classic, Hoop IQ and 1V1 basketball modes" },

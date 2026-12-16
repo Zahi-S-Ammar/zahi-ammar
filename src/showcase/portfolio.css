@@ -72,7 +72,7 @@
  .worlds-gallery { padding: 50px 0 80px; }
  .worlds-track { display: flex; width: max-content; gap: 5vw; margin-left: 6vw; padding: 0; animation: worlds-auto 70s linear infinite; animation-play-state: paused; }
  .worlds-gallery[data-active]:not([data-paused]) .worlds-track { animation-play-state: running; }
- .world-render, .world-render[data-clone] { display: block; width: 64vw; flex: none; opacity: 1 !important; transform: none !important; }
+ .world-render, .world-render[data-clone] { display: block; width: 64vw; flex: none; opacity: 1 !important; transform: none !important; will-change: auto; }
  .world-render[data-kind="scene"] { width: 76vw; }
  .worlds-gallery[data-still] { overflow-x: auto; scrollbar-width: thin; }
  .worlds-gallery[data-still] .worlds-track { animation: none; margin-right: 6vw; }
@@ -157,6 +157,8 @@
 .hx-ticker span { font-family: var(--font-mono); font-size: 9px; letter-spacing: .12em; white-space: nowrap; color: color-mix(in oklch, var(--muted-foreground) 75%, transparent); }
 .hx-ticker b { color: color-mix(in oklch, var(--gold) 55%, transparent); font-weight: 400; margin: 0 8px; }
 /* Phones keep one calm line: the first three disciplines. */
+/* Phones: a near-opaque strip instead of live blur, which is costly over the moving photo. */
+@media (max-width: 700px) { .hx-ticker { background: color-mix(in oklch, var(--background) 94%, transparent); backdrop-filter: none; } }
 @media (max-width: 700px) { .hx-ticker span:nth-child(n+4) { display: none; } }
 @media (min-width: 701px) { .hx-ticker > div { padding: 16px 24px; } .hx-ticker span { font-size: 11px; letter-spacing: .2em; } .hx-ticker b { margin: 0 28px; } }
 .hx-scroll { position: absolute; z-index: 4; left: 50%; bottom: 62px; translate: -50% 0; display: inline-flex; gap: 8px; align-items: center; font-family: var(--font-mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted-foreground); }

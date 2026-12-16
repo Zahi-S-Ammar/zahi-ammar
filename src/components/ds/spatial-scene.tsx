@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { ContactShadows, Environment, Float, Lightformer, PresentationControls, RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
 import { canvasTexture } from "./spatial-textures";
@@ -98,12 +98,27 @@ function Artifact({ animate }: { animate: boolean }) {
   );
 }
 
+/** Touch devices and low-core machines get a lighter render path: fewer pixels, half the frame rate, one shadow bake. */
+const lite = window.matchMedia("(pointer: coarse)").matches || (navigator.hardwareConcurrency ?? 8) <= 4;
+
+/** Drives a demand-mode canvas at about 30fps while it is on screen. */
+function HalfRate({ active }: { active: boolean }) {
+  const invalidate = useThree(state => state.invalidate);
+  React.useEffect(() => {
+    if (!active) return;
+    const id = window.setInterval(() => invalidate(), 33);
+    return () => window.clearInterval(id);
+  }, [active, invalidate]);
+  return null;
+}
+
 export default function SpatialScene({ scene, animate, active, onReady }: { scene: SpatialSceneName; animate: boolean; active: boolean; onReady: () => void }) {
   return (
-    <Canvas frameloop={active ? "always" : "demand"} dpr={[1, 2]} camera={{ position: [0, 0, scene === "product" ? 7.8 : 6.8], fov: 38 }} gl={{ antialias: true, alpha: true }} onCreated={() => onReady()}>
+    <Canvas frameloop={active && !lite ? "always" : "demand"} dpr={lite ? [1, 1.5] : [1, 2]} camera={{ position: [0, 0, scene === "product" ? 7.8 : 6.8], fov: 38 }} gl={{ antialias: !lite, alpha: true, powerPreference: "high-performance" }} onCreated={() => onReady()}>
+      {lite ? <HalfRate active={active} /> : null}
       <ambientLight intensity={0.5} />
       <directionalLight position={[3, 4, 5]} intensity={1.6} />
-      <Environment resolution={256}>
+      <Environment resolution={lite ? 128 : 256}>
         <Lightformer intensity={2.5} position={[0, 5, 2]} scale={[10, 10, 1]} />
         <Lightformer intensity={1.2} color="#f5e6c8" position={[-5, 1, -1]} rotation-y={Math.PI / 2} scale={[20, 1, 1]} />
         <Lightformer intensity={1} position={[5, -1, 1]} rotation-y={-Math.PI / 2} scale={[20, 2, 1]} />
@@ -111,7 +126,7 @@ export default function SpatialScene({ scene, animate, active, onReady }: { scen
       <PresentationControls global={false} cursor snap polar={[-0.4, 0.4]} azimuth={[-0.8, 0.8]}>
         {scene === "watch" ? <Watch animate={animate} /> : scene === "artifact" ? <Artifact animate={animate} /> : scene === "game" ? <GameRelic animate={animate} /> : <ProductBottle animate={animate} />}
       </PresentationControls>
-      <ContactShadows position={[0, scene === "product" ? -1.55 : -2.1, 0]} opacity={0.35} scale={8} blur={2.6} far={4} />
+      <ContactShadows position={[0, scene === "product" ? -1.55 : -2.1, 0]} opacity={0.35} scale={8} blur={2.6} far={4} resolution={lite ? 256 : 512} frames={lite ? 1 : Infinity} />
     </Canvas>
   );
 }

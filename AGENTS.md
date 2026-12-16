@@ -13,3 +13,5 @@
 - The portfolio calls `forceFullMotion()` at module load, so `useReducedMotion` returns false and the global reduced-motion CSS is skipped; the owner wants identical motion on every device (Windows desktops often ship with animation effects off). Library components still call the hook.
 - Every route declares `staticData.sitemap`; `/sitemap.xml` is derived from the router, and the preview-route templates in `mockupPreviewPlugin.ts` carry the same flag because the plugin rewrites those files.
 - Preview-route sitemap injection must be idempotent so startup never duplicates metadata or rewrites already-installed routes while the router generator scans them.
+- 3D scenes pick a lighter render path on touch or low-core devices (capped pixel ratio, half frame rate, single shadow bake, later mount); 3D was the measured cause of phone lag, so new scene features must keep that path cheap.
+- Work screenshots are stored at display size in compressed formats, never as full-resolution PNG; oversized images stall decoding on weak phones.

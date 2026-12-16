@@ -49,10 +49,12 @@ export const SpatialShowcase = React.forwardRef<HTMLDivElement, SpatialShowcaseP
     React.useImperativeHandle(ref, () => target.current!, []);
     React.useEffect(() => {
       const el = target.current; if (!el) return;
+      // Touch devices start each scene later and one at a time, so building it never lands on top of another.
+      const touch = window.matchMedia("(pointer: coarse)").matches;
       const load = new IntersectionObserver(([entry]) => {
         if (entry?.isIntersecting) { setNearby(true); load.disconnect(); }
-      }, { rootMargin: "600px 0px" });
-      const activity = new IntersectionObserver(([entry]) => setVisible(entry?.isIntersecting ?? false), { rootMargin: "100px 0px" });
+      }, { rootMargin: touch ? "150px 0px" : "600px 0px" });
+      const activity = new IntersectionObserver(([entry]) => setVisible(entry?.isIntersecting ?? false), { rootMargin: touch ? "0px" : "100px 0px" });
       load.observe(el); activity.observe(el);
       return () => { load.disconnect(); activity.disconnect(); };
     }, []);
