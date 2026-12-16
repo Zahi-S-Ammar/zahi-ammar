@@ -5,12 +5,14 @@ import type { ReactNode } from "react";
 import appCss from "../styles.css?url";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "author", content: "Zahi Ammar" },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "Zahi Ammar" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [

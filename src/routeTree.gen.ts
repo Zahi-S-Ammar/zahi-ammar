@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ColorsRouteImport } from './routes/colors'
 import { Route as ComponentsRouteImport } from './routes/components'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TypographyRouteImport } from './routes/typography'
 import { Route as WorkRouteImport } from './routes/work'
 import { Route as Char91__componentChar93PreviewSplatRouteImport } from './routes/[__component].preview.$'
@@ -30,6 +31,11 @@ const ColorsRoute = ColorsRouteImport.update({
 const ComponentsRoute = ComponentsRouteImport.update({
   id: '/components',
   path: '/components',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TypographyRoute = TypographyRouteImport.update({
@@ -59,6 +65,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/colors': typeof ColorsRoute
   '/components': typeof ComponentsRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/typography': typeof TypographyRoute
   '/work': typeof WorkRoute
   '/__component/preview/$': typeof Char91__componentChar93PreviewSplatRoute
@@ -68,6 +75,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/colors': typeof ColorsRoute
   '/components': typeof ComponentsRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/typography': typeof TypographyRoute
   '/work': typeof WorkRoute
   '/__component/preview/$': typeof Char91__componentChar93PreviewSplatRoute
@@ -78,6 +86,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/colors': typeof ColorsRoute
   '/components': typeof ComponentsRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/typography': typeof TypographyRoute
   '/work': typeof WorkRoute
   '/__component/preview/$': typeof Char91__componentChar93PreviewSplatRoute
@@ -89,6 +98,7 @@ export interface FileRouteTypes {
     | '/'
     | '/colors'
     | '/components'
+    | '/sitemap.xml'
     | '/typography'
     | '/work'
     | '/__component/preview/$'
@@ -98,6 +108,7 @@ export interface FileRouteTypes {
     | '/'
     | '/colors'
     | '/components'
+    | '/sitemap.xml'
     | '/typography'
     | '/work'
     | '/__component/preview/$'
@@ -107,6 +118,7 @@ export interface FileRouteTypes {
     | '/'
     | '/colors'
     | '/components'
+    | '/sitemap.xml'
     | '/typography'
     | '/work'
     | '/__component/preview/$'
@@ -117,6 +129,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ColorsRoute: typeof ColorsRoute
   ComponentsRoute: typeof ComponentsRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TypographyRoute: typeof TypographyRoute
   WorkRoute: typeof WorkRoute
   Char91__componentChar93PreviewSplatRoute: typeof Char91__componentChar93PreviewSplatRoute
@@ -144,6 +157,13 @@ declare module '@tanstack/react-router' {
       path: '/components'
       fullPath: '/components'
       preLoaderRoute: typeof ComponentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/typography': {
@@ -181,6 +201,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ColorsRoute: ColorsRoute,
   ComponentsRoute: ComponentsRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TypographyRoute: TypographyRoute,
   WorkRoute: WorkRoute,
   Char91__componentChar93PreviewSplatRoute:

@@ -11,3 +11,4 @@
 - Horizontal slide-in reveals are triggered by an untransformed parent (Motion variants), never by the shifted element itself; on narrow screens the shifted element is clipped and its own viewport check never fires.
 - `SpatialShowcase` wraps the lazy scene in an error boundary, so a device without WebGL keeps the still placeholder instead of crashing the page.
 - The portfolio calls `forceFullMotion()` at module load, so `useReducedMotion` returns false and the global reduced-motion CSS is skipped; the owner wants identical motion on every device (Windows desktops often ship with animation effects off). Library components still call the hook.
+- Every route declares `staticData.sitemap`; `/sitemap.xml` is derived from the router, and the preview-route templates in `mockupPreviewPlugin.ts` carry the same flag because the plugin rewrites those files.
