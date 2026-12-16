@@ -119,7 +119,7 @@ export function Hero() {
       </motion.div>
       <h1 className="sr-only">Zahi Ammar, UI/UX & Product Designer</h1>
 
-      <motion.div className="hx-meta hx-meta-l" style={{ opacity: nameFade }}><span className="hx-dot" />Available for projects<br />UI/UX & Product Designer</motion.div>
+      <motion.p className="hx-role" style={{ opacity: nameFade }} aria-hidden>UI/UX & Product Designer</motion.p>
       <motion.div className="hx-meta hx-meta-r" style={{ opacity: nameFade }}>Move your cursor<br />over the portrait ✦</motion.div>
 
       <motion.div className="hx-outro" style={{ y: outroY, opacity: outroO }}>

@@ -140,9 +140,12 @@
 .hx-names span:last-child { padding-inline-end: .15em; }
 .hx-names em { font-style: italic; }
 .hx-meta { position: absolute; z-index: 3; bottom: 92px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; line-height: 1.8; color: var(--muted-foreground); }
-.hx-meta-l { left: 4vw; } .hx-meta-r { right: 4vw; text-align: right; }
+.hx-meta-r { right: 4vw; text-align: right; }
 .hx-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--success); margin-right: 10px; box-shadow: 0 0 0 4px color-mix(in oklch, var(--success) 20%, transparent); animation: hx-pulse 2s infinite; }
 @keyframes hx-pulse { 50% { box-shadow: 0 0 0 9px transparent; } }
+/* Job title, centred above the portrait arch. */
+.hx-role { position: absolute; z-index: 3; top: 5vh; left: 0; right: 0; margin: 0; text-align: center; font-family: var(--font-mono); font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--foreground); }
+@media (min-width: 701px) { .hx-role { top: 7vh; font-size: 12px; letter-spacing: .28em; } }
 .hx-outro { position: absolute; z-index: 3; left: 6vw; bottom: 16vh; max-width: 640px; color: var(--on-photo); }
 .hx-outro-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--on-photo-accent); }
 .hx-outro-title { font-family: var(--font-display); font-size: clamp(3rem, 7vw, 7rem); line-height: .92; margin: 18px 0 22px; }
