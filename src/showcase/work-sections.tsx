@@ -8,6 +8,7 @@ import workspaces from "@/assets/work/elegance_workspaces.png.asset.json";
 import nolo from "@/assets/work/nolo_storefront.jpg.asset.json";
 import mqdar from "@/assets/work/mqdar_storefront.jpg.asset.json";
 import yallastudy from "@/assets/work/yallastudy_homepage.png.asset.json";
+import lumere from "@/assets/work/lumere_storefront.jpg.asset.json";
 
 function ShotMock({ url, src, alt }: { url: string; src: string; alt: string }) {
   return <div className="bm"><div className="bm-bar"><i /><i /><i /><span>{url}</span></div><img src={src} alt={alt} loading="lazy" className="bm-shot" /></div>;
@@ -19,20 +20,13 @@ const ease = [0.22, 1, 0.36, 1] as const;
 /* 01: Sticky stack: each project slides in from alternating sides.   */
 /* ------------------------------------------------------------------ */
 
-type Project = { name: string; kind: string; line: string; body: string; url?: string; tone: string; visual: React.ReactNode };
+type Project = { name: string; kind: string; line: string; body: string; url?: string; note?: string; tone: string; visual: React.ReactNode };
 
 function EleganceVisual() {
   const shots = [dashboard.url, partners.url, workspaces.url];
   return <div className="ev">{shots.map((s, i) => <motion.img key={s} src={s} alt={["Elegance Moments dashboard", "Partner equity screen", "Workspace picker"][i]} loading="lazy"
     variants={{ hidden: { opacity: 0, y: 60, rotate: i === 1 ? 0 : i === 0 ? -4 : 4 }, show: { opacity: 1, y: 0 } }} transition={{ duration: 1, delay: i * .15, ease }} />)}</div>;
 }
-
-const projects: Project[] = [
-  { name: "Elegance Moments", kind: "B2B DESKTOP · PRODUCT DESIGN", line: "A clear view of a complex business.", body: "Inventory, workspaces and partner equity for a luxury watch trader, with dense data made calm, in light and dark.", tone: "oklch(0.58 0.1 75)", visual: <EleganceVisual /> },
-  { name: "yallastudy.sa", kind: "STUDY ABROAD · RTL & GROWTH", line: "A clearer path to studying abroad.", body: "Arabic-first educational consultancy helping Saudi students study languages in the Philippines, with clear program information and consultation journeys, supported by TikTok and Snapchat acquisition campaigns.", url: "https://yallastudy.sa", tone: "oklch(0.55 0.12 250)", visual: <ShotMock url="yallastudy.sa" src={yallastudy.url} alt="Actual yallastudy.sa homepage showing Arabic study-in-the-Philippines information over a library photograph" /> },
-  { name: "nolo.sa", kind: "E-COMMERCE · BILINGUAL STOREFRONT", line: "Healthy breakfast, ready in a cup.", body: "A Saudi storefront for cornflakes and granola cups with no added sugar, with bilingual Arabic/English navigation, product badges and family-box bundles.", url: "https://nolo.sa", tone: "oklch(0.62 0.15 55)", visual: <ShotMock url="nolo.sa" src={nolo.url} alt="nolo.sa storefront with Nolo cereal cups" /> },
-  { name: "mqdar.sa", kind: "E-COMMERCE · ARABIC-FIRST", line: "A world of flavours, Saudi made.", body: "An Arabic-first storefront for Saudi coffee, spices and seeds, with quick category access, curated bundles and trust signals like fast shipping and secure payment.", url: "https://mqdar.sa", tone: "oklch(0.5 0.17 25)", visual: <ShotMock url="mqdar.sa" src={mqdar.url} alt="mqdar.sa storefront with spice jars" /> },
-];
 
 function StackCard({ p, i, total, progress }: { p: Project; i: number; total: number; progress: MotionValue<number> }) {
   const reduced = useReducedMotion();
@@ -49,7 +43,7 @@ function StackCard({ p, i, total, progress }: { p: Project; i: number; total: nu
         <h3>{p.name}</h3>
         <p className="stack-line">{p.line}</p>
         <p className="stack-body">{p.body}</p>
-        {p.url ? <a href={p.url} target="_blank" rel="noopener noreferrer" className="stack-link">Visit live site <ArrowUpRight size={16} /></a> : <span className="stack-link">Product & interface design</span>}
+        {p.url ? <a href={p.url} target="_blank" rel="noopener noreferrer" className="stack-link">Visit live site <ArrowUpRight size={16} /></a> : <span className="stack-link">{p.note ?? "Product & interface design"}</span>}
       </motion.div>
     </motion.article>
   </div>;
@@ -118,6 +112,15 @@ const UIMemora = () => <div className="mem">
   <div className="mem-grid">{Array.from({ length: 12 }, (_, i) => <span key={i} data-lock={i > 7 || undefined} style={{ ["--h" as string]: `${i * 30}` }}>{i > 7 ? "🔒" : i + 1}<small>{i < 8 ? "★".repeat(3 - (i % 3)) : ""}</small></span>)}</div>
   <span className="mem-play">Play</span>
 </div>;
+
+const projects: Project[] = [
+  { name: "Elegance Moments", kind: "B2B DESKTOP · PRODUCT DESIGN", line: "A clear view of a complex business.", body: "Inventory, workspaces and partner equity for a luxury watch trader, with dense data made calm, in light and dark.", tone: "oklch(0.58 0.1 75)", visual: <EleganceVisual /> },
+  { name: "yallastudy.sa", kind: "STUDY ABROAD · RTL & GROWTH", line: "A clearer path to studying abroad.", body: "Arabic-first educational consultancy helping Saudi students study languages in the Philippines, with clear program information and consultation journeys, supported by TikTok and Snapchat acquisition campaigns.", url: "https://yallastudy.sa", tone: "oklch(0.55 0.12 250)", visual: <ShotMock url="yallastudy.sa" src={yallastudy.url} alt="Actual yallastudy.sa homepage showing Arabic study-in-the-Philippines information over a library photograph" /> },
+  { name: "nolo.sa", kind: "E-COMMERCE · BILINGUAL STOREFRONT", line: "Healthy breakfast, ready in a cup.", body: "A Saudi storefront for cornflakes and granola cups with no added sugar, with bilingual Arabic/English navigation, product badges and family-box bundles.", url: "https://nolo.sa", tone: "oklch(0.62 0.15 55)", visual: <ShotMock url="nolo.sa" src={nolo.url} alt="nolo.sa storefront with Nolo cereal cups" /> },
+  { name: "mqdar.sa", kind: "E-COMMERCE · ARABIC-FIRST", line: "A world of flavours, Saudi made.", body: "An Arabic-first storefront for Saudi coffee, spices and seeds, with quick category access, curated bundles and trust signals like fast shipping and secure payment.", url: "https://mqdar.sa", tone: "oklch(0.5 0.17 25)", visual: <ShotMock url="mqdar.sa" src={mqdar.url} alt="mqdar.sa storefront with spice jars" /> },
+  { name: "LUMÈRE", kind: "FASHION E-COMMERCE · ART DIRECTION", line: "Menswear, quietly confident.", body: "An editorial storefront for an independent New York menswear label, with collection-led browsing, lookbooks, product storytelling and a restrained luxury visual system.", url: "https://lumere.lovable.app/", tone: "oklch(0.45 0.08 25)", visual: <ShotMock url="lumere.lovable.app" src={lumere.url} alt="LUMÈRE New York menswear homepage with editorial navigation and a fashion campaign photograph" /> },
+  { name: "82-0", kind: "MOBILE GAME · UX & UI", line: "Competition, ranked and ready.", body: "End-to-end product design for a competitive mobile game shipped on the Amazon Appstore, covering player research, match flows, rankings, visual identity and developer-ready prototypes.", note: "Shipped on Amazon Appstore", tone: "oklch(0.62 0.16 35)", visual: <div className="stack-ui stack-ui-82"><UI82 /></div> },
+];
 
 const frames: Frame[] = [
   { name: "Match / Lobby", project: "82-0", w: 300, h: 600, device: "mobile", fill: "#0E0F14", font: "Clash Display", colors: ["#0E0F14", "#FF5A36", "#7B5CFF", "#F5F5F7"], note: "Competitive 1v1: rank first, fight second.", ui: <UI82 /> },

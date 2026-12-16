@@ -28,4 +28,7 @@
 - [x] Remove unused styles, the old catalog shell and an unused image; verify in Chrome, Safari and Firefox engines at phone, tablet and desktop sizes.
 - [x] Add crawler rules, a page list, a canonical address and profile details for search engines.
 - [x] Bundle all Lovable-hosted portfolio images and the CV so Vercel can serve them.
-- [ ] Verify the repaired images on https://zahi-ammar.vercel.app after GitHub sync and Vercel deployment.
+- [x] Verify the repaired images on https://zahi-ammar.vercel.app after GitHub sync and Vercel deployment.
+- [x] Replace the opening portrait with the newly uploaded photograph and verify its existing effects.
+- [x] Recover the earlier Portfolio Maker and Lumere links and add the live LUMÈRE storefront alongside the 82-0 Figma card.
+- [x] Verify both new cards and their layouts on desktop and mobile.
