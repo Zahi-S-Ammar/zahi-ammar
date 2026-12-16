@@ -34,14 +34,14 @@ export function SkillsUniverse() {
   if (!set || !practice) return null;
   return <section id="skills" className="sk">
     <div className="sk-head">
-      <motion.span className="folio-label" initial={{ opacity: 0, x: -60 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 1, ease }}>03 / WHAT I BRING</motion.span>
+      <motion.span className="folio-label" initial={{ opacity: 0, x: 60 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 1, ease }}>03 / WHAT I BRING</motion.span>
       <motion.h2 initial={{ opacity: 0, x: 120 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 1.2, ease }}>A universe of <em>skills.</em></motion.h2>
     </div>
     <div className="sk-body">
       <div className="sk-list" role="tablist" aria-label="Skill areas">
         {skillSets.map((s, i) => <motion.button key={s.name} role="tab" aria-selected={i === active} className="sk-tab" data-on={i === active || undefined} style={{ ["--tone" as string]: s.tone }}
           onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)} onClick={() => setActive(i)}
-          initial={{ opacity: 0, x: -80 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: .9, delay: i * .08, ease }}>
+          initial={{ opacity: 0, x: 80 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: .9, delay: i * .08, ease }}>
           <span className="sk-num">0{i + 1}</span><span className="sk-name">{s.name}</span><span className="sk-count">{s.tools.length}</span>
         </motion.button>)}
       </div>
@@ -84,8 +84,8 @@ export function CvTimeline() {
   const line = useSpring(scrollYProgress, { stiffness: 90, damping: 25 });
   return <section id="cv" className="cv">
     <div className="cv-side">
-      <motion.span className="folio-label" initial={{ opacity: 0, x: -60 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 1, ease }}>04 / CURRICULUM VITAE</motion.span>
-      <motion.h2 initial={{ opacity: 0, x: -100 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 1.2, ease }}>The road <em>so far.</em></motion.h2>
+      <motion.span className="folio-label" initial={{ opacity: 0, x: 60 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 1, ease }}>04 / CURRICULUM VITAE</motion.span>
+      <motion.h2 initial={{ opacity: 0, x: 100 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 1.2, ease }}>The road <em>so far.</em></motion.h2>
       <div className="cv-stats">{[["4+", "years"], ["10+", "projects"], ["2", "co-founded"]].map(([n, l]) => <div key={l}><b>{n}</b><span>{l}</span></div>)}</div>
       <a className="cv-download" href={cv.url} download="Zahi_Ammar_CV.pdf" target="_blank" rel="noopener noreferrer"><Download size={18} /> Download my CV</a>
       <h3 className="cv-subheading">Education</h3><ul className="cv-edu">{education.map(e => <li key={e}>{e}</li>)}</ul>

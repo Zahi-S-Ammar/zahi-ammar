@@ -24,13 +24,12 @@ interface ProcessImageProps {
 }
 
 function ProcessImage({ progress, image, name, description, index, reduced }: ProcessImageProps) {
-  const direction = index % 2 === 0 ? -1 : 1;
+  const direction = index % 2 === 0 ? -1 : 1; // resting tilt only; every image travels the same way
   const start = index * 0.055;
-  const x = useTransform(progress, [start, start + 0.32, 0.85, 1], [direction * 180, 0, 0, direction * 24]);
-  const y = useTransform(progress, [start, start + 0.32, 1], [90, 0, -24]);
+  const x = useTransform(progress, [start, start + 0.32, 0.85, 1], [180, 0, 0, -24]);
   const rotate = useTransform(progress, [start, start + 0.32, 1], [direction * 16, direction * 6, direction * 3]);
   const opacity = useTransform(progress, [start, start + 0.15], [0, 1]);
-  return <motion.figure className={`process-banner-image process-banner-image-${index}`} style={reduced ? undefined : { x, y, rotate, opacity }}>
+  return <motion.figure className={`process-banner-image process-banner-image-${index}`} style={reduced ? undefined : { x, rotate, opacity }}>
     <img src={image} alt={description} loading="lazy" />
     <figcaption>{name}</figcaption>
   </motion.figure>;

@@ -40,3 +40,5 @@
 - [x] Verify both card replacements on desktop and mobile.
 - [x] Add Lumière & Co.'s order, product and scent management screens to project 07 with private details hidden.
 - [x] Verify the expanded project card on desktop and mobile and bundle its images for Vercel.
+- [x] Give every selected work card the same layout, restore the earlier 82-0 lobby in the Figma section, and make reveals travel one way per axis.
+- [x] Keep Pixel Zahi in one corner, smaller on phones, reacting only on new sections, taps and when the visitor settles; verify on phone and desktop.

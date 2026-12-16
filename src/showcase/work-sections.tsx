@@ -53,7 +53,7 @@ function ScentSystemVisual() {
 const ease = [0.22, 1, 0.36, 1] as const;
 
 /* ------------------------------------------------------------------ */
-/* 01: Sticky stack: each project slides in from alternating sides.   */
+/* 01: Sticky stack: every project slides in from the right.          */
 /* ------------------------------------------------------------------ */
 
 type Project = { name: string; kind: string; line: string; body: string; url?: string; note?: string; tone: string; visual: React.ReactNode };
@@ -66,14 +66,13 @@ function EleganceVisual() {
 
 function StackCard({ p, i, total, progress }: { p: Project; i: number; total: number; progress: MotionValue<number> }) {
   const reduced = useReducedMotion();
-  const fromLeft = i % 2 === 0;
   const start = i / total;
   const scale = useTransform(progress, [start, 1], [1, reduced ? 1 : 1 - (total - i) * 0.04]);
   return <div className="stack-slot" style={{ top: `calc(110px + ${i * 26}px)` }}>
-    <motion.article className="stack-card" style={{ scale, ["--tone" as string]: p.tone }} data-flip={fromLeft ? undefined : ""}
+    <motion.article className="stack-card" style={{ scale, ["--tone" as string]: p.tone }}
       initial={reduced ? false : "hidden"} whileInView="show" viewport={{ once: false, amount: .2 }}>
-      <motion.div className="stack-visual" variants={{ hidden: { x: fromLeft ? -220 : 220, opacity: 0, rotate: fromLeft ? -3 : 3 }, show: { x: 0, opacity: 1, rotate: 0 } }} transition={{ duration: 1.1, ease }}>{p.visual}</motion.div>
-      <motion.div className="stack-copy" variants={{ hidden: { x: fromLeft ? 220 : -220, opacity: 0 }, show: { x: 0, opacity: 1 } }} transition={{ duration: 1.1, delay: .1, ease }}>
+      <motion.div className="stack-visual" variants={{ hidden: { x: 220, opacity: 0 }, show: { x: 0, opacity: 1 } }} transition={{ duration: 1.1, ease }}>{p.visual}</motion.div>
+      <motion.div className="stack-copy" variants={{ hidden: { x: 220, opacity: 0 }, show: { x: 0, opacity: 1 } }} transition={{ duration: 1.1, delay: .1, ease }}>
         <span className="stack-index">0{i + 1}<small>/0{total}</small></span>
         <span className="folio-label">{p.kind}</span>
         <h3>{p.name}</h3>
@@ -90,9 +89,9 @@ export function WorkStack() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   return <section id="work" ref={ref} className="work-stack">
     <div className="ws-head">
-      <motion.span className="folio-label" initial={{ opacity: 0, x: -60 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 1, ease }}>01 / SELECTED WORK</motion.span>
+      <motion.span className="folio-label" initial={{ opacity: 0, x: 60 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 1, ease }}>01 / SELECTED WORK</motion.span>
       <motion.h2 className="ws-title" initial="hidden" whileInView="show" viewport={{ once: true, amount: .3 }}>
-        <motion.span variants={{ hidden: { x: "-40vw", opacity: 0 }, show: { x: 0, opacity: 1 } }} transition={{ duration: 1.3, ease }}>From the first <em>why,</em></motion.span>
+        <motion.span variants={{ hidden: { x: "40vw", opacity: 0 }, show: { x: 0, opacity: 1 } }} transition={{ duration: 1.3, ease }}>From the first <em>why,</em></motion.span>
         <motion.span variants={{ hidden: { x: "40vw", opacity: 0 }, show: { x: 0, opacity: 1 } }} transition={{ duration: 1.3, delay: .1, ease }}>to the final <em>wow.</em></motion.span>
       </motion.h2>
     </div>
@@ -105,6 +104,15 @@ export function WorkStack() {
 /* ------------------------------------------------------------------ */
 
 type Frame = { name: string; project: string; w: number; h: number; device: "mobile" | "web"; fill: string; font: string; colors: string[]; note: string; ui: React.ReactNode };
+
+const UI82 = () => <div className="m82">
+  <div className="m82-top"><span>Ranked</span><b>1,284 RP</b></div>
+  <div className="m82-vs"><div><i style={{ background: "#ff5a36" }} />You</div><strong>VS</strong><div><i style={{ background: "#7b5cff" }} />Rami_K</div></div>
+  <div className="m82-score"><span>82</span><em>:</em><span>0</span></div>
+  <span className="m82-btn">Find match</span>
+  <ol>{["Layla.M", "You", "Omar_77", "Nour"].map((n, i) => <li key={n} data-me={n === "You" || undefined}><b>{i + 1}</b>{n}<span>{2400 - i * 190}</span></li>)}</ol>
+  <nav>{["◎", "▲", "♛", "☺"].map(g => <span key={g}>{g}</span>)}</nav>
+</div>;
 
 const UICampus = () => <div className="gc">
   <aside>{["Home", "Courses", "Quests", "Team"].map((n, i) => <span key={n} data-on={i === 1 || undefined}>{n}</span>)}</aside>
@@ -151,7 +159,7 @@ const projects: Project[] = [
 ];
 
 const frames: Frame[] = [
-  ...screens82.map(screen => ({ name: screen.name, project: "82-0", w: 300, h: 480, device: "mobile" as const, fill: "#0E0F14", font: "Original project typography", colors: ["#0E0F14", "#FF8A1C", "#404678", "#FFFFFF"], note: "Basketball modes, roster building and rankings, shown in the original design screens.", ui: <img className="fg-screen" src={screen.asset.url} alt={screen.alt} loading="lazy" /> })),
+  { name: "Match / Lobby", project: "82-0", w: 300, h: 600, device: "mobile", fill: "#0E0F14", font: "Clash Display", colors: ["#0E0F14", "#FF5A36", "#7B5CFF", "#F5F5F7"], note: "Competitive 1v1: rank first, fight second.", ui: <UI82 /> },
   { name: "Student / Courses", project: "Gamedev Campus", w: 580, h: 380, device: "web", fill: "#F4F7FB", font: "Satoshi", colors: ["#F4F7FB", "#3E7BFA", "#22C38E", "#151A2D"], note: "Learning that levels you up.", ui: <UICampus /> },
   { name: "Lesson / Accessible", project: "Adapt+", w: 380, h: 520, device: "mobile", fill: "#FFFDF6", font: "Atkinson Hyperlegible", colors: ["#FFFDF6", "#1E3A2F", "#F2B33D", "#0B57D0"], note: "Designed for every learner, AA by default.", ui: <UIAdapt /> },
   { name: "In-game / HUD", project: "Aetherborn", w: 620, h: 360, device: "web", fill: "#0A0B12", font: "Cinzel", colors: ["#0A0B12", "#C9A96E", "#D33F49", "#4D8CFF"], note: "Information at a glance, never in the way.", ui: <UIHud /> },
@@ -181,7 +189,7 @@ export function FigmaRoom() {
     <div className="fr-sticky">
       <div className="fr-intro">
         <div className="fr-heading">
-          <motion.span className="folio-label" initial={{ opacity: 0, x: -50 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 1, ease }}>02 / STRAIGHT FROM THE CANVAS</motion.span>
+          <motion.span className="folio-label" initial={{ opacity: 0, x: 50 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 1, ease }}>02 / STRAIGHT FROM THE CANVAS</motion.span>
           <motion.h2 initial={{ opacity: 0, x: 80 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 1.1, ease }}>Step inside <em>my Figma.</em></motion.h2>
         </div>
         <a className="figma-open" href="https://www.figma.com/design/Bfk5hRhBgXghNLYVYgzTyI/Portfolio?node-id=0-1" target="_blank" rel="noopener noreferrer">Open Figma file <ArrowUpRight size={16} aria-hidden="true" /></a>

@@ -97,19 +97,26 @@
 }
 @media (max-width: 370px) { .portfolio { --folio-display: 54px; --folio-heading: 44px; } }
 /* immersive layer */
-.floating-guide { position: fixed; bottom: 4vh; z-index: 40; translate: -50% 0; transition: left 2.2s var(--ease-luxe); pointer-events: none; animation: guide-bob 4s ease-in-out infinite; }
-@keyframes guide-bob { 50% { transform: translateY(-14px) rotate(-2deg); } }
-.guide-bubble { position: absolute; bottom: 100%; left: 50%; translate: -50% -10px; width: max-content; max-width: 230px; padding: 10px 14px; border-radius: 18px; font-size: 13px; line-height: 1.4; background: color-mix(in oklch, var(--card) 70%, transparent); border: 1px solid var(--border); backdrop-filter: blur(16px); box-shadow: var(--shadow-soft); animation: bubble-in .6s var(--ease-spring); }
-.floating-guide[data-side="right"] .guide-bubble { left: auto; right: 30%; translate: 0 -10px; }
-.floating-guide[data-side="left"] .guide-bubble { left: 70%; translate: 0 -10px; }
+/* Pixel Zahi keeps one corner. He is small on phones, grows on wider screens, and only moves when he has something to say. */
+.floating-guide { position: fixed; right: 12px; bottom: 4vh; z-index: 40; pointer-events: none; }
+.guide-body { display: block; width: 3.5rem; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; animation: guide-hop .9s var(--ease-spring); }
+.guide-body > div { width: 100%; }
+.guide-body:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.floating-guide .animate-float, .floating-guide .animate-bounce { animation: none; }
+@keyframes guide-hop { 0% { transform: translateY(0); } 35% { transform: translateY(-14px); } 70% { transform: translateY(2px); } 100% { transform: translateY(0); } }
+@media (min-width: 701px) { .floating-guide { right: 3vw; } .guide-body { width: 6rem; } }
+@media (min-width: 1101px) { .guide-body { width: 9rem; } }
+.guide-bubble { position: absolute; bottom: 100%; right: 30%; translate: 0 -10px; width: max-content; max-width: 170px; padding: 10px 14px; border-radius: 18px; font-size: 12px; line-height: 1.4; background: color-mix(in oklch, var(--card) 70%, transparent); border: 1px solid var(--border); backdrop-filter: blur(16px); box-shadow: var(--shadow-soft); animation: bubble-in .6s var(--ease-spring), bubble-out .5s 5s var(--ease-luxe) forwards; }
+@media (min-width: 701px) { .guide-bubble { max-width: 230px; font-size: 13px; } }
 @keyframes bubble-in { from { opacity: 0; transform: translateY(10px) scale(.9); } }
 /* Cute "Let's talk" button the guide carries at his feet: an 8-bit panel with stepped
    corners, a hard outline and a solid offset shadow. It only surfaces when you settle. */
-.guide-cta { --cta-edge: var(--foreground); --cta-shadow: color-mix(in oklch, var(--foreground) 30%, transparent); --cta-drop: 5px; --cta-clip: polygon(0 4px, 2px 4px, 2px 2px, 4px 2px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 2px, calc(100% - 2px) 2px, calc(100% - 2px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 2px) calc(100% - 4px), calc(100% - 2px) calc(100% - 2px), calc(100% - 4px) calc(100% - 2px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 2px), 2px calc(100% - 2px), 2px calc(100% - 4px), 0 calc(100% - 4px)); position: absolute; top: 100%; left: 50%; translate: -50% -16px; pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 0; clip-path: var(--cta-clip); box-shadow: inset 0 0 0 3px var(--cta-edge); font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; white-space: nowrap; color: var(--primary-foreground); background: linear-gradient(135deg, color-mix(in oklch, var(--gold) 72%, white), var(--gold)); filter: drop-shadow(2px 0 0 var(--cta-edge)) drop-shadow(-2px 0 0 var(--cta-edge)) drop-shadow(0 2px 0 var(--cta-edge)) drop-shadow(0 -2px 0 var(--cta-edge)) drop-shadow(var(--cta-drop) var(--cta-drop) 0 var(--cta-shadow)); animation: cta-in .8s var(--ease-spring) .3s both; transition: scale .45s var(--ease-spring), filter .45s var(--ease-luxe); }
+.guide-cta { --cta-edge: var(--foreground); --cta-shadow: color-mix(in oklch, var(--foreground) 30%, transparent); --cta-drop: 5px; --cta-clip: polygon(0 4px, 2px 4px, 2px 2px, 4px 2px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 2px, calc(100% - 2px) 2px, calc(100% - 2px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 2px) calc(100% - 4px), calc(100% - 2px) calc(100% - 2px), calc(100% - 4px) calc(100% - 2px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 2px), 2px calc(100% - 2px), 2px calc(100% - 4px), 0 calc(100% - 4px)); position: absolute; top: 100%; right: 0; translate: 0 -16px; pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 0; clip-path: var(--cta-clip); box-shadow: inset 0 0 0 3px var(--cta-edge); font-family: var(--font-mono); font-size: 10px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; white-space: nowrap; color: var(--primary-foreground); background: linear-gradient(135deg, color-mix(in oklch, var(--gold) 72%, white), var(--gold)); filter: drop-shadow(2px 0 0 var(--cta-edge)) drop-shadow(-2px 0 0 var(--cta-edge)) drop-shadow(0 2px 0 var(--cta-edge)) drop-shadow(0 -2px 0 var(--cta-edge)) drop-shadow(var(--cta-drop) var(--cta-drop) 0 var(--cta-shadow)); animation: cta-in .8s var(--ease-spring) .3s both; transition: scale .45s var(--ease-spring), filter .45s var(--ease-luxe); }
 .guide-cta-icon { image-rendering: pixelated; filter: drop-shadow(0 1px 0 color-mix(in oklch, white 45%, transparent)); transition: translate .45s var(--ease-spring); }
 .guide-cta:hover { scale: 1.06; --cta-drop: 7px; }
 .guide-cta:hover .guide-cta-icon { translate: 0 -2px; }
 .guide-cta:focus-visible { --cta-edge: var(--foreground); --cta-drop: 6px; }
+@media (min-width: 701px) { .guide-cta { padding: 11px 18px; font-size: 11px; } }
 @keyframes cta-in { from { opacity: 0; transform: translateY(16px) scale(.7); } }
 .cases-section { border-top: 1px solid var(--border); background: linear-gradient(180deg, transparent, var(--surface)); }
 .process-strip { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 80px; border-top: 1px solid var(--border); }
@@ -117,10 +124,7 @@
 .process-strip h3 { font-family: var(--font-display); font-size: 32px; margin: 8px 0; }
 .process-strip p { font-size: 14px; color: var(--muted-foreground); }
 @media (max-width: 1100px) { .process-strip { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 700px) { .process-strip { grid-template-columns: 1fr; } .floating-guide .guide-bubble { max-width: 170px; font-size: 12px; } .floating-guide > [role="img"] { width: 5.5rem; } .floating-guide .guide-cta { padding: 9px 14px; font-size: 10px; }
-  /* Phones: keep the guide off the selected work copy, and let the bubble tuck away once it has spoken. */
-  .floating-guide[data-stop="work"] { left: 86vw !important; } .floating-guide[data-stop="work"] .guide-bubble { left: auto; right: 30%; }
-  .floating-guide .guide-bubble { animation: bubble-in .6s var(--ease-spring), bubble-out .5s 5s var(--ease-luxe) forwards; } }
+@media (max-width: 700px) { .process-strip { grid-template-columns: 1fr; } }
 @keyframes bubble-out { to { opacity: 0; visibility: hidden; } }
 /* ===== Cinematic hero ===== */
 .hx { position: relative; height: 320vh; }
@@ -168,7 +172,6 @@
 .stack-slot { position: sticky; height: 82vh; margin-bottom: 14vh; }
 .stack-card { height: 100%; display: grid; grid-template-columns: 1.25fr 1fr; gap: 4vw; align-items: center; padding: 4vw; border-radius: 36px; overflow: hidden; transform-origin: 50% 0;
   background: linear-gradient(135deg, var(--card), color-mix(in oklch, var(--tone) 10%, var(--card))); border: 1px solid var(--border); box-shadow: var(--shadow-lift); }
-.stack-card[data-flip] .stack-visual { order: 2; }
 .stack-visual { height: 100%; min-height: 0; display: grid; place-items: center; }
 .stack-index { font-family: var(--font-display); font-size: 96px; line-height: 1; color: var(--tone); display: block; margin-bottom: 12px; }
 .stack-index small { font-size: 22px; color: var(--muted-foreground); }
@@ -189,9 +192,15 @@ a.stack-link:hover { background: var(--foreground); color: var(--background); }
 .scent-admin-shot { min-width: 0; margin: 0; }
 .scent-admin-shot img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border: 1px solid var(--border); border-radius: 10px; background: white; box-shadow: var(--shadow-lift); }
 .scent-admin-shot figcaption { margin-top: 7px; font-family: var(--font-mono); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-foreground); }
-.stack-screens-82 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 12px; height: 100%; width: 100%; min-height: 0; }
+.stack-screens-82 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; gap: 8px; height: 100%; width: 100%; min-height: 0; }
 .stack-screens-82 img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 8px 12px color-mix(in oklch, var(--foreground) 12%, transparent)); }
-.fg-screen { display: block; width: 100%; height: 100%; object-fit: contain; }
+.m82 { height: 100%; padding: 18px; color: #f5f5f7; display: flex; flex-direction: column; gap: 14px; font-size: 12px; }
+.m82-top { display: flex; justify-content: space-between; } .m82-top b { color: #ff5a36; }
+.m82-vs { display: flex; justify-content: space-between; align-items: center; background: #1a1c24; border-radius: 16px; padding: 16px; } .m82-vs div { display: flex; flex-direction: column; align-items: center; gap: 6px; } .m82-vs i { width: 44px; height: 44px; border-radius: 50%; } .m82-vs strong { font-size: 22px; font-style: italic; }
+.m82-score { display: flex; justify-content: center; gap: 12px; font-size: 52px; font-weight: 800; letter-spacing: -.04em; } .m82-score span:first-child { color: #ff5a36; } .m82-score em { color: #555; }
+.m82-btn { background: linear-gradient(90deg, #ff5a36, #7b5cff); text-align: center; padding: 12px; border-radius: 12px; font-weight: 700; }
+.m82 ol { list-style: none; display: flex; flex-direction: column; gap: 6px; } .m82 li { display: flex; gap: 10px; padding: 9px 12px; background: #1a1c24; border-radius: 10px; } .m82 li span { margin-left: auto; color: #888; } .m82 li[data-me] { outline: 1px solid #ff5a36; }
+.m82 nav { margin-top: auto; display: flex; justify-content: space-around; color: #666; font-size: 18px; } .m82 nav span:first-child { color: #ff5a36; }
 /* ===== Cases: Figma room ===== */
 .figma-room { position: relative; background: #1e1e1e; color: #e6e6e6; }
 .fr-sticky { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; padding: 28px 3vw 3vh; gap: 18px; overflow: hidden; }
@@ -261,7 +270,7 @@ a.stack-link:hover { background: var(--foreground); color: var(--background); }
 .mem-play { margin-top: auto; background: #4cc9f0; color: white; font-weight: 800; padding: 14px 60px; border-radius: 99px; box-shadow: 0 6px 0 #2a9ec4; }
 @media (max-width: 900px) {
   .stack-card { grid-template-columns: 1fr; grid-template-rows: 1fr auto; padding: 24px; gap: 18px; border-radius: 26px; }
-  .stack-card[data-flip] .stack-visual { order: 0; } .stack-index { font-size: 54px; } .stack-body { display: none; } .stack-line { font-size: 15px; }
+  .stack-index { font-size: 54px; } .stack-body { display: none; } .stack-line { font-size: 15px; }
   .fg-body { grid-template-columns: 1fr; } .fg-layers, .fg-inspect, .fg-file, .fg-comment { display: none; } .fr-intro { flex-direction: column; align-items: start; }
 }
 @media (max-width: 700px) { .fg-track { zoom: .72; gap: 60px; padding: 0 30px; } .stack-slot { height: 78vh; } }

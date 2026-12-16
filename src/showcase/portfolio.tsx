@@ -21,15 +21,15 @@ const projectStories = [
   { name: "Saudi storefronts & growth", category: "BILINGUAL WEB", role: "Freelance UI/UX, Product & Growth Marketing", challenge: "Bring Arabic-first shopping and acquisition experiences together across nolo.sa, mqdar.sa and yallastudy.sa.", approach: "Create RTL / LTR interface systems and responsive Figma libraries. For yallastudy.sa, plan and optimize TikTok and Snapchat acquisition campaigns.", delivery: "Storefront design, component libraries, audience targeting, ad creative testing, budget allocation and conversion-focused campaign optimization.", focus: "Arabic RTL · E-commerce · Paid social" },
 ];
 
-const guideStops: Record<string, { x: number; mood: MascotMood; say: string }> = {
-  top: { x: 82, mood: "happy", say: "Hey, I’m Zahi! Paint my photo with your cursor ✦" },
-  work: { x: 6, mood: "curious", say: "Real products, real customers." },
-  cases: { x: 80, mood: "excited", say: "Welcome to my Figma, keep scrolling!" },
-  about: { x: 8, mood: "idle", say: "4+ years of turning ideas into products." },
-  playground: { x: 80, mood: "curious", say: "Drag the watch, it shows the real time." },
-  skills: { x: 84, mood: "excited", say: "Hover a skill and watch it orbit!" },
-  cv: { x: 6, mood: "happy", say: "Grab my CV, it’s one click." },
-  contact: { x: 86, mood: "excited", say: "Let’s build something together!" },
+const guideStops: Record<string, { mood: MascotMood; say: string }> = {
+  top: { mood: "happy", say: "Hey, I’m Zahi! Paint my photo with your cursor ✦" },
+  work: { mood: "curious", say: "Real products, real customers." },
+  cases: { mood: "excited", say: "Welcome to my Figma, keep scrolling!" },
+  about: { mood: "idle", say: "4+ years of turning ideas into products." },
+  playground: { mood: "curious", say: "Drag the watch, it shows the real time." },
+  skills: { mood: "excited", say: "Hover a skill and watch it orbit!" },
+  cv: { mood: "happy", say: "Grab my CV, it’s one click." },
+  contact: { mood: "excited", say: "Let’s build something together!" },
 };
 
 /** Pixel-art speech bubble, drawn on a 12x10 grid so it matches Pixel Zahi's sprite. */
@@ -52,15 +52,16 @@ function PixelTalkIcon({ size = 13 }: { size?: number }) {
   </svg>;
 }
 
-/** Pixel Zahi floats across the page right-to-left, stopping at each section to talk.
- *  The "Let's talk" button is a peekaboo: it stays hidden while you scroll and only
- *  surfaces once you settle, then disappears again as soon as you move. */
+/** Pixel Zahi keeps one corner of the screen and only reacts when there is a reason to:
+ *  he hops and speaks when a new section arrives or when he is tapped, then settles.
+ *  The "Let's talk" button surfaces once the visitor stops scrolling. */
 function FloatingGuide() {
   const [id, setId] = React.useState("top");
   const [sleepy, setSleepy] = React.useState(false);
-  const [scrolling, setScrolling] = React.useState(false);
   const [atContact, setAtContact] = React.useState(false);
   const [ctaReady, setCtaReady] = React.useState(false);
+  const [poke, setPoke] = React.useState(0);
+  const [lively, setLively] = React.useState(true);
   React.useEffect(() => {
     const els = Object.keys(guideStops).map(k => document.getElementById(k)).filter(Boolean) as HTMLElement[];
     const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) setId(e.target.id); }), { rootMargin: "-45% 0px -45% 0px" });
@@ -69,25 +70,30 @@ function FloatingGuide() {
     const cio = new IntersectionObserver(entries => entries.forEach(e => setAtContact(e.isIntersecting)), { rootMargin: "-25% 0px -25% 0px" });
     if (contact) cio.observe(contact);
     let idle: ReturnType<typeof setTimeout>;
-    let calm: ReturnType<typeof setTimeout>;
     let cta: ReturnType<typeof setTimeout>;
-    const moving = { current: false };
     const wake = () => {
       setSleepy(false);
       setCtaReady(false);
-      if (!moving.current) { moving.current = true; setScrolling(true); }
-      clearTimeout(idle); clearTimeout(calm); clearTimeout(cta);
+      clearTimeout(idle); clearTimeout(cta);
       idle = setTimeout(() => setSleepy(true), 9000);
-      calm = setTimeout(() => { moving.current = false; setScrolling(false); }, 900);
       cta = setTimeout(() => setCtaReady(true), 1700);
     };
     wake(); window.addEventListener("scroll", wake, { passive: true });
-    return () => { io.disconnect(); cio.disconnect(); window.removeEventListener("scroll", wake); clearTimeout(idle); clearTimeout(calm); clearTimeout(cta); };
+    return () => { io.disconnect(); cio.disconnect(); window.removeEventListener("scroll", wake); clearTimeout(idle); clearTimeout(cta); };
   }, []);
+  // A new section or a tap makes him lively for a moment; afterwards he just watches.
+  React.useEffect(() => {
+    setLively(true);
+    const calm = setTimeout(() => setLively(false), 5500);
+    return () => clearTimeout(calm);
+  }, [id, poke]);
   const stop = guideStops[id] ?? guideStops.top!;
-  return <div className="floating-guide" style={{ left: `${stop.x}vw` }} data-side={stop.x > 50 ? "right" : "left"} data-stop={id} data-state={scrolling ? "moving" : "resting"}>
-    <div key={id} className="guide-bubble" role="status">{sleepy ? "zzz… scroll to wake me" : stop.say}</div>
-    <Mascot mood={sleepy ? "sleepy" : stop.mood} size="lg" label="Pixel Zahi, the portfolio guide" />
+  const turn = `${id}-${poke}`;
+  return <div className="floating-guide" data-stop={id}>
+    <div key={`${turn}-${sleepy}`} className="guide-bubble" role="status">{sleepy ? "zzz… scroll to wake me" : stop.say}</div>
+    <button key={turn} type="button" className="guide-body" aria-label="Pixel Zahi, the portfolio guide. Tap for a tip" onClick={() => { setSleepy(false); setPoke(n => n + 1); }}>
+      <Mascot mood={sleepy ? "sleepy" : lively ? stop.mood : "idle"} size="lg" className="guide-sprite" />
+    </button>
     {!atContact && ctaReady && <a className="guide-cta" href="#contact"><PixelTalkIcon />Let’s talk</a>}
   </div>;
 }

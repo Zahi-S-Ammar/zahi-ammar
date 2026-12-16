@@ -27,13 +27,12 @@ export type WorldsGalleryProps = React.HTMLAttributes<HTMLDivElement>;
 type RenderItem = (typeof renders)[number];
 
 function RenderCard({ item, index, progress, still, clone }: { item: RenderItem; index: number; progress: MotionValue<number>; still: boolean; clone: boolean }) {
-  // Neighbours drift in opposite directions so the gallery breathes while it reveals.
-  const dir = index % 2 === 0 ? 1 : -1;
-  const y = useTransform(progress, [0, 1], [70 * dir, -70 * dir]);
-  const rotate = useTransform(progress, [0, 1], [5 * dir, -5 * dir]);
+  // Every render rises the same way; only the distance varies, so the gallery still has depth.
+  const lift = 40 + (index % 3) * 20;
+  const y = useTransform(progress, [0, 1], [lift, -lift]);
   const start = index * 0.045;
   const opacity = useTransform(progress, [start, start + 0.22], [0, 1]);
-  return <motion.figure className="world-render" data-kind={item.kind} data-fit={item.fit} data-clone={clone || undefined} aria-hidden={clone || undefined} style={still ? undefined : { y, rotate, opacity }}>
+  return <motion.figure className="world-render" data-kind={item.kind} data-fit={item.fit} data-clone={clone || undefined} aria-hidden={clone || undefined} style={still ? undefined : { y, opacity }}>
     <img src={item.src} alt={clone ? "" : item.alt} loading="lazy" decoding="async" draggable={false} />
     <figcaption><span>{String(index + 1).padStart(2, "0")}</span>{item.name}<em>{item.world}</em></figcaption>
   </motion.figure>;
