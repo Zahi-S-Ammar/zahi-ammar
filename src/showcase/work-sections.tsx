@@ -10,6 +10,9 @@ import mqdar from "@/assets/work/mqdar_storefront.jpg.asset.json";
 import yallastudy from "@/assets/work/yallastudy_homepage.png.asset.json";
 import portal from "@/assets/work/wazen_portal.jpg.asset.json";
 import scent from "@/assets/work/scent_blend.jpg.asset.json";
+import scentOrders from "@/assets/work/scent_orders.jpg.asset.json";
+import scentProducts from "@/assets/work/scent_products.jpg.asset.json";
+import scentScents from "@/assets/work/scent_scents.jpg.asset.json";
 import home82 from "@/assets/work/82_home.png.asset.json";
 import classic82 from "@/assets/work/82_classic.png.asset.json";
 import results82 from "@/assets/work/82_results.png.asset.json";
@@ -28,6 +31,23 @@ function Screens82() {
 
 function ShotMock({ url, src, alt }: { url: string; src: string; alt: string }) {
   return <div className="bm"><div className="bm-bar"><i /><i /><i /><span>{url}</span></div><img src={src} alt={alt} loading="lazy" className="bm-shot" /></div>;
+}
+
+function ScentSystemVisual() {
+  const adminScreens = [
+    { label: "Orders", asset: scentOrders, alt: "Lumière & Co. staff order manager with status filtering, order details and delivery status controls; customer details hidden" },
+    { label: "Product bases", asset: scentProducts, alt: "Lumière & Co. staff product-base manager with pricing, sizes, bottle types and availability controls" },
+    { label: "Scents", asset: scentScents, alt: "Lumière & Co. staff scent manager with surcharges, preview colors and availability controls" },
+  ];
+  return <div className="scent-system-visual">
+    <ShotMock url="scent-my-style.lovable.app/build" src={scent.url} alt="Actual Lumière & Co. Build your blend screen with beauty bases, scent choices and a personalized bottle preview" />
+    <div className="scent-admin-shots" aria-label="Lumière & Co. staff management system">
+      {adminScreens.map(screen => <figure key={screen.label} className="scent-admin-shot">
+        <img src={screen.asset.url} alt={screen.alt} loading="lazy" />
+        <figcaption>{screen.label}</figcaption>
+      </figure>)}
+    </div>
+  </div>;
 }
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -127,7 +147,7 @@ const projects: Project[] = [
   { name: "mqdar.sa", kind: "E-COMMERCE · ARABIC-FIRST", line: "A world of flavours, Saudi made.", body: "An Arabic-first storefront for Saudi coffee, spices and seeds, with quick category access, curated bundles and trust signals like fast shipping and secure payment.", url: "https://mqdar.sa", tone: "oklch(0.5 0.17 25)", visual: <ShotMock url="mqdar.sa" src={mqdar.url} alt="mqdar.sa storefront with spice jars" /> },
   { name: "WAZEN", kind: "PERSONAL FINANCE · ARABIC PRODUCT", line: "Your finances, in balance.", body: "An Arabic-first financial portal for individuals and freelancers, bringing budgets, bank accounts, transfers, debts, tax invoices and reports into one experience. Clear information hierarchy makes everyday financial decisions easier to navigate.", url: "https://personal-system-portal.lovable.app/", tone: "var(--gold)", visual: <ShotMock url="personal-system-portal.lovable.app" src={portal.url} alt="Actual WAZEN website with Arabic financial management introduction and budgeting, debt and invoicing features" /> },
   { name: "82-0", kind: "MOBILE GAME · UX & UI", line: "Build your all-time basketball team.", body: "A basketball game with Classic, Hoop IQ and 1V1 modes. Product design spans player selection, roster building, team records, leaderboards and social challenges, with a cohesive visual identity and developer-ready prototypes.", note: "Shipped on Amazon Appstore", tone: "oklch(0.62 0.16 35)", visual: <Screens82 /> },
-  { name: "Lumière & Co.", kind: "CUSTOM BEAUTY · E-COMMERCE", line: "A scent that feels like you.", body: "A Beirut-made beauty storefront where customers choose a base, scent, size and intensity, then personalize their bottle. The experience connects product discovery with a custom-blend journey and cash-on-delivery ordering across Lebanon.", url: "https://scent-my-style.lovable.app/build", tone: "var(--gold)", visual: <ShotMock url="scent-my-style.lovable.app/build" src={scent.url} alt="Actual Lumière & Co. Build your blend screen with beauty bases, scent choices and a personalized bottle preview" /> },
+  { name: "Lumière & Co.", kind: "CUSTOM BEAUTY · STOREFRONT + STAFF SYSTEM", line: "Custom blends. Full order management.", body: "A Beirut-made beauty storefront with a custom-blend journey and cash-on-delivery ordering across Lebanon. Its secure staff manager controls orders, delivery statuses, product bases, scents, pricing and availability, connecting the customer experience with daily operations in one system.", url: "https://scent-my-style.lovable.app/build", tone: "var(--gold)", visual: <ScentSystemVisual /> },
 ];
 
 const frames: Frame[] = [
