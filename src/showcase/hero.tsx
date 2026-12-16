@@ -128,7 +128,7 @@ export function Hero() {
         <p className="hx-outro-body">Thoughtful products, design systems and immersive worlds. A little unexpected, always intentional.</p>
       </motion.div>
 
-      <div className="hx-ticker" aria-hidden><div>{[...roles, ...roles, ...roles].map((r, i) => <span key={i}>{r}<b>✦</b></span>)}</div></div>
+      <div className="hx-ticker" aria-hidden><div>{roles.map((r, i) => <span key={r}>{i > 0 ? <b>✦</b> : null}{r}</span>)}</div></div>
       <a href="#work" className="hx-scroll">Scroll <ArrowDown size={14} /></a>
     </div>
   </section>;

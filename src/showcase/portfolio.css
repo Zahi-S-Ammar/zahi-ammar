@@ -149,9 +149,13 @@
 .hx-outro-title em { color: var(--on-photo-accent); }
 .hx-outro-body { font-size: 15px; line-height: 1.7; max-width: 440px; }
 .hx-ticker { position: absolute; z-index: 3; bottom: 0; left: 0; right: 0; border-top: 1px solid var(--border); background: color-mix(in oklch, var(--background) 70%, transparent); backdrop-filter: blur(14px); overflow: hidden; }
-.hx-ticker > div { display: flex; width: max-content; animation: marquee 40s linear infinite; }
-.hx-ticker span { font-family: var(--font-mono); font-size: 11px; letter-spacing: .2em; padding: 16px 0; white-space: nowrap; }
-.hx-ticker b { color: var(--gold); font-weight: 400; margin: 0 28px; }
+/* A still, quiet strip: it sits under the photo without competing with it. */
+.hx-ticker > div { display: flex; justify-content: center; padding: 14px 12px; }
+.hx-ticker span { font-family: var(--font-mono); font-size: 9px; letter-spacing: .12em; white-space: nowrap; color: color-mix(in oklch, var(--muted-foreground) 75%, transparent); }
+.hx-ticker b { color: color-mix(in oklch, var(--gold) 55%, transparent); font-weight: 400; margin: 0 8px; }
+/* Phones keep one calm line: the first three disciplines. */
+@media (max-width: 700px) { .hx-ticker span:nth-child(n+4) { display: none; } }
+@media (min-width: 701px) { .hx-ticker > div { padding: 16px 24px; } .hx-ticker span { font-size: 11px; letter-spacing: .2em; } .hx-ticker b { margin: 0 28px; } }
 .hx-scroll { position: absolute; z-index: 4; left: 50%; bottom: 62px; translate: -50% 0; display: inline-flex; gap: 8px; align-items: center; font-family: var(--font-mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted-foreground); }
 .hx-loader { position: fixed; inset: 0; z-index: 100; background: var(--foreground); color: var(--background); display: grid; place-items: end start; padding: 5vw; }
 .hx-loader-name { position: absolute; top: 5vw; left: 5vw; font-family: var(--font-mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
