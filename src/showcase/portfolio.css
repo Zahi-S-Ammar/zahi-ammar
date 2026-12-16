@@ -46,7 +46,7 @@
 .study-divider-gem { flex: none; display: grid; grid-template-columns: repeat(3, 6px); grid-template-rows: repeat(3, 6px); image-rendering: pixelated; }
 .study-divider-gem i { background: var(--gold); }
 .study-divider-gem i:nth-child(1) { grid-area: 1 / 2; } .study-divider-gem i:nth-child(2) { grid-area: 2 / 1; } .study-divider-gem i:nth-child(3) { grid-area: 2 / 2; background: var(--foreground); } .study-divider-gem i:nth-child(4) { grid-area: 2 / 3; } .study-divider-gem i:nth-child(5) { grid-area: 3 / 2; }
-@media (prefers-reduced-motion: no-preference) { .study-divider-gem { animation: gem-pulse 3.2s var(--ease-luxe) infinite; } }
+.study-divider-gem { animation: gem-pulse 3.2s var(--ease-luxe) infinite; }
 @keyframes gem-pulse { 50% { scale: 1.35; rotate: 90deg; } }
 .spatial-next { display: flex; align-items: center; justify-content: space-between; padding-top: 48px; padding-bottom: 60px; gap: 30px; }
 .spatial-next h3 { font-family: var(--font-display); font-size: 40px; }
@@ -96,7 +96,6 @@
   .portfolio-footer { margin: 0 6%; flex-wrap: wrap; gap: 20px; } .portfolio-footer .wordmark { width: 100%; }
 }
 @media (max-width: 370px) { .portfolio { --folio-display: 54px; --folio-heading: 44px; } }
-@media (prefers-reduced-motion: reduce) { .portfolio { scroll-behavior: auto; } .portfolio *, .portfolio *::before, .portfolio *::after { transition: none !important; animation: none !important; } }
 /* immersive layer */
 .floating-guide { position: fixed; bottom: 4vh; z-index: 40; translate: -50% 0; transition: left 2.2s var(--ease-luxe); pointer-events: none; animation: guide-bob 4s ease-in-out infinite; }
 @keyframes guide-bob { 50% { transform: translateY(-14px) rotate(-2deg); } }
@@ -123,7 +122,6 @@
   .floating-guide[data-stop="work"] { left: 86vw !important; } .floating-guide[data-stop="work"] .guide-bubble { left: auto; right: 30%; }
   .floating-guide .guide-bubble { animation: bubble-in .6s var(--ease-spring), bubble-out .5s 5s var(--ease-luxe) forwards; } }
 @keyframes bubble-out { to { opacity: 0; visibility: hidden; } }
-@media (prefers-reduced-motion: reduce) { .floating-guide, .guide-cta { animation: none; } .floating-guide, .guide-cta { transition: none; } }
 /* ===== Cinematic hero ===== */
 .hx { position: relative; height: 320vh; }
 .hx[data-reduced] { height: 100svh; }
@@ -161,7 +159,6 @@
   .hx-outro { bottom: 18vh; right: 6vw; }
   .hx-veil { background: linear-gradient(90deg, color-mix(in oklch, var(--photo-scrim) 94%, transparent), color-mix(in oklch, var(--photo-scrim) 82%, transparent)); }
 }
-@media (prefers-reduced-motion: reduce) { .hx-ticker > div, .hx-dot { animation: none; } }
 /* ===== Work: sticky stack ===== */
 .work-stack { position: relative; padding: 140px 5vw 20vh; }
 .ws-head { margin-bottom: 80px; overflow: hidden; }
@@ -331,7 +328,6 @@ a.stack-link:hover { background: var(--foreground); color: var(--background); }
   .sk-body, .cv { grid-template-columns: 1fr; } .cv-side { position: relative; top: 0; } .sk-chip > span { font-size: 10px; padding: 6px 10px; }
   .talk-grid { grid-template-columns: 1fr 1fr; } .talk-card.main { grid-column: 1 / -1; } .cv-track { padding-left: 34px; } .cv-dot { left: -29px; } .cv-item { padding: 24px; }
 }
-@media (prefers-reduced-motion: reduce) { .sk-ring.r2 { animation: none; } }
 /* Editorial project context: kept outside the pinned visual showcases. */
 .process-transition { position: relative; height: 210svh; border-block: 1px solid var(--border); }
 .process-banner { position: sticky; top: 0; height: 100svh; min-height: 660px; overflow: hidden; isolation: isolate; background: var(--surface); display: grid; place-items: center; }
@@ -361,10 +357,6 @@ a.stack-link:hover { background: var(--foreground); color: var(--background); }
   .process-banner-image-1 { right: -9%; top: 13%; }
   .process-banner-image-2 { left: -7%; bottom: 14%; }
   .process-banner-image-3 { right: -7%; bottom: 13%; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .process-transition { height: auto; }
-  .process-banner { position: relative; }
 }
 .project-stories { border-top: 1px solid var(--border); }
 .project-stories .folio-label { color: var(--foreground); font-size: 12px; }

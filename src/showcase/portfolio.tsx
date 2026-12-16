@@ -1,11 +1,14 @@
 import * as React from "react";
 import { WorldsGallery } from "./worlds-gallery";
 import { ArrowUpRight, Menu, X, Plus } from "lucide-react";
-import { Button, Mascot, Reveal, ScrollProgress, SpatialShowcase, type MascotMood } from "@/index";
+import { Button, Mascot, Reveal, ScrollProgress, SpatialShowcase, forceFullMotion, type MascotMood } from "@/index";
 import { Hero } from "./hero";
 import { WorkStack, FigmaRoom } from "./work-sections";
 import { SkillsUniverse, CvTimeline, LetsTalk } from "./more-sections";
 import { ProcessTransition } from "./process-transition";
+
+// The portfolio is built around its motion, so it plays on every device, even when the OS has animation effects turned off.
+forceFullMotion();
 
 const nav = [{ label: "Work", id: "work" }, { label: "Cases", id: "cases" }, { label: "Skills", id: "skills" }, { label: "CV", id: "cv" }, { label: "3D", id: "playground" }, { label: "Contact", id: "contact" }];
 
