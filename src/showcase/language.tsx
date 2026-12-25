@@ -2,7 +2,9 @@ import * as React from "react";
 import { Languages } from "lucide-react";
 import { Button } from "@/components/ds/button";
 import { LANGUAGE_STORAGE_KEY, normalizeLanguage, translateText, type Language } from "./language-data";
-import "@fontsource-variable/noto-sans-arabic/wght.css";
+import "@fontsource/ibm-plex-sans-arabic/arabic-400.css";
+import "@fontsource/ibm-plex-sans-arabic/arabic-500.css";
+import "@fontsource/ibm-plex-sans-arabic/arabic-600.css";
 
 const LanguageContext = React.createContext({
   language: "en" as Language,

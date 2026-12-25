@@ -421,8 +421,8 @@ a.stack-link:hover { background: var(--foreground); color: var(--background); }
 
 /* Language controls remain visible independently of the mobile menu. */
 .header-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-.language-switch { font-family: "Noto Sans Arabic Variable", var(--font-sans), sans-serif; letter-spacing: 0; min-width: 96px; }
-.portfolio[data-language="ar"] { --font-display: "Noto Sans Arabic Variable", Tahoma, sans-serif; --font-sans: "Noto Sans Arabic Variable", Tahoma, sans-serif; --font-mono: "Noto Sans Arabic Variable", Tahoma, sans-serif; font-family: var(--font-sans); }
+.language-switch { font-family: "IBM Plex Sans Arabic", var(--font-sans), sans-serif; letter-spacing: 0; min-width: 96px; }
+.portfolio[data-language="ar"] { --font-display: "IBM Plex Sans Arabic", Tahoma, sans-serif; --font-sans: "IBM Plex Sans Arabic", Tahoma, sans-serif; --font-mono: "IBM Plex Sans Arabic", Tahoma, sans-serif; font-family: var(--font-sans); }
 .portfolio[data-language="ar"] :is(h1, h2, h3, p, a, span, small, dt, dd, figcaption, summary, em) { letter-spacing: 0; }
 .portfolio[data-language="ar"] em { font-style: normal; }
 /* Keep image geometry, scroll tracks, 3D stages and motion coordinates unchanged. */
