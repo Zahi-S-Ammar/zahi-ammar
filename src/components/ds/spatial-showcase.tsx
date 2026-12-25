@@ -30,6 +30,8 @@ export interface SpatialShowcaseProps extends React.HTMLAttributes<HTMLDivElemen
   scene?: SpatialSceneName;
   /** Accessible description of the 3D piece. */
   label: string;
+  /** Localized drag instruction; defaults to English for library consumers. */
+  interactionHint?: string;
   /** Optional overlay caption (eyebrow, title) rendered on top of the canvas. */
   children?: React.ReactNode;
 }
@@ -39,7 +41,7 @@ export interface SpatialShowcaseProps extends React.HTMLAttributes<HTMLDivElemen
  * in the browser; with reduced motion the piece stays still.
  */
 export const SpatialShowcase = React.forwardRef<HTMLDivElement, SpatialShowcaseProps>(
-  ({ scene = "watch", label, surface, size, className, children, ...props }, ref) => {
+  ({ scene = "watch", label, interactionHint = "Drag to rotate", surface, size, className, children, ...props }, ref) => {
     const reduced = useReducedMotion();
     const target = React.useRef<HTMLDivElement>(null);
     const [nearby, setNearby] = React.useState(false);
@@ -70,7 +72,7 @@ export const SpatialShowcase = React.forwardRef<HTMLDivElement, SpatialShowcaseP
           </React.Suspense></SceneBoundary>
         ) : null}
         {children ? <div className="pointer-events-none absolute inset-x-0 bottom-0 p-6">{children}</div> : null}
-        {failed ? null : <span className="pointer-events-none absolute right-5 top-5 font-mono text-eyebrow uppercase tracking-[0.18em] text-muted-foreground">Drag to rotate</span>}
+        {failed ? null : <span className="pointer-events-none absolute right-5 top-5 font-mono text-eyebrow uppercase tracking-[0.18em] text-muted-foreground">{interactionHint}</span>}
       </div>
     );
   },

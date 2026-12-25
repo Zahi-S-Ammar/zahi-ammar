@@ -15,3 +15,4 @@
 - Preview-route sitemap injection must be idempotent so startup never duplicates metadata or rewrites already-installed routes while the router generator scans them.
 - 3D scenes pick a lighter render path on touch or low-core devices (capped pixel ratio, half frame rate, single shadow bake, later mount); 3D was the measured cause of phone lag, so new scene features must keep that path cheap.
 - Work screenshots are stored at display size in compressed formats, never as full-resolution PNG; oversized images stall decoding on weak phones.
+- Portfolio translations use the showcase language context and a local Arabic dictionary; keep scroll and 3D coordinate containers LTR while localizing text RTL so switching languages never reverses animation tracks.

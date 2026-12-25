@@ -1,3 +1,4 @@
+import { useLanguage } from "./language";
 import * as React from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
@@ -27,19 +28,21 @@ export type WorldsGalleryProps = React.HTMLAttributes<HTMLDivElement>;
 type RenderItem = (typeof renders)[number];
 
 function RenderCard({ item, index, progress, still, clone }: { item: RenderItem; index: number; progress: MotionValue<number>; still: boolean; clone: boolean }) {
+  const { t: translate } = useLanguage();
   // Every render rises the same way; only the distance varies, so the gallery still has depth.
   const lift = 40 + (index % 3) * 20;
   const y = useTransform(progress, [0, 1], [lift, -lift]);
   const start = index * 0.045;
   const opacity = useTransform(progress, [start, start + 0.22], [0, 1]);
   return <motion.figure className="world-render" data-kind={item.kind} data-fit={item.fit} data-clone={clone || undefined} aria-hidden={clone || undefined} style={still ? undefined : { y, opacity }}>
-    <img src={item.src} alt={clone ? "" : item.alt} loading="lazy" decoding="async" draggable={false} />
-    <figcaption><span>{String(index + 1).padStart(2, "0")}</span>{item.name}<em>{item.world}</em></figcaption>
+    <img src={item.src} alt={clone ? "" : translate(item.alt)} loading="lazy" decoding="async" draggable={false} />
+    <figcaption><span>{String(index + 1).padStart(2, "0")}</span>{translate(item.name)}<em>{translate(item.world)}</em></figcaption>
   </motion.figure>;
 }
 
 /** Scroll-revealed game art on desktop, a pausable infinite gallery on mobile. */
 export const WorldsGallery = React.forwardRef<HTMLDivElement, WorldsGalleryProps>(({ className, ...props }, ref) => {
+    const { t: translate } = useLanguage();
   const target = React.useRef<HTMLDivElement>(null);
   React.useImperativeHandle(ref, () => target.current!, []);
   const reduced = useReducedMotion();
@@ -61,7 +64,7 @@ export const WorldsGallery = React.forwardRef<HTMLDivElement, WorldsGalleryProps
   }, []);
   const { scrollYProgress } = useScroll({ target, offset: ["start end", "end start"] });
   const x = useTransform(scrollYProgress, [0, 1], ["2%", "-2%"]);
-  return <div ref={target} className={["worlds-gallery", className].filter(Boolean).join(" ")} data-still={reduced || undefined} data-active={active || undefined} data-paused={paused || undefined} role="region" aria-label="Game characters, props and fantasy environments" onPointerEnter={(event) => { if (event.pointerType === "mouse") setPaused(true); }} onPointerLeave={() => setPaused(false)} onPointerDown={() => setPaused(true)} onPointerUp={() => setPaused(false)} onPointerCancel={() => setPaused(false)} {...props}>
+  return <div ref={target} className={["worlds-gallery", className].filter(Boolean).join(" ")} data-still={reduced || undefined} data-active={active || undefined} data-paused={paused || undefined} role="region" aria-label={translate("Game characters, props and fantasy environments")} onPointerEnter={(event) => { if (event.pointerType === "mouse") setPaused(true); }} onPointerLeave={() => setPaused(false)} onPointerDown={() => setPaused(true)} onPointerUp={() => setPaused(false)} onPointerCancel={() => setPaused(false)} {...props}>
     <motion.div className="worlds-track" style={reduced || narrow ? undefined : { x }}>
       {renders.map((item, i) => <RenderCard key={item.name} item={item} index={i} progress={scrollYProgress} still={reduced || narrow} clone={false} />)}
       {renders.map((item, i) => <RenderCard key={`${item.name}-clone`} item={item} index={i} progress={scrollYProgress} still clone />)}

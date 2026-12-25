@@ -1,3 +1,4 @@
+import { useLanguage, LanguageProvider, LanguageSwitch } from "./language";
 import * as React from "react";
 import { WorldsGallery } from "./worlds-gallery";
 import { ArrowUpRight, Menu, X, Plus } from "lucide-react";
@@ -47,6 +48,7 @@ const PIXEL_BUBBLE = [
 ];
 
 function PixelTalkIcon({ size = 13 }: { size?: number }) {
+  const { t: translate } = useLanguage();
   return <svg className="guide-cta-icon" width={size} height={size} viewBox="0 0 12 10" fill="currentColor" aria-hidden="true" focusable="false" shapeRendering="crispEdges">
     {PIXEL_BUBBLE.flatMap((row, y) => [...row].map((cell, x) => cell === "#" ? <rect key={`${x}-${y}`} x={x} y={y} width={1} height={1} /> : null))}
   </svg>;
@@ -56,6 +58,7 @@ function PixelTalkIcon({ size = 13 }: { size?: number }) {
  *  he hops and speaks when a new section arrives or when he is tapped, then settles.
  *  The "Let's talk" button surfaces once the visitor stops scrolling. */
 function FloatingGuide() {
+  const { t: translate } = useLanguage();
   const [id, setId] = React.useState("top");
   const [sleepy, setSleepy] = React.useState(false);
   const [atContact, setAtContact] = React.useState(false);
@@ -87,79 +90,83 @@ function FloatingGuide() {
     const calm = setTimeout(() => setLively(false), 5500);
     return () => clearTimeout(calm);
   }, [id, poke]);
-  const stop = guideStops[id] ?? guideStops.top!;
+  const stop = guideStops[id] ?? { mood: "happy" as const, say: "Hey, I’m Zahi! Paint my photo with your cursor ✦" };
   const turn = `${id}-${poke}`;
   return <div className="floating-guide" data-stop={id}>
-    <div key={`${turn}-${sleepy}`} className="guide-bubble" role="status">{sleepy ? "zzz… scroll to wake me" : stop.say}</div>
-    <button key={turn} type="button" className="guide-body" aria-label="Pixel Zahi, the portfolio guide. Tap for a tip" onClick={() => { setSleepy(false); setPoke(n => n + 1); }}>
+    <div key={`${turn}-${sleepy}`} className="guide-bubble" role="status">{translate(sleepy ? "zzz… scroll to wake me" : stop.say)}</div>
+    <button key={turn} type="button" className="guide-body" aria-label={translate("Pixel Zahi, the portfolio guide. Tap for a tip")} onClick={() => { setSleepy(false); setPoke(n => n + 1); }}>
       <Mascot mood={sleepy ? "sleepy" : lively ? stop.mood : "idle"} size="lg" className="guide-sprite" />
     </button>
-    {!atContact && ctaReady && <a className="guide-cta" href="#contact"><PixelTalkIcon />Let’s talk</a>}
+    {!atContact && ctaReady && <a className="guide-cta" href="#contact"><PixelTalkIcon />{translate("Let’s talk")}</a>}
   </div>;
 }
 
 /** Measured hairline with a pixel gem, used between the 3D studies instead of card frames. */
 function StudyDivider({ index, label }: { index: string; label: string }) {
+  const { t: translate } = useLanguage();
   return <div className="study-divider" role="separator" aria-label={`Study ${index}, ${label}`}>
     <span className="study-divider-tag">{index}</span>
     <span className="study-divider-rule" />
     <span className="study-divider-gem" aria-hidden><i /><i /><i /><i /><i /></span>
     <span className="study-divider-rule" data-end />
-    <span className="study-divider-tag">{label}</span>
+    <span className="study-divider-tag">{translate(label)}</span>
   </div>;
 }
 
-export function Portfolio() {
+function PortfolioContent() {
+  const { t: translate, language } = useLanguage();
   const [menu, setMenu] = React.useState(false);
   React.useEffect(() => { document.documentElement.classList.remove("dark"); }, []);
-  return <div className="portfolio">
+  return <div className="portfolio" data-language={language} dir={language === "ar" ? "rtl" : "ltr"}>
     <ScrollProgress />
     <header className="portfolio-header">
-      <a href="#top" className="wordmark" aria-label="Zahi Ammar, home">za<span>h</span>i.</a>
-      <nav className="desktop-nav" aria-label="Main navigation">{nav.map(item => <a key={item.id} href={`#${item.id}`}>{item.label}</a>)}</nav>
-      <Button asChild variant="outline" className="desktop-contact"><a href="#contact">Let’s talk <ArrowUpRight /></a></Button>
-      <Button variant="ghost" size="icon" className="mobile-menu" aria-label={menu ? "Close navigation" : "Open navigation"} aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X /> : <Menu />}</Button>
-      {menu && <nav className="mobile-nav" aria-label="Mobile navigation">{nav.map(item => <a key={item.id} href={`#${item.id}`} onClick={() => setMenu(false)}>{item.label}<ArrowUpRight /></a>)}<a href="#contact" onClick={() => setMenu(false)}>Let’s talk <ArrowUpRight /></a></nav>}
+      <a href="#top" className="wordmark" aria-label={translate("Zahi Ammar, home")}>za<span>h</span>i.</a>
+      <nav className="desktop-nav" aria-label={translate("Main navigation")}>{nav.map(item => <a key={item.id} href={`#${item.id}`}>{translate(item.label)}</a>)}</nav>
+      <div className="header-actions"><LanguageSwitch /><Button asChild variant="outline" className="desktop-contact"><a href="#contact">{translate("Let’s talk")}{" "}<ArrowUpRight /></a></Button>
+      <Button variant="ghost" size="icon" className="mobile-menu" aria-label={translate(menu ? "Close navigation" : "Open navigation")} aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X /> : <Menu />}</Button></div>
+      {menu && <nav className="mobile-nav" aria-label={translate("Mobile navigation")}>{nav.map(item => <a key={item.id} href={`#${item.id}`} onClick={() => setMenu(false)}>{translate(item.label)}<ArrowUpRight /></a>)}<a href="#contact" onClick={() => setMenu(false)}>{translate("Let’s talk")}{" "}<ArrowUpRight /></a></nav>}
     </header>
     <main>
       <Hero />
       <WorkStack />
       <FigmaRoom />
       <section className="folio-section project-stories" aria-labelledby="stories-title">
-        <Reveal><span className="folio-label">BEHIND THE FINISHED SCREENS</span><h2 id="stories-title">The thinking.<br /><em>The making.</em></h2><p className="stories-intro">Different products, different constraints. Here’s where I contributed, the problems I worked on and what I delivered.</p></Reveal>
+        <Reveal><span className="folio-label">{translate("BEHIND THE FINISHED SCREENS")}</span><h2 id="stories-title">{translate("The thinking.")}<br /><em>{translate("The making.")}</em></h2><p className="stories-intro">{translate("Different products, different constraints. Here’s where I contributed, the problems I worked on and what I delivered.")}</p></Reveal>
         <div className="stories-list">{projectStories.map((story, i) => <Reveal key={story.name} delay={i * 40}><details className="project-story" open={i === 0}>
-          <summary><span className="folio-label">0{i + 1}</span><div><span className="folio-label">{story.category}</span><h3>{story.name}</h3></div><Plus aria-hidden="true" /></summary>
-          <div className="story-content"><p className="story-role">{story.role}</p><dl><div><dt>The challenge</dt><dd>{story.challenge}</dd></div><div><dt>My approach</dt><dd>{story.approach}</dd></div><div><dt>What I delivered</dt><dd>{story.delivery}</dd></div></dl><p className="story-focus">{story.focus}</p></div>
+          <summary><span className="folio-label">0{i + 1}</span><div><span className="folio-label">{translate(story.category)}</span><h3>{translate(story.name)}</h3></div><Plus aria-hidden="true" /></summary>
+          <div className="story-content"><p className="story-role">{translate(story.role)}</p><dl><div><dt>{translate("The challenge")}</dt><dd>{translate(story.challenge)}</dd></div><div><dt>{translate("My approach")}</dt><dd>{translate(story.approach)}</dd></div><div><dt>{translate("What I delivered")}</dt><dd>{translate(story.delivery)}</dd></div></dl><p className="story-focus">{translate(story.focus)}</p></div>
         </details></Reveal>)}</div>
       </section>
       <ProcessTransition />
       <section id="design-process" className="folio-section cases-section">
-        <Reveal><div className="process-strip">{[["Discover", "User interviews, competitive research, heuristic evaluations and accessibility audits to understand the problem before choosing the interface."], ["Define", "User journeys, information architecture and interaction maps that turn research into clear flows and a shared product direction."], ["Design", "Wireframes, high-fidelity prototypes and scalable Figma systems to test the experience, including Arabic RTL and accessible states."], ["Deliver", "Developer-ready specifications, production component libraries and hands-on front-end collaboration to carry the design through to launch."]].map(([t, b], i) => <div key={t}><span className="folio-label">0{i + 1}</span><h3>{t}</h3><p>{b}</p></div>)}</div></Reveal>
+        <Reveal><div className="process-strip">{[[translate("Discover"), translate("User interviews, competitive research, heuristic evaluations and accessibility audits to understand the problem before choosing the interface.")], [translate("Define"), translate("User journeys, information architecture and interaction maps that turn research into clear flows and a shared product direction.")], [translate("Design"), translate("Wireframes, high-fidelity prototypes and scalable Figma systems to test the experience, including Arabic RTL and accessible states.")], [translate("Deliver"), translate("Developer-ready specifications, production component libraries and hands-on front-end collaboration to carry the design through to launch.")]].map(([t, b], i) => <div key={t}><span className="folio-label">0{i + 1}</span><h3>{translate(t)}</h3><p>{translate(b)}</p></div>)}</div></Reveal>
       </section>
       <section id="about" className="folio-section about-section">
-        <Reveal><span className="folio-label">03 / THE PERSON BEHIND THE PIXELS</span><h2>Equal parts <em>curiosity</em><br />and craft.</h2></Reveal>
-        <div className="about-grid"><Reveal><p className="about-lead">I’m Zahi, a Lebanon-based UI/UX & Product Designer connecting thoughtful interfaces with expressive, three-dimensional experiences.</p><p className="about-body">My background in Computer Science connects user-centered research with hands-on front-end execution. I work across SaaS platforms, inclusive education, mobile products, game interfaces and bilingual storefronts.</p><p className="about-body">As a co-founder at Silicabook and GameDev Campus, I’ve helped shape products from discovery to delivery. I also mentor university teams through practical UI/UX and product development workshops.</p><div className="experience-line"><span>4+</span><p>years turning ideas<br />into digital experiences</p></div><p className="about-body">Away from the screen: chess, and the same curiosity about how small decisions change the whole game.</p></Reveal>
-        <div className="skills-list">{[{ name: "Product & UX", body: "Research, user journeys, information architecture and end-to-end product thinking." }, { name: "Interface & systems", body: "Figma, scalable design systems, accessible interfaces and RTL / LTR experiences." }, { name: "3D & game experiences", body: "Blender, character art, spatial interfaces and game HUDs." }, { name: "Design to delivery", body: "Interactive prototypes, React, Tailwind and hands-on front-end building." }].map((skill, index) => <Reveal key={skill.name}><details open={index === 0} className="skill"><summary><span className="folio-label">0{index + 1}</span><h3>{skill.name}</h3><Plus /></summary><p>{skill.body}</p></details></Reveal>)}</div></div>
+        <Reveal><span className="folio-label">{translate("03 / THE PERSON BEHIND THE PIXELS")}</span><h2>{translate("Equal parts")}{" "}<em>{translate("curiosity")}</em><br />{translate("and craft.")}</h2></Reveal>
+        <div className="about-grid"><Reveal><p className="about-lead">{translate("I’m Zahi, a Lebanon-based UI/UX & Product Designer connecting thoughtful interfaces with expressive, three-dimensional experiences.")}</p><p className="about-body">{translate("My background in Computer Science connects user-centered research with hands-on front-end execution. I work across SaaS platforms, inclusive education, mobile products, game interfaces and bilingual storefronts.")}</p><p className="about-body">{translate("As a co-founder at Silicabook and GameDev Campus, I’ve helped shape products from discovery to delivery. I also mentor university teams through practical UI/UX and product development workshops.")}</p><div className="experience-line"><span>4+</span><p>{translate("years turning ideas")}<br />{translate("into digital experiences")}</p></div><p className="about-body">{translate("Away from the screen: chess, and the same curiosity about how small decisions change the whole game.")}</p></Reveal>
+        <div className="skills-list">{[{ name: translate("Product & UX"), body: translate("Research, user journeys, information architecture and end-to-end product thinking.") }, { name: translate("Interface & systems"), body: translate("Figma, scalable design systems, accessible interfaces and RTL / LTR experiences.") }, { name: translate("3D & game experiences"), body: translate("Blender, character art, spatial interfaces and game HUDs.") }, { name: translate("Design to delivery"), body: translate("Interactive prototypes, React, Tailwind and hands-on front-end building.") }].map((skill, index) => <Reveal key={skill.name}><details open={index === 0} className="skill"><summary><span className="folio-label">0{index + 1}</span><h3>{translate(skill.name)}</h3><Plus /></summary><p>{translate(skill.body)}</p></details></Reveal>)}</div></div>
       </section>
       <section id="playground" className="playground-section">
-        <div className="folio-section"><Reveal><div className="section-topline"><span className="folio-label">04 / BEYOND THE SCREEN</span><span className="folio-label">REAL-TIME 3D</span></div><h2>A different<br /><em>dimension.</em></h2><p className="playground-description">An exploration of light, material and movement.<br />The space where product design meets play.</p></Reveal></div>
-        <SpatialShowcase scene="watch" size="xl" surface="plain" className="portfolio-spatial" label="Interactive gold watch study: rotate to explore its light and material" />
-        <div className="spatial-caption"><span className="folio-label">STUDY 001 / TIME & MATERIAL</span><span>Interactive watch exploration · Elegance Moments</span></div>
+        <div className="folio-section"><Reveal><div className="section-topline"><span className="folio-label">{translate("04 / BEYOND THE SCREEN")}</span><span className="folio-label">{translate("REAL-TIME 3D")}</span></div><h2>{translate("A different")}<br /><em>{translate("dimension.")}</em></h2><p className="playground-description">{translate("An exploration of light, material and movement.")}<br />{translate("The space where product design meets play.")}</p></Reveal></div>
+        <SpatialShowcase interactionHint={translate("Drag to rotate")} scene="watch" size="xl" surface="plain" className="portfolio-spatial" label={translate("Interactive gold watch study: rotate to explore its light and material")} />
+        <div className="spatial-caption"><span className="folio-label">{translate("STUDY 001 / TIME & MATERIAL")}</span><span>{translate("Interactive watch exploration · Elegance Moments")}</span></div>
         <div className="spatial-studies">
-          <StudyDivider index="002" label="Game art" />
-          <Reveal><article className="spatial-study"><SpatialShowcase scene="game" size="lg" surface="plain" className="spatial-study-canvas" label="Interactive Aetherborn game relic: a rune-lit sword with scratched metal, carved stone and a wrapped grip" /><div className="spatial-study-copy"><span className="folio-label">STUDY 002 / AETHERBORN RELIC</span><h3>Forged for another world.</h3><p>Rune light, brushed steel, carved obsidian and a wrapped grip. A game artifact built to be explored from every angle.</p></div></article></Reveal>
-          <StudyDivider index="003" label="Product film" />
-          <Reveal><article className="spatial-study" data-flip><SpatialShowcase scene="product" size="lg" surface="plain" className="spatial-study-canvas" label="Interactive perfume motion-ad study: thick clear glass, amber liquid, a polished gold cap and a printed label" /><div className="spatial-study-copy"><span className="folio-label">STUDY 003 / SCENT IN MOTION</span><h3>A product, ready for its close-up.</h3><p>Heavy clear glass, amber liquid, a polished cap and a printed label on honed stone. A motion-ad study shaped by light and material.</p></div></article></Reveal>
-          <StudyDivider index="004" label="Worlds" />
+          <StudyDivider index="002" label={translate("Game art")} />
+          <Reveal><article className="spatial-study"><SpatialShowcase interactionHint={translate("Drag to rotate")} scene="game" size="lg" surface="plain" className="spatial-study-canvas" label={translate("Interactive Aetherborn game relic: a rune-lit sword with scratched metal, carved stone and a wrapped grip")} /><div className="spatial-study-copy"><span className="folio-label">{translate("STUDY 002 / AETHERBORN RELIC")}</span><h3>{translate("Forged for another world.")}</h3><p>{translate("Rune light, brushed steel, carved obsidian and a wrapped grip. A game artifact built to be explored from every angle.")}</p></div></article></Reveal>
+          <StudyDivider index="003" label={translate("Product film")} />
+          <Reveal><article className="spatial-study" data-flip><SpatialShowcase interactionHint={translate("Drag to rotate")} scene="product" size="lg" surface="plain" className="spatial-study-canvas" label={translate("Interactive perfume motion-ad study: thick clear glass, amber liquid, a polished gold cap and a printed label")} /><div className="spatial-study-copy"><span className="folio-label">{translate("STUDY 003 / SCENT IN MOTION")}</span><h3>{translate("A product, ready for its close-up.")}</h3><p>{translate("Heavy clear glass, amber liquid, a polished cap and a printed label on honed stone. A motion-ad study shaped by light and material.")}</p></div></article></Reveal>
+          <StudyDivider index="004" label={translate("Worlds")} />
         </div>
-        <div className="folio-section spatial-next"><Reveal><h3>Worlds in the making.</h3><p>Aetherborn, Gravewrought & character studies.<br />Game interfaces and Blender explorations.</p></Reveal><span className="folio-label">3D ART / SPATIAL UI / GAME HUD</span></div>
+        <div className="folio-section spatial-next"><Reveal><h3>{translate("Worlds in the making.")}</h3><p>{translate("Aetherborn, Gravewrought & character studies.")}<br />{translate("Game interfaces and Blender explorations.")}</p></Reveal><span className="folio-label">{translate("3D ART / SPATIAL UI / GAME HUD")}</span></div>
         <WorldsGallery />
       </section>
       <SkillsUniverse />
       <CvTimeline />
       <LetsTalk />
     </main>
-    <footer className="portfolio-footer"><a className="wordmark" href="#top">zahi.</a><span>© {new Date().getFullYear()} Zahi Ammar</span><a href="#top">Back to top <ArrowUpRight size={15} /></a></footer>
+    <footer className="portfolio-footer"><a className="wordmark" href="#top">zahi.</a><span>© {new Date().getFullYear()}{" "}{translate("Zahi Ammar")}</span><a href="#top">{translate("Back to top")}{" "}<ArrowUpRight size={15} /></a></footer>
     <FloatingGuide />
   </div>;
 }
+
+export function Portfolio() { return <LanguageProvider><PortfolioContent /></LanguageProvider>; }

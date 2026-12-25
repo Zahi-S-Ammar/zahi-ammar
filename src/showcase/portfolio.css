@@ -418,3 +418,69 @@ a.stack-link:hover { background: var(--foreground); color: var(--background); }
   .sk-practice h3 { font-size: 32px; }
   .talk-brief > p { font-size: 26px; }
 }
+
+/* Language controls remain visible independently of the mobile menu. */
+.header-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.language-switch { font-family: "Noto Sans Arabic Variable", var(--font-sans), sans-serif; letter-spacing: 0; min-width: 96px; }
+.portfolio[data-language="ar"] { --font-display: "Noto Sans Arabic Variable", Tahoma, sans-serif; --font-sans: "Noto Sans Arabic Variable", Tahoma, sans-serif; --font-mono: "Noto Sans Arabic Variable", Tahoma, sans-serif; font-family: var(--font-sans); }
+.portfolio[data-language="ar"] :is(h1, h2, h3, p, a, span, small, dt, dd, figcaption, summary, em) { letter-spacing: 0; }
+.portfolio[data-language="ar"] em { font-style: normal; }
+/* Keep image geometry, scroll tracks, 3D stages and motion coordinates unchanged. */
+.portfolio[data-language="ar"] :is(.hx, .stack-card, .fg, .worlds-track, .spatial-study, .sk-body, .sk-orbit, .cv, .floating-guide, .bm) { direction: ltr; }
+.portfolio[data-language="ar"] :is(.stack-copy, .hx-outro, .hx-role, .hx-meta, .hx-ticker, .hx-scroll, .fr-intro, .fg-inspect, .fg-layers, .fg-comment, .world-render figcaption, .spatial-study-copy, .sk-list, .sk-blurb, .sk-core, .sk-chip, .cv-side, .cv-item, .guide-bubble, .guide-cta) { direction: rtl; }
+.portfolio[data-language="ar"] :is(.wordmark, .bm-bar, .stack-index, .cv-stats b, .talk-card b, .fg-row, .fg-swatch, .fg-size, .fg-zoom) { direction: ltr; unicode-bidi: isolate; }
+.portfolio[data-language="ar"] :is(.ws-title, .sk-head h2, .cv-side h2) { font-size: var(--folio-heading); line-height: 1.5; }
+.portfolio[data-language="ar"] h2 { line-height: 1.5; }
+.portfolio[data-language="ar"] :is(.hx-names span, .hx-outro-title, .talk-giant) { line-height: 1.4; }
+.portfolio[data-language="ar"] .hx-names span { font-size: 120px; overflow: visible; }
+.portfolio[data-language="ar"] .hx-outro-title { font-size: 64px; }
+.portfolio[data-language="ar"] .stack-copy h3 { line-height: 1.3; }
+.portfolio[data-language="ar"] .sk-name { font-size: 28px; line-height: 1.5; }
+.portfolio[data-language="ar"] .sk-tab { text-align: right; }
+.portfolio[data-language="ar"] .sk-core span { padding: 0 8px; font-size: 12px; line-height: 1.5; }
+.portfolio[data-language="ar"] .sk-chip > span { font-size: 11px; padding: 7px 10px; }
+.portfolio[data-language="ar"] .cv-item h3 { font-size: 24px; line-height: 1.6; }
+.portfolio[data-language="ar"] .story-content { padding-inline-start: 72px; padding-inline-end: 0; }
+.portfolio[data-language="ar"] .cv-edu li { padding-left: 0; padding-right: 18px; }
+.portfolio[data-language="ar"] .cv-edu li::before { left: auto; right: 0; }
+.portfolio[data-language="ar"] .talk-giant { font-size: 120px; }
+.portfolio[data-language="ar"] .talk-card { text-align: right; }
+.portfolio[data-language="ar"] .talk-card.main b { font-family: Switzer, sans-serif; }
+.portfolio[data-language="ar"] .hx-ticker > div { flex-wrap: wrap; row-gap: 6px; }
+.portfolio[data-language="ar"] .hx-ticker b { margin-inline: 10px; }
+@media (max-width: 1100px) and (min-width: 701px) { .desktop-nav { gap: 14px; } .portfolio-header { padding-inline: 4%; } }
+@media (max-width: 700px) {
+  .header-actions { gap: 6px; }
+  .language-switch { min-width: 90px; padding-inline: 12px; }
+  .portfolio[data-language="ar"] .hx-names span { font-size: 80px; }
+  .portfolio[data-language="ar"] .hx-outro-title { font-size: 40px; }
+  .portfolio[data-language="ar"] .hx-outro-body { font-size: 14px; }
+  .portfolio[data-language="ar"] .hx-role { font-size: 11px; padding-inline: 12px; }
+  .portfolio[data-language="ar"] .hx-ticker span { font-size: 9px; }
+  .portfolio[data-language="ar"] .hx-ticker b { margin-inline: 5px; }
+  .portfolio[data-language="ar"] .ws-title { font-size: 36px; }
+  .portfolio[data-language="ar"] .fr-intro h2 { font-size: 30px; margin-block: 12px; }
+  .portfolio[data-language="ar"] .stack-copy h3 { font-size: 32px; margin-block: 10px; }
+  .portfolio[data-language="ar"] .stack-line { font-size: 14px; }
+  .portfolio[data-language="ar"] .stack-link { font-size: 11px; letter-spacing: 0; }
+  .portfolio[data-language="ar"] .story-content { padding-inline-start: 36px; }
+  .portfolio[data-language="ar"] .process-banner-copy h2 { font-size: 32px; }
+  .portfolio[data-language="ar"] .sk-name { font-size: 24px; }
+  .portfolio[data-language="ar"] .sk-chip > span { font-size: 9px; padding: 5px 7px; }
+  .portfolio[data-language="ar"] .talk-giant { font-size: 64px; }
+  .portfolio[data-language="ar"] .cv-stats { gap: 18px; }
+  .portfolio[data-language="ar"] .cv-stats > div { min-width: 0; flex: 1; }
+}
+@media (min-width: 701px) { .portfolio[data-language="ar"] .hx-names { flex-direction: row-reverse; } }
+@media (max-width: 900px) {
+  .portfolio[data-language="ar"] .stack-card { padding: 18px; gap: 12px; }
+  .portfolio[data-language="ar"] .stack-index { font-size: 40px; margin-bottom: 6px; }
+  .portfolio[data-language="ar"] .stack-copy h3 { font-size: 26px; margin-block: 8px; }
+  .portfolio[data-language="ar"] .stack-link { padding-block: 8px; }
+}
+.portfolio[data-language="ar"] .stack-copy { min-width: 0; }
+.portfolio[data-language="ar"] .talk-card b { overflow-wrap: anywhere; }
+.portfolio[data-language="ar"] .guide-cta { letter-spacing: 0; }
+@media (max-width: 700px) {
+  .portfolio[data-language="ar"] .floating-guide[data-stop="work"] .guide-bubble { display: none; }
+}

@@ -1,3 +1,4 @@
+import { useLanguage } from "./language";
 import * as React from "react";
 import { motion, useScroll, useSpring, useTransform, AnimatePresence } from "motion/react";
 import { ArrowDown } from "lucide-react";
@@ -9,10 +10,11 @@ const roles = ["UI/UX DESIGN", "PRODUCT DESIGN", "DESIGN SYSTEMS", "3D & GAME UI
 
 /** Pixel trail: wherever the cursor passes, the real photo appears in pixel blocks, then dissolves. */
 function PixelTrail({ disabled }: { disabled: boolean }) {
+  const { t: translate } = useLanguage();
   const canvas = React.useRef<HTMLCanvasElement>(null);
   React.useEffect(() => {
     const el = canvas.current; if (!el || disabled) return;
-    const ctx = el.getContext("2d")!; const img = new Image(); img.src = portrait;
+    const ctx = el.getContext("2d"); if (!ctx) return; const img = new Image(); img.src = portrait;
     const cols = COLS; let cells = new Float32Array(0), rows = 0, size = 0, raf = 0, last = 0, visible = true;
     const draw = (t: number) => {
       raf = 0;
@@ -67,6 +69,7 @@ function PixelTrail({ disabled }: { disabled: boolean }) {
 }
 
 function Loader({ onDone }: { onDone: () => void }) {
+  const { t: translate } = useLanguage();
   const [n, setN] = React.useState(0);
   React.useEffect(() => {
     let raf = 0; const start = performance.now();
@@ -74,7 +77,7 @@ function Loader({ onDone }: { onDone: () => void }) {
     raf = requestAnimationFrame(tick); return () => cancelAnimationFrame(raf);
   }, [onDone]);
   return <motion.div className="hx-loader" exit={{ clipPath: "inset(0 0 100% 0)" }} transition={{ duration: 1, ease: [0.76, 0, 0.24, 1] }}>
-    <span className="hx-loader-name">Zahi Ammar · Portfolio</span>
+    <span className="hx-loader-name">{translate("Zahi Ammar · Portfolio")}</span>
     <span className="hx-loader-count">{n}</span>
     <span className="hx-loader-bar" style={{ transform: `scaleX(${n / 100})` }} />
   </motion.div>;
@@ -82,6 +85,7 @@ function Loader({ onDone }: { onDone: () => void }) {
 
 /** Cinematic pinned hero: an ink portrait in a frame that opens to full screen as you scroll. */
 export function Hero() {
+  const { t: translate } = useLanguage();
   const ref = React.useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
   const [loading, setLoading] = React.useState(true);
@@ -106,7 +110,7 @@ export function Hero() {
     <div className="hx-sticky">
       <motion.div className="hx-frame" style={reduced ? undefined : { clipPath: clip }}>
         <motion.div className="hx-layers" style={reduced ? undefined : { scale: imgScale }}>
-          <img src={portrait} alt="Zahi Ammar, seated in a green armchair, wearing a white shirt and sage tie" className="hx-photo" />
+          <img src={portrait} alt={translate("Zahi Ammar, seated in a green armchair, wearing a white shirt and sage tie")} className="hx-photo" />
           <motion.img src={portrait} alt="" aria-hidden className="hx-photo hx-ink" style={reduced ? { opacity: 0 } : { opacity: ink }} />
           <PixelTrail disabled={reduced} />
         </motion.div>
@@ -114,22 +118,22 @@ export function Hero() {
       </motion.div>
 
       <motion.div className="hx-names" style={{ opacity: nameFade }} aria-hidden>
-        <motion.span style={{ x: left }} initial={intro ? { y: "110%" } : false} animate={{ y: 0 }} transition={{ delay: 2, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}>Zahi</motion.span>
-        <motion.span style={{ x: right }} initial={intro ? { y: "110%" } : false} animate={{ y: 0 }} transition={{ delay: 2.1, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}><em>Ammar</em></motion.span>
+        <motion.span style={{ x: left }} initial={intro ? { y: "110%" } : false} animate={{ y: 0 }} transition={{ delay: 2, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}>{translate("Zahi")}</motion.span>
+        <motion.span style={{ x: right }} initial={intro ? { y: "110%" } : false} animate={{ y: 0 }} transition={{ delay: 2.1, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}><em>{translate("Ammar")}</em></motion.span>
       </motion.div>
-      <h1 className="sr-only">Zahi Ammar, UI/UX & Product Designer</h1>
+      <h1 className="sr-only">{translate("Zahi Ammar, UI/UX & Product Designer")}</h1>
 
-      <motion.p className="hx-role" style={{ opacity: nameFade }} aria-hidden>UI/UX & Product Designer</motion.p>
-      <motion.div className="hx-meta hx-meta-r" style={{ opacity: nameFade }}>Move your cursor<br />over the portrait ✦</motion.div>
+      <motion.p className="hx-role" style={{ opacity: nameFade }} aria-hidden>{translate("UI/UX & Product Designer")}</motion.p>
+      <motion.div className="hx-meta hx-meta-r" style={{ opacity: nameFade }}>{translate("Move your cursor")}<br />{translate("over the portrait ✦")}</motion.div>
 
       <motion.div className="hx-outro" style={{ y: outroY, opacity: outroO }}>
-        <p className="hx-outro-label">Based in Lebanon · Creating everywhere</p>
-        <p className="hx-outro-title">Making digital<br />feel <em>human.</em></p>
-        <p className="hx-outro-body">Thoughtful products, design systems and immersive worlds. A little unexpected, always intentional.</p>
+        <p className="hx-outro-label">{translate("Based in Lebanon · Creating everywhere")}</p>
+        <p className="hx-outro-title">{translate("Making digital")}<br />{translate("feel")}{" "}<em>{translate("human.")}</em></p>
+        <p className="hx-outro-body">{translate("Thoughtful products, design systems and immersive worlds. A little unexpected, always intentional.")}</p>
       </motion.div>
 
-      <div className="hx-ticker" aria-hidden><div>{roles.map((r, i) => <span key={r}>{i > 0 ? <b>✦</b> : null}{r}</span>)}</div></div>
-      <a href="#work" className="hx-scroll">Scroll <ArrowDown size={14} /></a>
+      <div className="hx-ticker" aria-hidden><div>{roles.map((r, i) => <span key={r}>{i > 0 ? <b>✦</b> : null}{translate(r)}</span>)}</div></div>
+      <a href="#work" className="hx-scroll">{translate("Scroll")}{" "}<ArrowDown size={14} /></a>
     </div>
   </section>;
 }

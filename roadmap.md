@@ -42,3 +42,5 @@
 - [x] Verify the expanded project card on desktop and mobile and bundle its images for Vercel.
 - [x] Give every selected work card the same layout, restore the earlier 82-0 lobby in the Figma section, and make reveals travel one way per axis.
 - [x] Keep Pixel Zahi in one corner, smaller on phones, reacting only on new sections, taps and when the visitor settles; verify on phone and desktop.
+- [x] Add a complete reviewed Arabic translation and a language switch visible on phones and desktops.
+- [x] Verify RTL layout, language persistence, navigation and animated sections in both languages.
